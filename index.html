@@ -89,7 +89,10 @@ details>div{display:grid;gap:14px}
 .box{border-top:2px solid var(--line);padding-top:12px;display:grid;gap:10px}
 :lang(ja),:lang(zh-Hans){word-break:normal;line-break:strict}
 #title{font-weight:900;font-synthesis:none;max-width:92%}
-.top{flex-wrap:nowrap;align-items:flex-start;gap:16px}.top p{flex:1}.top select{width:auto;flex:none;font-weight:700}
+.top{flex-wrap:nowrap;align-items:flex-start;gap:16px}.top p{flex:1}.lang{position:relative;flex:none}.lang button{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 12px;text-align:left}
+#lang-b::after{content:"";width:8px;height:8px;margin:-4px 2px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}#lang-b[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+#lang-m{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:max-content;min-width:100%;display:grid;gap:2px;padding:6px;background:var(--sheet);border:2px solid var(--ink);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.22)}#lang-m[hidden]{display:none}#lang-m button{width:100%;border-color:transparent}#lang-m button:hover{border-color:var(--ink)}#lang-m [aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.flag{width:1.75em;height:auto;aspect-ratio:3/2;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgb(0 0 0/.22)}
 .sea{letter-spacing:.12em}
 :root:lang(en),:root:lang(es),:root:lang(fr){--big:clamp(16px,1.32vw,30px)}
 #time,.num{font-weight:900;font-synthesis:none}
@@ -906,6 +909,22 @@ US-WY|와이오밍주|Wyoming|ワイオミング州|怀俄明州`;
 
 /* ───────── 화면 문구 (6개 언어) ───────── */
 const LG=['ko','en','ja','zh','es','fr'],LGN={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文',es:'Español',fr:'Français'};
+/* 국기: 윈도우는 국기 이모지를 그리지 못해서 SVG로 직접 그린다 (모두 3:2) */
+const starP=(x,y,r,a=-90)=>'M'+Array.from({length:10},(_,i)=>{const q=(a+i*36)*Math.PI/180,k=i%2?r*.382:r;return(x+k*Math.cos(q)).toFixed(2)+' '+(y+k*Math.sin(q)).toFixed(2)}).join('L')+'z';
+const FLAG=(()=>{
+  const bar=s=>`<path d="${s}" stroke="#000" stroke-width="2"/>`,rect=(c,x,y,w,h)=>`<path fill="${c}" d="M${x} ${y}h${w}v${h}h${-w}z"/>`;
+  const f={
+    ko:rect('#fff',0,0,72,48)+`<g transform="translate(36 24)"><g transform="rotate(-56.31)">${bar('M-6-25H6M-6-22H6M-6-19H6M-6 25H-.5M.5 25H6M-6 22H-.5M.5 22H6M-6 19H-.5M.5 19H6')}<circle r="12" fill="#cd2e3a"/><path fill="#0047a0" d="M0-12A6 6 0 0 0 0 0A6 6 0 0 1 0 12A12 12 0 0 1 0-12z"/></g><g transform="rotate(-123.69)">${bar('M-6-25H6M-6-22H-.5M.5-22H6M-6-19H6M-6 25H-.5M.5 25H6M-6 22H6M-6 19H-.5M.5 19H6')}</g></g>`,
+    ja:rect('#fff',0,0,72,48)+'<circle cx="36" cy="24" r="14.4" fill="#bc002d"/>',
+    zh:rect('#ee1c25',0,0,72,48)+`<path fill="#ff0" d="${starP(12,12,7.2)}${[[24,4.8],[28.8,9.6],[28.8,16.8],[24,21.6]].map(([x,y])=>starP(x,y,2.4,Math.atan2(12-y,12-x)*180/Math.PI)).join('')}"/>`,
+    es:rect('#aa151b',0,0,72,48)+rect('#f1bf00',0,12,72,24),
+    fr:rect('#fff',0,0,72,48)+rect('#0055a4',0,0,24,48)+rect('#ef4135',48,0,24,48)
+  };
+  const s=48/13,cw=30,ch=7*s;
+  f.en=rect('#fff',0,0,72,48)+[0,2,4,6,8,10,12].map(i=>rect('#b22234',0,+(i*s).toFixed(2),72,+s.toFixed(2))).join('')+rect('#3c3b6e',0,0,cw,+ch.toFixed(2))+`<path fill="#fff" d="${Array.from({length:9},(_,r)=>Array.from({length:r%2?5:6},(_,c)=>starP(cw*(2*c+1+r%2)/12,ch*(r+1)/10,1.35)).join('')).join('')}"/>`;
+  return f;
+})();
+const flag=l=>`<svg class="flag" viewBox="0 0 72 48" aria-hidden="true">${FLAG[l]}</svg>`;
 const STR={
 ko:{title:'지명 최단경로',intro:'지명의 위치를 떠올려 가장 짧게 도는 순서를 찾으세요. 위치는 경로를 공개할 때 지도에 나타납니다.',lang:'언어',mode:'방식',team:'모둠 대결',solo:'연습',region:'지역',country:'한 나라',world:'세계',custom:'직접 입력',
 W:'전 세계',A:'아시아',E:'유럽',F:'아프리카',M:'아메리카',level:'난이도',lv:['쉬움','보통','어려움'],kd:['광역시와 잘 알려진 도시','전국의 시','군 지역 중심, 헷갈리는 지명 포함'],cd:['누구나 아는 대표 도시','주요 도시까지','작은 도시와 헷갈리는 지명까지'],wd:['주요 나라의 수도와 대표 도시','뉴스에 자주 나오는 도시까지','교과서 심화 수준의 도시'],curve:'거리는 둥근 지구 위의 최단 거리라서 지도에서는 선이 휘어 보입니다.',
@@ -1178,7 +1197,7 @@ const clsIn=x=>`<input id="cls" data-k="cls" maxlength="20" placeholder="${L.cls
 const V={
 home(){
   const kind=O.g==='C'?'C':CTY[O.g]?'N':'W',t=O.mode==='team',ld=kind==='W'?L.wd:O.g==='K'&&L.kd||L.cd;
-  return`<div class="row between top"><p class="sub">${L.intro}</p><select id="lang-o" data-lang aria-label="${L.lang}">${LG.map(l=>`<option value="${l}" ${l===lang?'selected':''}>${LGN[l]}</option>`).join('')}</select></div>
+  return`<div class="row between top"><p class="sub">${L.intro}</p><div class="lang"><button id="lang-b" data-act="langs" aria-expanded="false" aria-controls="lang-m" aria-label="${L.lang}: ${LGN[lang]}">${flag(lang)}<span>${LGN[lang]}</span></button><div id="lang-m" role="group" aria-label="${L.lang}" hidden>${LG.map(l=>`<button data-act="lang" data-v="${l}" lang="${l}" aria-pressed="${l===lang}">${flag(l)}<span>${LGN[l]}</span></button>`).join('')}</div></div></div>
   <div class="f"><b>${L.mode}</b>${seg('mode',[['team',L.team],['solo',L.solo]])}</div>
   <div class="f"><b>${L.region}</b><div class="seg">${[['N',L.country],['W',L.world],['C',L.custom]].map(([v,x])=>`<button id="g-${v}" data-act="kind" data-v="${v}" aria-pressed="${kind===v}">${x}</button>`).join('')}</div>
   ${kind==='N'?seg('g',Object.keys(CTY).sort((a,b)=>(b===homeOf())-(a===homeOf())).map(k=>[k,REG(k)])):kind==='W'?seg('g',['W','A','E','F','M'].map(k=>[k,REG(k)])):''}</div>
@@ -1300,7 +1319,10 @@ function save(){
   S.saved=put('jimyeong-rec',recs)?'ok':'no';
 }
 function changeLang(l,push){if(!LG.includes(l)||l===lang)return;const was=homeOf();setLang(l);if(O.g===was&&isHome())O.g=homeOf();demo=null;saveO();if(push)try{history.replaceState(null,'','#'+l)}catch{}render()}
+function openLang(o,focus){const m=$('#lang-m'),b=$('#lang-b');if(!m)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(focus)(o?m.querySelector('[aria-pressed=true]'):b).focus({preventScroll:true})}
 const ACT={
+  langs(){openLang($('#lang-m').hidden,true)},
+  lang(b){const l=b.dataset.v;if(l===lang)return openLang(false,true);changeLang(l,true);$('#lang-b').focus({preventScroll:true})},
   set(b){const k=b.dataset.k,v=b.dataset.v;O[k]=k==='v'?+v:v;if(k==='v')O.n=LV[v];err='';saveO();render()},
   kind(b){const v=b.dataset.v,h=homeOf();O.g=v==='C'?'C':v==='W'?(CTY[h]?'W':h):CTY[h]?h:'U';err='';saveO();render()},
   step(b){const k=b.dataset.k,[lo,hi]=k==='n'?[5,12]:[2,8];O[k]=Math.max(lo,Math.min(hi,O[k]+ +b.dataset.d));saveO();render()},
@@ -1334,10 +1356,13 @@ const ACT={
   retry(){S.r=[[0]];S.ans=S.hide=false;render()},
   ans(){S.ans=true;render()}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b)});
+document.addEventListener('click',e=>{if(!e.target.closest('.lang'))openLang(false);const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b)});
+panel.addEventListener('keydown',e=>{const w=e.target.closest('.lang');if(!w)return;const m=$('#lang-m'),a=[...m.children],i=a.indexOf(document.activeElement),k=e.key;
+  if(k==='Escape'&&!m.hidden){e.preventDefault();openLang(false,true)}
+  else if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(m.hidden)openLang(true,true);else a[(i+(k==='ArrowDown'?1:-1)+a.length)%a.length].focus()}});
+panel.addEventListener('focusout',e=>{if(e.target.closest('.lang')&&e.relatedTarget&&!e.relatedTarget.closest('.lang'))openLang(false)});
 svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act](b)}});
 panel.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;
-  if('lang' in t.dataset)return changeLang(t.value,true);
   if(t.id==='find-o')$('#chips').innerHTML=chips(t.value.trim());
   else if(t.id==='code')codeIn=t.value;
   else if(t.dataset.n)O.names[t.dataset.n]=t.value;
