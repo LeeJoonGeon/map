@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>지명 최단경로</title>
-<meta name="claude:search" content="큰 화면 하나로 함께 하는 지리 수업용 지명 게임. 위치가 숨겨진 지명들을 어떤 순서로 돌아야 가장 짧은지 모둠별로 정하고, 지도에 경로를 하나씩 공개해 최단 경로와 비교한다. 국내와 해외, 난이도, 장소 수, 모둠 수를 고르며 혼자 하는 연습 모드와 반별 기록이 있다. 지리부도처럼 파스텔색으로 칠한 지도가 화면을 채운다. 외판원 문제, TSP, 지도 퀴즈, geography quiz.">
+<meta name="claude:search" content="큰 화면 하나로 함께 하는 지리 수업용 지명 게임. 위치가 숨겨진 지명들을 어떤 순서로 돌아야 가장 짧은지 모둠별로 정하고, 지도에 경로를 하나씩 공개해 최단 경로와 비교한다. 지도, 난이도, 장소 수, 모둠 수를 고르며 혼자 하는 연습 모드와 반별 기록이 있다. 지리부도처럼 파스텔색으로 칠한 지도가 화면을 채운다. 한국, 일본, 중국, 미국, 유럽 등 지도와 한국어, English, 日本語, 中文, Español, Français를 고를 수 있다. 외판원 문제, TSP, geography quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -16,11 +16,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 var(--bf,"Noto Sans KR"),"Malgun Gothic","Apple SD Gothic Neo","Yu Gothic","Hiragino Sans","Microsoft YaHei","PingFang SC",sans-serif;overflow-x:clip;word-break:keep-all}
 #app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,37vw,760px)}
 #stage{position:relative;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
-#title{position:absolute;left:clamp(16px,2.4vw,44px);top:clamp(14px,2.2vw,38px);margin:0;font:400 clamp(32px,3.6vw,68px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;pointer-events:none}
+#title{position:absolute;left:clamp(16px,2.4vw,44px);top:clamp(14px,2.2vw,38px);margin:0;font:400 clamp(32px,3.6vw,68px)/1.05 var(--tf,"Black Han Sans"),var(--bf,"Noto Sans KR"),"Malgun Gothic","Yu Gothic","Microsoft YaHei",sans-serif;pointer-events:none}
 #note{position:absolute;left:clamp(16px,2.4vw,44px);bottom:12px;margin:0;font-size:13px;color:var(--ink)}
 #note a{color:inherit}
 #load{position:absolute;inset:auto 0 45%;text-align:center;font-weight:700}
@@ -59,7 +59,7 @@ details>div{display:grid;gap:14px}
 .err{color:var(--red);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto}
 .chips button{min-height:44px;padding:4px 12px;font-weight:500}
-#time{font:400 clamp(64px,7.4vw,150px)/1 "Black Han Sans","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+#time{font:400 clamp(64px,7.4vw,150px)/1 var(--tf,"Black Han Sans"),var(--bf,"Noto Sans KR"),"Malgun Gothic","Yu Gothic","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 #time.low{color:var(--red)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
 .card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font-size:var(--big);min-height:clamp(52px,8vh,110px);padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:var(--sheet);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
@@ -74,7 +74,7 @@ details>div{display:grid;gap:14px}
 .tabs button{padding:6px;border-color:var(--c);overflow-wrap:anywhere;line-height:1.2}
 .tabs [aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
 .tabs small{display:block;font-weight:500}
-.num{font:400 clamp(44px,5vw,104px)/1 "Black Han Sans","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.num{font:400 clamp(44px,5vw,104px)/1 var(--tf,"Black Han Sans"),var(--bf,"Noto Sans KR"),"Malgun Gothic","Yu Gothic","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 .num small{font-size:.45em}
 .rank{display:grid;gap:8px;list-style:none;padding:0;margin:0}
 .rank li>button,.rank div.r{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-align:left;padding:8px 14px;font-size:var(--big);border:2px solid var(--line);border-radius:8px;font-weight:700}
@@ -87,10 +87,17 @@ details>div{display:grid;gap:14px}
 .rank em small,.rank b small{font-weight:500;font-size:.72em;color:var(--soft);display:block}
 .path{font-size:clamp(15px,1.2vw,26px);line-height:1.6}
 .box{border-top:2px solid var(--line);padding-top:12px;display:grid;gap:10px}
+:lang(ja),:lang(zh-Hans){word-break:normal;line-break:strict}
+#title{font-weight:900;font-synthesis:none;max-width:92%}
+.top{flex-wrap:nowrap;align-items:flex-start;gap:16px}.top p{flex:1}.top select{width:auto;flex:none;font-weight:700}
+.sea{letter-spacing:.12em}
+:root:lang(en),:root:lang(es),:root:lang(fr){--big:clamp(16px,1.32vw,30px)}
+#time,.num{font-weight:900;font-synthesis:none}
+.card.start{gap:8px}.card.start i{font-size:.62em}
 /* map */
 .land{stroke:var(--casing);stroke-width:1}
 .grat{fill:none;stroke:var(--sea2);stroke-width:1}
-.sea{fill:var(--ink);opacity:.5;font-weight:500;text-anchor:middle;letter-spacing:.3em}
+.sea{fill:var(--ink);opacity:.5;font-weight:500;text-anchor:middle;letter-spacing:.2em}
 .leg{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lab{font-weight:900;fill:var(--ink);stroke:var(--casing);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
 .pin{stroke:var(--casing);stroke-width:3}
@@ -101,7 +108,7 @@ details>div{display:grid;gap:14px}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.draw,.pop{animation:none}.draw{stroke-dasharray:none}}
-@media(max-width:860px){html,body{height:auto}#app{height:auto;grid-template-columns:minmax(0,1fr)}#stage{height:min(62vh,100vw)}#panel{overflow:visible}#note{font-size:13px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){html,body{height:auto}#app{height:auto;grid-template-columns:minmax(0,1fr)}#stage{height:min(62vh,100vw)}#panel{overflow:visible}#note{font-size:13px}.push{position:static}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.card{padding:6px 8px;gap:8px}}
 </style>
 </head>
@@ -111,7 +118,7 @@ details>div{display:grid;gap:14px}
     <svg id="map" role="img" aria-label="게임 지도"></svg>
     <h1 id="title">지명 최단경로</h1>
     <p id="load" role="status">지도를 불러오는 중…</p>
-    <p id="note">지도: <a href="https://www.amcharts.com/" target="_blank" rel="noopener">amCharts</a>, Natural Earth</p>
+    <p id="note"><span id="ml">지도</span>: <a href="https://www.amcharts.com/" target="_blank" rel="noopener">amCharts</a>, Natural Earth</p>
   </main>
   <section id="panel" aria-label="게임 진행"></section>
 </div>
@@ -120,7 +127,6 @@ details>div{display:grid;gap:14px}
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 {
-/* ───────── 지명 자료: 이름 위도 경도 난이도(1 쉬움, 2 보통, 3 어려움) ───────── */
 const KR = {
 서울:'서울 37.566 126.978 1',부산:'부산 35.180 129.075 1',대구:'대구 35.871 128.601 1,군위 36.243 128.573 3',인천:'인천 37.456 126.705 1,강화 37.747 126.488 3',
 광주:'광주 35.160 126.851 1',대전:'대전 36.350 127.385 1',울산:'울산 35.539 129.311 1',세종:'세종 36.480 127.289 1',제주:'제주시 33.500 126.531 1,서귀포 33.254 126.560 1',
@@ -139,14 +145,863 @@ E:'런던/영국 51.51 -0.13 1,파리/프랑스 48.86 2.35 1,베를린/독일 52
 F:'카이로/이집트 30.04 31.24 1,나이로비/케냐 -1.29 36.82 1,케이프타운/남아프리카 공화국 -33.92 18.42 1,카사블랑카/모로코 33.57 -7.59 1,아디스아바바/에티오피아 9.03 38.74 1,요하네스버그/남아프리카 공화국 -26.20 28.05 1,라고스/나이지리아 6.52 3.38 1,튀니스/튀니지 36.81 10.18 1,알제/알제리 36.75 3.06 1,다카르/세네갈 14.72 -17.47 1,트리폴리/리비아 32.89 13.19 2,하르툼/수단 15.50 32.56 2,아크라/가나 5.60 -0.19 2,킨샤사/콩고 민주 공화국 -4.32 15.31 2,다르에스살람/탄자니아 -6.79 39.21 2,안타나나리보/마다가스카르 -18.88 47.51 2,루안다/앙골라 -8.84 13.23 2,라바트/모로코 34.02 -6.84 2,아부자/나이지리아 9.06 7.50 2,캄팔라/우간다 0.35 32.58 3,키갈리/르완다 -1.94 30.06 3,루사카/잠비아 -15.39 28.32 3,하라레/짐바브웨 -17.83 31.05 3,빈트후크/나미비아 -22.56 17.07 3,바마코/말리 12.64 -8.00 3,몸바사/케냐 -4.04 39.67 3,마푸투/모잠비크 -25.97 32.58 3,더반/남아프리카 공화국 -29.86 31.02 3,모가디슈/소말리아 2.04 45.34 3,팀북투/말리 16.77 -3.00 3',
 M:'워싱턴 D.C./미국 38.91 -77.04 1,뉴욕/미국 40.71 -74.01 1,로스앤젤레스/미국 34.05 -118.24 1,시카고/미국 41.88 -87.63 1,샌프란시스코/미국 37.77 -122.42 1,밴쿠버/캐나다 49.28 -123.12 1,오타와/캐나다 45.42 -75.70 1,멕시코시티/멕시코 19.43 -99.13 1,아바나/쿠바 23.11 -82.37 1,브라질리아/브라질 -15.79 -47.88 1,리우데자네이루/브라질 -22.91 -43.17 1,부에노스아이레스/아르헨티나 -34.60 -58.38 1,산티아고/칠레 -33.45 -70.67 1,리마/페루 -12.05 -77.04 1,보고타/콜롬비아 4.71 -74.07 1,시애틀/미국 47.61 -122.33 2,토론토/캐나다 43.65 -79.38 2,몬트리올/캐나다 45.50 -73.57 2,마이애미/미국 25.76 -80.19 2,휴스턴/미국 29.76 -95.37 2,보스턴/미국 42.36 -71.06 2,애틀랜타/미국 33.75 -84.39 2,상파울루/브라질 -23.55 -46.63 2,키토/에콰도르 -0.18 -78.47 2,카라카스/베네수엘라 10.48 -66.90 2,라파스/볼리비아 -16.49 -68.12 2,파나마시티/파나마 8.98 -79.52 2,몬테비데오/우루과이 -34.90 -56.16 2,디트로이트/미국 42.33 -83.05 3,덴버/미국 39.74 -104.99 3,뉴올리언스/미국 29.95 -90.07 3,피츠버그/미국 40.44 -80.00 3,댈러스/미국 32.78 -96.80 3,앵커리지/미국 61.22 -149.90 3,캘거리/캐나다 51.05 -114.07 3,몬테레이/멕시코 25.69 -100.32 3,산호세/코스타리카 9.93 -84.08 3,마나우스/브라질 -3.12 -60.02 3,쿠스코/페루 -13.53 -71.97 3,아순시온/파라과이 -25.26 -57.58 3,우수아이아/아르헨티나 -54.80 -68.30 3',
 O:'캔버라/오스트레일리아 -35.28 149.13 1,시드니/오스트레일리아 -33.87 151.21 1,웰링턴/뉴질랜드 -41.29 174.78 1,멜버른/오스트레일리아 -37.81 144.96 2,오클랜드/뉴질랜드 -36.85 174.76 2,퍼스/오스트레일리아 -31.95 115.86 2,호놀룰루/미국 21.31 -157.86 2,브리즈번/오스트레일리아 -27.47 153.03 3,다윈/오스트레일리아 -12.46 130.85 3,포트모르즈비/파푸아뉴기니 -9.44 147.18 3,수바/피지 -18.14 178.44 3,누메아/누벨칼레도니 -22.27 166.45 3'};
+/* names per line: Korean|English|Japanese|Chinese[|Spanish|French]  (Wikidata, CC0) */
+const TR={K:`
+군위|Gunwi|軍威|军威
+강화|Ganghwa|江華|江华
+제주시|Jeju|済州|济州
+서귀포|Seogwipo|西帰浦|西归浦
+수원|Suwon|水原|水原
+성남|Seongnam|城南|城南
+고양|Goyang|高陽|高阳
+용인|Yongin|龍仁|龙仁
+부천|Bucheon|富川|富川
+안산|Ansan|安山|安山
+안양|Anyang|安養|安养
+남양주|Namyangju|南楊州|南杨州
+화성|Hwaseong|華城|华城
+평택|Pyeongtaek|平沢|平泽
+의정부|Uijeongbu|議政府|议政府
+시흥|Siheung|始興|始兴
+파주|Paju|坡州|坡州
+광명|Gwangmyeong|光明|光明
+김포|Gimpo|金浦|金浦
+군포|Gunpo|軍浦|军浦
+광주(경기)|Gwangju (Gyeonggi)|広州(京畿)|广州(京畿)
+이천|Icheon|利川|利川
+양주|Yangju|楊州|杨州
+오산|Osan|烏山|乌山
+구리|Guri|九里|九里
+안성|Anseong|安城|安城
+포천|Pocheon|抱川|抱川
+의왕|Uiwang|義王|义王
+하남|Hanam|河南|河南
+여주|Yeoju|驪州|骊州
+동두천|Dongducheon|東豆川|东豆川
+과천|Gwacheon|果川|果川
+양평|Yangpyeong|楊平|杨平
+가평|Gapyeong|加平|加平
+연천|Yeoncheon|漣川|涟川
+춘천|Chuncheon|春川|春川
+원주|Wonju|原州|原州
+강릉|Gangneung|江陵|江陵
+속초|Sokcho|束草|束草
+동해시|Donghae|東海|东海
+태백|Taebaek|太白|太白
+삼척|Samcheok|三陟|三陟
+평창|Pyeongchang|平昌|平昌
+홍천|Hongcheon|洪川|洪川
+횡성|Hoengseong|横城|横城
+영월|Yeongwol|寧越|宁越
+정선|Jeongseon|旌善|旌善
+철원|Cheorwon|鉄原|铁原
+화천|Hwacheon|華川|华川
+양구|Yanggu|楊口|杨口
+인제|Inje|麟蹄|麟蹄
+고성(강원)|Goseong (Gangwon)|高城(江原)|高城(江原)
+양양|Yangyang|襄陽|襄阳
+청주|Cheongju|清州|清州
+충주|Chungju|忠州|忠州
+제천|Jecheon|堤川|堤川
+보은|Boeun|報恩|报恩
+옥천|Okcheon|沃川|沃川
+영동|Yeongdong|永同|永同
+증평|Jeungpyeong|曽坪|曾坪
+진천|Jincheon|鎮川|镇川
+괴산|Goesan|槐山|槐山
+음성|Eumseong|陰城|阴城
+단양|Danyang|丹陽|丹阳
+천안|Cheonan|天安|天安
+공주|Gongju|公州|公州
+보령|Boryeong|保寧|保宁
+서산|Seosan|瑞山|瑞山
+논산|Nonsan|論山|论山
+계룡|Gyeryong|鶏龍|鸡龙
+당진|Dangjin|唐津|唐津
+금산|Geumsan|錦山|锦山
+부여|Buyeo|扶余|扶余
+서천|Seocheon|舒川|舒川
+청양|Cheongyang|青陽|青阳
+홍성|Hongseong|洪城|洪城
+예산|Yesan|礼山|礼山
+태안|Taean|泰安|泰安
+전주|Jeonju|全州|全州
+군산|Gunsan|群山|群山
+익산|Iksan|益山|益山
+정읍|Jeongeup|井邑|井邑
+남원|Namwon|南原|南原
+김제|Gimje|金堤|金堤
+완주|Wanju|完州|完州
+진안|Jinan|鎮安|镇安
+무주|Muju|茂朱|茂朱
+장수|Jangsu|長水|长水
+임실|Imsil|任実|任实
+순창|Sunchang|淳昌|淳昌
+고창|Gochang|高敞|高敞
+부안|Buan|扶安|扶安
+목포|Mokpo|木浦|木浦
+여수|Yeosu|麗水|丽水
+순천|Suncheon|順天|顺天
+나주|Naju|羅州|罗州
+광양|Gwangyang|光陽|光阳
+담양|Damyang|潭陽|潭阳
+곡성|Gokseong|谷城|谷城
+구례|Gurye|求礼|求礼
+고흥|Goheung|高興|高兴
+보성|Boseong|宝城|宝城
+화순|Hwasun|和順|和顺
+장흥|Jangheung|長興|长兴
+강진|Gangjin|康津|康津
+해남|Haenam|海南|海南
+영암|Yeongam|霊岩|灵岩
+무안|Muan|務安|务安
+함평|Hampyeong|咸平|咸平
+영광|Yeonggwang|霊光|灵光
+장성|Jangseong|長城|长城
+완도|Wando|莞島|莞岛
+진도|Jindo|珍島|珍岛
+신안|Sinan|新安|新安
+포항|Pohang|浦項|浦项
+경주|Gyeongju|慶州|庆州
+안동|Andong|安東|安东
+김천|Gimcheon|金泉|金泉
+구미|Gumi|亀尾|龟尾
+영주|Yeongju|栄州|荣州
+영천|Yeongcheon|永川|永川
+상주|Sangju|尚州|尚州
+문경|Mungyeong|聞慶|闻庆
+경산|Gyeongsan|慶山|庆山
+의성|Uiseong|義城|义城
+청송|Cheongsong|青松|青松
+영양|Yeongyang|英陽|英阳
+영덕|Yeongdeok|盈徳|盈德
+청도|Cheongdo|清道|清道
+고령|Goryeong|高霊|高灵
+성주|Seongju|星州|星州
+칠곡|Chilgok|漆谷|漆谷
+예천|Yecheon|醴泉|醴泉
+봉화|Bonghwa|奉化|奉化
+울진|Uljin|蔚珍|蔚珍
+울릉|Ulleung|鬱陵|郁陵
+창원|Changwon|昌原|昌原
+진주|Jinju|晋州|晋州
+통영|Tongyeong|統営|统营
+김해|Gimhae|金海|金海
+밀양|Miryang|密陽|密阳
+거제|Geoje|巨済|巨济
+양산|Yangsan|梁山|梁山
+의령|Uiryeong|宜寧|宜宁
+함안|Haman|咸安|咸安
+창녕|Changnyeong|昌寧|昌宁
+고성(경남)|Goseong (Gyeongnam)|固城(慶南)|固城(庆南)
+남해군|Namhae|南海|南海
+하동|Hadong|河東|河东
+산청|Sancheong|山清|山清
+함양|Hamyang|咸陽|咸阳
+거창|Geochang|居昌|居昌
+합천|Hapcheon|陜川|陕川
+서울|Seoul|ソウル|首尔|Seúl|Séoul
+부산|Busan|釜山|釜山
+대구|Daegu|大邱|大邱
+인천|Incheon|仁川|仁川
+광주|Gwangju|光州|光州
+대전|Daejeon|大田|大田
+울산|Ulsan|蔚山|蔚山
+세종|Sejong|世宗|世宗
+아산|Asan|牙山|牙山
+사천|Sacheon|泗川|泗川`,
+W:`
+서울|Seoul|ソウル|首尔|Seúl|Séoul
+평양|Pyongyang|平壌|平壤|Pionyang|Pyongyang
+도쿄|Tokyo|東京|东京|Tokio|Tokyo
+베이징|Beijing|北京|北京|Pekín|Pékin
+타이베이|Taipei|台北|台北|Taipéi|Taipei
+방콕|Bangkok|バンコク|曼谷
+하노이|Hanoi|ハノイ|河内|Hanói|Hanoï
+마닐라|Manila|マニラ|马尼拉|Manila|Manille
+싱가포르|Singapore|シンガポール|新加坡|Singapur|Singapour
+자카르타|Jakarta|ジャカルタ|雅加达|Yakarta|Jakarta
+뉴델리|New Delhi|ニューデリー|新德里|Nueva Delhi|New Delhi
+울란바토르|Ulaanbaatar|ウランバートル|乌兰巴托|Ulán Bator|Oulan-Bator
+쿠알라룸푸르|Kuala Lumpur|クアラルンプール|吉隆坡
+테헤란|Tehran|テヘラン|德黑兰|Teherán|Téhéran
+바그다드|Baghdad|バグダード|巴格达|Bagdad|Bagdad
+리야드|Riyadh|リヤド|利雅得|Riad|Riyad
+앙카라|Ankara|アンカラ|安卡拉
+상하이|Shanghai|上海|上海|Shanghái|Shanghaï
+홍콩|Hong Kong|香港|香港
+오사카|Osaka|大阪|大阪
+삿포로|Sapporo|札幌|札幌
+호찌민|Ho Chi Minh City|ホーチミン|胡志明|Ciudad Ho Chi Minh|Hô Chi Minh-Ville
+뭄바이|Mumbai|ムンバイ|孟买|Bombay|Bombay
+두바이|Dubai|ドバイ|迪拜|Dubái|Dubaï
+이스탄불|Istanbul|イスタンブール|伊斯坦布尔|Estambul|Istanbul
+카트만두|Kathmandu|カトマンズ|加德满都|Katmandú|Katmandou
+다카|Dhaka|ダッカ|达卡|Daca|Dacca
+텔아비브|Tel Aviv|テルアビブ|特拉维夫
+카불|Kabul|カーブル|喀布尔|Kabul|Kaboul
+이슬라마바드|Islamabad|イスラマバード|伊斯兰堡
+프놈펜|Phnom Penh|プノンペン|金边|Nom Pen|Phnom Penh
+양곤|Yangon|ヤンゴン|仰光|Rangún|Rangoun
+비엔티안|Vientiane|ヴィエンチャン|万象|Vientián|Vientiane
+도하|Doha|ドーハ|多哈
+타슈켄트|Tashkent|タシュケント|塔什干|Taskent|Tachkent
+아스타나|Astana|アスタナ|阿斯塔纳|Astaná|Astana
+알마티|Almaty|アルマトイ|阿拉木图
+벵갈루루|Bengaluru|ベンガルール|班加罗尔|Bangalore|Bengaluru
+콜카타|Kolkata|コルカタ|加尔各答|Calcuta|Calcutta
+콜롬보|Colombo|コロンボ|科伦坡
+시안|Xi'an|西安|西安
+충칭|Chongqing|重慶|重庆
+라싸|Lhasa|ラサ|拉萨|Lhasa|Lhassa
+우루무치|Ürümqi|ウルムチ|乌鲁木齐|Urumqi|Ürümqi
+바쿠|Baku|バクー|巴库|Bakú|Bakou
+암만|Amman|アンマン|安曼|Amán|Amman
+메카|Mecca|メッカ|麦加|La Meca|La Mecque
+무스카트|Muscat|マスカット|马斯喀特|Mascate|Mascate
+블라디보스토크|Vladivostok|ウラジオストク|符拉迪沃斯托克
+이르쿠츠크|Irkutsk|イルクーツク|伊尔库茨克|Irkutsk|Irkoutsk
+노보시비르스크|Novosibirsk|ノヴォシビルスク|新西伯利亚|Novosibirsk|Novossibirsk
+런던|London|ロンドン|伦敦|Londres|Londres
+파리|Paris|パリ|巴黎|París|Paris
+베를린|Berlin|ベルリン|柏林|Berlín|Berlin
+로마|Rome|ローマ|罗马|Roma|Rome
+마드리드|Madrid|マドリード|马德里
+모스크바|Moscow|モスクワ|莫斯科|Moscú|Moscou
+아테네|Athens|アテネ|雅典|Atenas|Athènes
+빈|Vienna|ウィーン|维也纳|Viena|Vienne
+암스테르담|Amsterdam|アムステルダム|阿姆斯特丹|Ámsterdam|Amsterdam
+스톡홀름|Stockholm|ストックホルム|斯德哥尔摩|Estocolmo|Stockholm
+오슬로|Oslo|オスロ|奥斯陆
+헬싱키|Helsinki|ヘルシンキ|赫尔辛基
+코펜하겐|Copenhagen|コペンハーゲン|哥本哈根|Copenhague|Copenhague
+리스본|Lisbon|リスボン|里斯本|Lisboa|Lisbonne
+바르샤바|Warsaw|ワルシャワ|华沙|Varsovia|Varsovie
+프라하|Prague|プラハ|布拉格|Praga|Prague
+키이우|Kyiv|キーウ|基辅|Kiev|Kiev
+브뤼셀|Brussels|ブリュッセル|布鲁塞尔|Bruselas|Bruxelles
+더블린|Dublin|ダブリン|都柏林|Dublín|Dublin
+부다페스트|Budapest|ブダペスト|布达佩斯
+바르셀로나|Barcelona|バルセロナ|巴塞罗那|Barcelona|Barcelone
+밀라노|Milan|ミラノ|米兰|Milán|Milan
+뮌헨|Munich|ミュンヘン|慕尼黑|Múnich|Munich
+베른|Bern|ベルン|伯尔尼|Berna|Berne
+부쿠레슈티|Bucharest|ブカレスト|布加勒斯特|Bucarest|Bucarest
+소피아|Sofia|ソフィア|索非亚|Sofía|Sofia
+베오그라드|Belgrade|ベオグラード|贝尔格莱德|Belgrado|Belgrade
+레이캬비크|Reykjavík|レイキャヴィーク|雷克雅未克|Reikiavik|Reykjavik
+상트페테르부르크|Saint Petersburg|サンクトペテルブルク|圣彼得堡|San Petersburgo|Saint-Pétersbourg
+에든버러|Edinburgh|エディンバラ|爱丁堡|Edimburgo|Édimbourg
+로테르담|Rotterdam|ロッテルダム|鹿特丹|Róterdam|Rotterdam
+함부르크|Hamburg|ハンブルク|汉堡|Hamburgo|Hambourg
+프랑크푸르트|Frankfurt|フランクフルト|法兰克福|Fráncfort|Francfort
+마르세유|Marseille|マルセイユ|马赛|Marsella|Marseille
+나폴리|Naples|ナポリ|那不勒斯|Nápoles|Naples
+자그레브|Zagreb|ザグレブ|萨格勒布
+리가|Riga|リーガ|里加
+탈린|Tallinn|タリン|塔林|Tallin|Tallinn
+빌뉴스|Vilnius|ヴィルニュス|维尔纽斯|Vilna|Vilnius
+사라예보|Sarajevo|サラエヴォ|萨拉热窝
+툴루즈|Toulouse|トゥールーズ|图卢兹
+리버풀|Liverpool|リヴァプール|利物浦
+포르투|Porto|ポルト|波尔图|Oporto|Porto
+베르겐|Bergen|ベルゲン|卑尔根
+민스크|Minsk|ミンスク|明斯克
+카이로|Cairo|カイロ|开罗|El Cairo|Le Caire
+나이로비|Nairobi|ナイロビ|内罗毕
+케이프타운|Cape Town|ケープタウン|开普敦|Ciudad del Cabo|Le Cap
+카사블랑카|Casablanca|カサブランカ|卡萨布兰卡
+아디스아바바|Addis Ababa|アディスアベバ|亚的斯亚贝巴|Adís Abeba|Addis-Abeba
+요하네스버그|Johannesburg|ヨハネスブルグ|约翰内斯堡|Johannesburgo|Johannesbourg
+라고스|Lagos|ラゴス|拉各斯
+튀니스|Tunis|チュニス|突尼斯|Túnez|Tunis
+알제|Algiers|アルジェ|阿尔及尔|Argel|Alger
+다카르|Dakar|ダカール|达喀尔
+트리폴리|Tripoli|トリポリ|的黎波里|Trípoli|Tripoli
+하르툼|Khartoum|ハルツーム|喀土穆|Jartum|Khartoum
+아크라|Accra|アクラ|阿克拉|Acra|Accra
+킨샤사|Kinshasa|キンシャサ|金沙萨|Kinsasa|Kinshasa
+다르에스살람|Dar es Salaam|ダルエスサラーム|达累斯萨拉姆|Dar es Salaam|Dar es Salam
+안타나나리보|Antananarivo|アンタナナリボ|塔那那利佛
+루안다|Luanda|ルアンダ|罗安达
+라바트|Rabat|ラバト|拉巴特
+아부자|Abuja|アブジャ|阿布贾|Abuya|Abuja
+캄팔라|Kampala|カンパラ|坎帕拉
+키갈리|Kigali|キガリ|基加利
+루사카|Lusaka|ルサカ|卢萨卡
+하라레|Harare|ハラレ|哈拉雷
+빈트후크|Windhoek|ウィントフック|温得和克
+바마코|Bamako|バマコ|巴马科
+몸바사|Mombasa|モンバサ|蒙巴萨
+마푸투|Maputo|マプト|马普托
+더반|Durban|ダーバン|德班
+모가디슈|Mogadishu|モガディシュ|摩加迪休|Mogadiscio|Mogadiscio
+팀북투|Timbuktu|トンブクトゥ|通布图|Tombuctú|Tombouctou
+워싱턴 D.C.|Washington, D.C.|ワシントンD.C.|华盛顿|Washington D. C.|Washington
+뉴욕|New York|ニューヨーク|纽约|Nueva York|New York
+로스앤젤레스|Los Angeles|ロサンゼルス|洛杉矶|Los Ángeles|Los Angeles
+시카고|Chicago|シカゴ|芝加哥
+샌프란시스코|San Francisco|サンフランシスコ|旧金山
+밴쿠버|Vancouver|バンクーバー|温哥华
+오타와|Ottawa|オタワ|渥太华
+멕시코시티|Mexico City|メキシコシティ|墨西哥城|Ciudad de México|Mexico
+아바나|Havana|ハバナ|哈瓦那|La Habana|La Havane
+브라질리아|Brasília|ブラジリア|巴西利亚|Brasilia|Brasilia
+리우데자네이루|Rio de Janeiro|リオデジャネイロ|里约热内卢|Río de Janeiro|Rio de Janeiro
+부에노스아이레스|Buenos Aires|ブエノスアイレス|布宜诺斯艾利斯
+산티아고|Santiago|サンティアゴ|圣地亚哥|Santiago de Chile|Santiago
+리마|Lima|リマ|利马
+보고타|Bogotá|ボゴタ|波哥大|Bogotá|Bogota
+시애틀|Seattle|シアトル|西雅图
+토론토|Toronto|トロント|多伦多
+몬트리올|Montreal|モントリオール|蒙特利尔|Montreal|Montréal
+마이애미|Miami|マイアミ|迈阿密
+휴스턴|Houston|ヒューストン|休斯敦
+보스턴|Boston|ボストン|波士顿
+애틀랜타|Atlanta|アトランタ|亚特兰大
+상파울루|São Paulo|サンパウロ|圣保罗
+키토|Quito|キト|基多
+카라카스|Caracas|カラカス|卡拉卡斯
+라파스|La Paz|ラパス|拉巴斯
+파나마시티|Panama City|パナマシティ|巴拿马城|Ciudad de Panamá|Panama
+몬테비데오|Montevideo|モンテビデオ|蒙得维的亚
+디트로이트|Detroit|デトロイト|底特律|Detroit|Détroit
+덴버|Denver|デンバー|丹佛
+뉴올리언스|New Orleans|ニューオーリンズ|新奥尔良|Nueva Orleans|La Nouvelle-Orléans
+피츠버그|Pittsburgh|ピッツバーグ|匹兹堡
+댈러스|Dallas|ダラス|达拉斯
+앵커리지|Anchorage|アンカレッジ|安克雷奇
+캘거리|Calgary|カルガリー|卡尔加里
+몬테레이|Monterrey|モンテレイ|蒙特雷
+산호세|San José|サンホセ|圣何塞
+마나우스|Manaus|マナウス|马瑙斯|Manaos|Manaus
+쿠스코|Cusco|クスコ|库斯科|Cusco|Cuzco
+아순시온|Asunción|アスンシオン|亚松森|Asunción|Asuncion
+우수아이아|Ushuaia|ウシュアイア|乌斯怀亚|Ushuaia|Ushuaïa
+캔버라|Canberra|キャンベラ|堪培拉
+시드니|Sydney|シドニー|悉尼|Sídney|Sydney
+웰링턴|Wellington|ウェリントン|惠灵顿
+멜버른|Melbourne|メルボルン|墨尔本
+오클랜드|Auckland|オークランド|奥克兰
+퍼스|Perth|パース|珀斯
+호놀룰루|Honolulu|ホノルル|火奴鲁鲁
+브리즈번|Brisbane|ブリスベン|布里斯班
+다윈|Darwin|ダーウィン|达尔文
+포트모르즈비|Port Moresby|ポートモレスビー|莫尔兹比港|Puerto Moresby|Port Moresby
+수바|Suva|スバ|苏瓦
+누메아|Nouméa|ヌメア|努美阿|Numea|Nouméa`,
+};
+/* region code, latitude, longitude, level, then the names */
+const NEW={J:`
+JP-01 43.062 141.354 1 삿포로|Sapporo|札幌|札幌
+JP-01 41.769 140.729 2 하코다테|Hakodate|函館|函馆
+JP-01 43.771 142.365 2 아사히카와|Asahikawa|旭川|旭川
+JP-01 42.985 144.382 3 구시로|Kushiro|釧路|钏路
+JP-01 42.924 143.196 3 오비히로|Obihiro|帯広|带广
+JP-01 43.191 140.994 3 오타루|Otaru|小樽|小樽
+JP-01 45.332 141.828 3 왓카나이|Wakkanai|稚内|稚内
+JP-02 40.823 140.747 1 아오모리|Aomori|青森|青森
+JP-02 40.603 140.464 3 히로사키|Hirosaki|弘前|弘前
+JP-02 40.512 141.488 3 하치노헤|Hachinohe|八戸|八户
+JP-03 39.745 141.269 2 모리오카|Morioka|盛岡|盛冈
+JP-04 38.268 140.869 1 센다이|Sendai|仙台|仙台
+JP-05 39.72 140.103 2 아키타|Akita|秋田|秋田
+JP-06 38.255 140.34 2 야마가타|Yamagata|山形|山形
+JP-06 38.915 139.837 3 사카타|Sakata|酒田|酒田
+JP-07 37.761 140.475 1 후쿠시마|Fukushima|福島|福岛
+JP-07 37.495 139.93 3 아이즈와카마쓰|Aizuwakamatsu|会津若松|会津若松
+JP-07 37.05 140.888 3 이와키|Iwaki|いわき|磐城
+JP-08 36.366 140.471 2 미토|Mito|水戸|水户
+JP-08 36.083 140.076 3 쓰쿠바|Tsukuba|つくば|筑波
+JP-09 36.555 139.883 2 우쓰노미야|Utsunomiya|宇都宮|宇都宫
+JP-09 36.72 139.698 3 닛코|Nikko|日光|日光
+JP-10 36.39 139.063 2 마에바시|Maebashi|前橋|前桥
+JP-11 35.861 139.646 2 사이타마|Saitama|さいたま|埼玉
+JP-12 35.607 140.106 2 지바|Chiba|千葉|千叶
+JP-12 35.777 140.318 3 나리타|Narita|成田|成田
+JP-13 35.689 139.692 1 도쿄|Tokyo|東京|东京|Tokio|Tokyo
+JP-14 35.45 139.634 1 요코하마|Yokohama|横浜|横滨
+JP-14 35.319 139.547 3 가마쿠라|Kamakura|鎌倉|镰仓
+JP-14 35.265 139.152 3 오다와라|Odawara|小田原|小田原
+JP-15 37.916 139.036 1 니가타|Niigata|新潟|新潟
+JP-15 37.445 138.857 3 나가오카|Nagaoka|長岡|长冈
+JP-15 38.044 138.39 3 사도|Sado|佐渡|佐渡
+JP-16 36.696 137.214 2 도야마|Toyama|富山|富山
+JP-17 36.561 136.656 1 가나자와|Kanazawa|金沢|金泽
+JP-17 37.391 136.899 3 와지마|Wajima|輪島|轮岛
+JP-18 36.064 136.22 2 후쿠이|Fukui|福井|福井
+JP-18 35.645 136.056 3 쓰루가|Tsuruga|敦賀|敦贺
+JP-19 35.662 138.568 2 고후|Kofu|甲府|甲府
+JP-20 36.649 138.195 1 나가노|Nagano|長野|长野
+JP-20 36.238 137.972 3 마쓰모토|Matsumoto|松本|松本
+JP-21 35.426 136.759 2 기후|Gifu|岐阜|岐阜
+JP-21 36.146 137.252 3 다카야마|Takayama|高山|高山
+JP-22 34.976 138.382 2 시즈오카|Shizuoka|静岡|静冈
+JP-22 34.711 137.726 3 하마마쓰|Hamamatsu|浜松|滨松
+JP-23 35.181 136.906 1 나고야|Nagoya|名古屋|名古屋
+JP-23 34.769 137.392 3 도요하시|Toyohashi|豊橋|丰桥
+JP-23 35.082 137.156 3 도요타|Toyota|豊田|丰田
+JP-24 34.718 136.506 2 쓰|Tsu|津|津
+JP-24 34.965 136.624 3 욧카이치|Yokkaichi|四日市|四日市
+JP-24 34.488 136.709 3 이세|Ise|伊勢|伊势
+JP-25 35.018 135.855 2 오쓰|Otsu|大津|大津
+JP-25 35.274 136.26 3 히코네|Hikone|彦根|彦根
+JP-26 35.012 135.768 1 교토|Kyoto|京都|京都|Kioto|Kyoto
+JP-26 35.475 135.386 3 마이즈루|Maizuru|舞鶴|舞鹤
+JP-27 34.694 135.502 1 오사카|Osaka|大阪|大阪
+JP-27 34.573 135.483 3 사카이|Sakai|堺|堺
+JP-28 34.69 135.195 1 고베|Kobe|神戸|神户
+JP-28 34.815 134.685 2 히메지|Himeji|姫路|姬路
+JP-28 35.544 134.82 3 도요오카|Toyooka|豊岡|丰冈
+JP-29 34.685 135.805 1 나라|Nara|奈良|奈良
+JP-30 34.23 135.171 2 와카야마|Wakayama|和歌山|和歌山
+JP-31 35.494 134.222 2 돗토리|Tottori|鳥取|鸟取
+JP-31 35.428 133.331 3 요나고|Yonago|米子|米子
+JP-32 35.468 133.049 2 마쓰에|Matsue|松江|松江
+JP-32 35.402 132.685 3 이즈모|Izumo|出雲|出云
+JP-33 34.655 133.92 2 오카야마|Okayama|岡山|冈山
+JP-33 34.585 133.772 3 구라시키|Kurashiki|倉敷|仓敷
+JP-34 34.385 132.455 1 히로시마|Hiroshima|広島|广岛
+JP-34 34.523 133.338 3 후쿠야마|Fukuyama|福山|福山
+JP-34 34.249 132.566 3 구레|Kure|呉|吴
+JP-35 34.178 131.474 2 야마구치|Yamaguchi|山口|山口
+JP-35 33.958 130.941 2 시모노세키|Shimonoseki|下関|下关
+JP-36 34.07 134.555 2 도쿠시마|Tokushima|徳島|德岛
+JP-37 34.343 134.047 2 다카마쓰|Takamatsu|高松|高松
+JP-38 33.839 132.766 2 마쓰야마|Matsuyama|松山|松山
+JP-38 34.066 132.998 3 이마바리|Imabari|今治|今治
+JP-38 33.223 132.561 3 우와지마|Uwajima|宇和島|宇和岛
+JP-39 33.559 133.531 2 고치|Kochi|高知|高知
+JP-40 33.59 130.402 1 후쿠오카|Fukuoka|福岡|福冈
+JP-40 33.883 130.875 2 기타큐슈|Kitakyushu|北九州|北九州
+JP-40 33.319 130.508 3 구루메|Kurume|久留米|久留米
+JP-41 33.264 130.301 2 사가|Saga|佐賀|佐贺
+JP-41 33.45 129.968 3 가라쓰|Karatsu|唐津|唐津
+JP-42 32.75 129.88 1 나가사키|Nagasaki|長崎|长崎
+JP-42 33.18 129.715 3 사세보|Sasebo|佐世保|佐世保
+JP-43 32.803 130.708 1 구마모토|Kumamoto|熊本|熊本
+JP-43 32.459 130.193 3 아마쿠사|Amakusa|天草|天草
+JP-44 33.24 131.609 2 오이타|Oita|大分|大分
+JP-44 33.285 131.491 3 벳푸|Beppu|別府|别府
+JP-45 31.908 131.42 2 미야자키|Miyazaki|宮崎|宫崎
+JP-45 32.582 131.665 3 노베오카|Nobeoka|延岡|延冈
+JP-46 31.597 130.557 1 가고시마|Kagoshima|鹿児島|鹿儿岛
+JP-46 28.377 129.494 3 아마미|Amami|奄美|奄美
+JP-47 26.212 127.679 1 나하|Naha|那覇|那霸`,
+H:`
+CN-BJ 39.904 116.408 1 베이징|Beijing|北京|北京|Pekín|Pékin
+CN-TJ 39.147 117.206 1 톈진|Tianjin|天津|天津
+CN-HE 38.042 114.51 2 스자좡|Shijiazhuang|石家荘|石家庄
+CN-HE 39.629 118.174 3 탕산|Tangshan|唐山|唐山
+CN-HE 39.94 119.588 3 친황다오|Qinhuangdao|秦皇島|秦皇岛
+CN-HE 40.974 117.932 3 청더|Chengde|承徳|承德
+CN-HE 38.867 115.485 3 바오딩|Baoding|保定|保定
+CN-SX 37.873 112.542 2 타이위안|Taiyuan|太原|太原
+CN-SX 40.094 113.291 3 다퉁|Datong|大同|大同
+CN-NM 40.815 111.663 2 후허하오터|Hohhot|フフホト|呼和浩特
+CN-NM 40.656 109.835 3 바오터우|Baotou|包頭|包头
+CN-NM 39.815 109.998 3 어얼둬쓰|Ordos|オルドス|鄂尔多斯
+CN-LN 41.802 123.428 1 선양|Shenyang|瀋陽|沈阳
+CN-LN 38.9 121.6 1 다롄|Dalian|大連|大连
+CN-LN 40.117 124.383 3 단둥|Dandong|丹東|丹东
+CN-LN 41.107 122.989 3 안산|Anshan|鞍山|鞍山
+CN-JL 43.88 125.323 2 창춘|Changchun|長春|长春
+CN-JL 43.846 126.562 3 지린|Jilin|吉林|吉林
+CN-JL 42.904 129.507 3 옌지|Yanji|延吉|延吉
+CN-HL 45.75 126.633 1 하얼빈|Harbin|ハルビン|哈尔滨
+CN-HL 47.34 123.951 3 치치하얼|Qiqihar|チチハル|齐齐哈尔
+CN-HL 44.586 129.6 3 무단장|Mudanjiang|牡丹江|牡丹江
+CN-SH 31.232 121.469 1 상하이|Shanghai|上海|上海|Shanghái|Shanghaï
+CN-JS 32.061 118.779 1 난징|Nanjing|南京|南京|Nankín|Nankin
+CN-JS 31.3 120.619 2 쑤저우|Suzhou|蘇州|苏州
+CN-JS 31.567 120.283 3 우시|Wuxi|無錫|无锡
+CN-JS 34.261 117.186 3 쉬저우|Xuzhou|徐州|徐州
+CN-JS 34.591 119.18 3 롄윈강|Lianyungang|連雲港|连云港
+CN-ZJ 30.25 120.168 1 항저우|Hangzhou|杭州|杭州
+CN-ZJ 29.875 121.549 2 닝보|Ningbo|寧波|宁波
+CN-ZJ 27.999 120.656 3 원저우|Wenzhou|温州|温州
+CN-AH 31.864 117.281 2 허페이|Hefei|合肥|合肥
+CN-AH 31.334 118.362 3 우후|Wuhu|蕪湖|芜湖
+CN-FJ 26.077 119.292 2 푸저우|Fuzhou|福州|福州
+CN-FJ 24.48 118.082 2 샤먼|Xiamen|廈門|厦门
+CN-FJ 24.914 118.586 3 취안저우|Quanzhou|泉州|泉州
+CN-JX 28.684 115.887 2 난창|Nanchang|南昌|南昌
+CN-JX 29.294 117.204 3 징더전|Jingdezhen|景徳鎮|景德镇
+CN-JX 29.705 116.002 3 주장|Jiujiang|九江|九江
+CN-SD 36.667 116.983 2 지난|Jinan|済南|济南
+CN-SD 36.117 120.4 1 칭다오|Qingdao|青島|青岛
+CN-SD 37.464 121.448 3 옌타이|Yantai|煙台|烟台
+CN-SD 37.5 122.1 3 웨이하이|Weihai|威海|威海
+CN-SD 35.6 116.983 3 취푸|Qufu|曲阜|曲阜
+CN-HA 34.749 113.661 2 정저우|Zhengzhou|鄭州|郑州
+CN-HA 34.659 112.424 2 뤄양|Luoyang|洛陽|洛阳
+CN-HA 34.795 114.345 3 카이펑|Kaifeng|開封|开封
+CN-HB 30.595 114.298 1 우한|Wuhan|武漢|武汉
+CN-HB 30.708 111.28 3 이창|Yichang|宜昌|宜昌
+CN-HN 28.199 112.971 2 창사|Changsha|長沙|长沙
+CN-HN 29.125 110.484 3 장자제|Zhangjiajie|張家界|张家界
+CN-GD 23.13 113.26 1 광저우|Guangzhou|広州|广州|Cantón|Canton
+CN-GD 22.547 114.054 1 선전|Shenzhen|深圳|深圳
+CN-GD 22.274 113.572 3 주하이|Zhuhai|珠海|珠海
+CN-GD 23.354 116.682 3 산터우|Shantou|汕頭|汕头
+CN-GX 22.819 108.315 2 난닝|Nanning|南寧|南宁
+CN-GX 25.267 110.283 2 구이린|Guilin|桂林|桂林
+CN-GX 24.326 109.428 3 류저우|Liuzhou|柳州|柳州
+CN-HI 20.02 110.32 2 하이커우|Haikou|海口|海口
+CN-HI 18.253 109.504 3 싼야|Sanya|三亜|三亚
+CN-CQ 29.55 106.507 1 충칭|Chongqing|重慶|重庆
+CN-SC 30.66 104.063 1 청두|Chengdu|成都|成都
+CN-SC 29.585 103.758 3 러산|Leshan|楽山|乐山
+CN-SC 31.467 104.738 3 몐양|Mianyang|綿陽|绵阳
+CN-GZ 26.579 106.708 2 구이양|Guiyang|貴陽|贵阳
+CN-GZ 27.705 106.934 3 쭌이|Zunyi|遵義|遵义
+CN-YN 25.043 102.706 1 쿤밍|Kunming|昆明|昆明
+CN-YN 26.881 100.221 3 리장|Lijiang|麗江|丽江
+CN-XZ 29.646 91.141 1 라싸|Lhasa|ラサ|拉萨|Lhasa|Lhassa
+CN-SN 34.261 108.942 1 시안|Xi'an|西安|西安
+CN-SN 36.595 109.486 3 옌안|Yan'an|延安|延安
+CN-GS 36.062 103.832 2 란저우|Lanzhou|蘭州|兰州
+CN-GS 40.141 94.664 3 둔황|Dunhuang|敦煌|敦煌
+CN-GS 39.811 98.286 3 자위관|Jiayuguan|嘉峪関|嘉峪关
+CN-QH 36.624 101.779 2 시닝|Xining|西寧|西宁
+CN-QH 36.403 94.904 3 거얼무|Golmud|ゴルムド|格尔木
+CN-NX 38.485 106.225 2 인촨|Yinchuan|銀川|银川
+CN-XJ 43.822 87.612 1 우루무치|Ürümqi|ウルムチ|乌鲁木齐|Urumqi|Ürümqi
+CN-XJ 39.45 75.983 3 카슈가르|Kashgar|カシュガル|喀什|Kasgar|Kachgar
+CN-XJ 42.95 89.182 3 투루판|Turpan|トルファン|吐鲁番|Turfán|Tourfan
+CN-HK 22.278 114.159 1 홍콩|Hong Kong|香港|香港
+CN-MO 22.19 113.538 2 마카오|Macau|マカオ|澳门|Macao|Macao`,
+U:`
+US-WA 47.605 -122.33 1 시애틀|Seattle|シアトル|西雅图
+US-WA 47.657 -117.424 3 스포캔|Spokane|スポケーン|斯波坎
+US-OR 45.515 -122.679 2 포틀랜드|Portland|ポートランド|波特兰
+US-CA 34.052 -118.244 1 로스앤젤레스|Los Angeles|ロサンゼルス|洛杉矶|Los Ángeles|Los Angeles
+US-CA 37.775 -122.419 1 샌프란시스코|San Francisco|サンフランシスコ|旧金山
+US-CA 32.715 -117.162 2 샌디에이고|San Diego|サンディエゴ|圣迭戈
+US-CA 38.581 -121.494 2 새크라멘토|Sacramento|サクラメント|萨克拉门托
+US-CA 36.782 -119.792 3 프레즈노|Fresno|フレズノー|弗雷斯诺
+US-CA 37.304 -121.873 3 산호세|San Jose|サンノゼ|圣何塞|San José|San Jose
+US-NV 36.167 -115.149 1 라스베이거스|Las Vegas|ラスベガス|拉斯维加斯
+US-NV 39.526 -119.812 3 리노|Reno|リノ|里诺
+US-ID 43.614 -116.238 3 보이시|Boise|ボイシ|博伊西
+US-MT 45.787 -108.537 3 빌링스|Billings|ビリングス|比灵斯
+US-MT 46.593 -112.035 3 헬레나|Helena|ヘレナ|赫勒拿
+US-WY 41.146 -104.802 3 샤이엔|Cheyenne|シャイアン|夏延
+US-UT 40.75 -111.883 2 솔트레이크시티|Salt Lake City|ソルトレイクシティ|盐湖城
+US-AZ 33.448 -112.074 1 피닉스|Phoenix|フェニックス|菲尼克斯
+US-AZ 32.222 -110.926 3 투손|Tucson|ツーソン|图森
+US-AZ 35.199 -111.631 3 플래그스태프|Flagstaff|フラッグスタッフ|弗拉格斯塔夫
+US-NM 35.084 -106.65 2 앨버커키|Albuquerque|アルバカーキ|阿尔伯克基
+US-NM 35.667 -105.967 3 샌타페이|Santa Fe|サンタフェ|圣菲
+US-CO 39.739 -104.985 1 덴버|Denver|デンバー|丹佛
+US-ND 46.877 -96.789 3 파고|Fargo|ファーゴ|法戈
+US-ND 46.808 -100.784 3 비즈마크|Bismarck|ビスマーク|俾斯麦
+US-SD 43.546 -96.731 3 수폴스|Sioux Falls|スーフォールズ|苏福尔斯
+US-SD 44.081 -103.229 3 래피드시티|Rapid City|ラピッドシティ|拉皮德城
+US-NE 41.259 -95.938 2 오마하|Omaha|オマハ|奥马哈
+US-KS 37.689 -97.336 3 위치토|Wichita|ウィチタ|威奇托
+US-OK 35.482 -97.535 2 오클라호마시티|Oklahoma City|オクラホマシティ|俄克拉何马城
+US-OK 36.131 -95.937 3 털사|Tulsa|タルサ|塔尔萨
+US-TX 29.763 -95.383 1 휴스턴|Houston|ヒューストン|休斯敦
+US-TX 32.779 -96.809 1 댈러스|Dallas|ダラス|达拉斯
+US-TX 30.3 -97.733 2 오스틴|Austin|オースティン|奥斯汀
+US-TX 29.425 -98.494 2 샌안토니오|San Antonio|サンアントニオ|圣安东尼奥
+US-TX 31.759 -106.489 2 엘패소|El Paso|エルパソ|埃尔帕索
+US-TX 35.199 -101.845 3 애머릴로|Amarillo|アマリロ|阿马里洛
+US-TX 27.743 -97.402 3 코퍼스크리스티|Corpus Christi|コーパスクリスティ|科珀斯克里斯蒂
+US-MN 44.982 -93.269 1 미니애폴리스|Minneapolis|ミネアポリス|明尼阿波利斯
+US-MN 46.784 -92.105 3 덜루스|Duluth|ダルース|德卢斯
+US-IA 41.591 -93.621 3 디모인|Des Moines|デモイン|得梅因
+US-MO 38.626 -90.199 2 세인트루이스|St. Louis|セントルイス|圣路易斯|San Luis (Misuri)|Saint-Louis
+US-MO 39.05 -94.583 2 캔자스시티|Kansas City|カンザスシティ|堪萨斯城
+US-AR 34.744 -92.288 3 리틀록|Little Rock|リトルロック|小石城
+US-LA 29.976 -90.078 1 뉴올리언스|New Orleans|ニューオーリンズ|新奥尔良|Nueva Orleans|La Nouvelle-Orléans
+US-LA 30.448 -91.179 3 배턴루지|Baton Rouge|バトンルージュ|巴吞鲁日
+US-WI 43.05 -87.95 2 밀워키|Milwaukee|ミルウォーキー|密尔沃基
+US-WI 43.075 -89.384 3 매디슨|Madison|マディソン|麦迪逊
+US-IL 41.882 -87.628 1 시카고|Chicago|シカゴ|芝加哥
+US-MI 42.332 -83.048 1 디트로이트|Detroit|デトロイト|底特律|Detroit|Détroit
+US-IN 39.769 -86.158 2 인디애나폴리스|Indianapolis|インディアナポリス|印第安纳波利斯|Indianápolis|Indianapolis
+US-OH 41.499 -81.695 2 클리블랜드|Cleveland|クリーブランド|克利夫兰
+US-OH 39.962 -83.001 2 콜럼버스|Columbus|コロンバス|哥伦布
+US-OH 39.1 -84.512 3 신시내티|Cincinnati|シンシナティ|辛辛那提
+US-KY 38.256 -85.751 3 루이빌|Louisville|ルイヴィル|路易斯维尔
+US-TN 36.162 -86.774 2 내슈빌|Nashville|ナッシュヴィル|纳什维尔
+US-TN 35.146 -90.052 2 멤피스|Memphis|メンフィス|孟菲斯
+US-TN 35.962 -83.923 3 녹스빌|Knoxville|ノックスビル|诺克斯维尔
+US-MS 32.299 -90.185 3 잭슨|Jackson|ジャクソン|杰克逊
+US-AL 33.518 -86.809 3 버밍햄|Birmingham|バーミンガム|伯明翰
+US-AL 32.368 -86.3 3 몽고메리|Montgomery|モンゴメリー|蒙哥马利
+US-GA 33.754 -84.39 1 애틀랜타|Atlanta|アトランタ|亚特兰大
+US-GA 32.051 -81.104 3 서배너|Savannah|サヴァンナ|萨凡纳
+US-FL 25.774 -80.194 1 마이애미|Miami|マイアミ|迈阿密
+US-FL 28.534 -81.387 2 올랜도|Orlando|オーランド|奥兰多
+US-FL 27.948 -82.459 2 탬파|Tampa|タンパ|坦帕
+US-FL 30.317 -81.65 3 잭슨빌|Jacksonville|ジャクソンヴィル|杰克逊维尔
+US-FL 30.438 -84.281 3 탤러해시|Tallahassee|タラハシー|塔拉赫西
+US-FL 24.56 -81.784 3 키웨스트|Key West|キーウェスト|基韦斯特|Cayo Hueso|Key West
+US-SC 32.776 -79.931 3 찰스턴|Charleston|チャールストン|查尔斯顿
+US-NC 35.227 -80.843 2 샬럿|Charlotte|シャーロット|夏洛特
+US-NC 35.78 -78.64 3 롤리|Raleigh|ローリー|罗利
+US-VA 37.541 -77.437 3 리치먼드|Richmond|リッチモンド|里士满
+US-VA 36.847 -76.285 3 노퍽|Norfolk|ノーフォーク|诺福克
+US-DC 38.895 -77.037 1 워싱턴 D.C.|Washington, D.C.|ワシントンD.C.|华盛顿|Washington D. C.|Washington
+US-MD 39.286 -76.615 2 볼티모어|Baltimore|ボルティモア|巴尔的摩
+US-PA 39.953 -75.164 1 필라델피아|Philadelphia|フィラデルフィア|费城|Filadelfia|Philadelphie
+US-PA 40.442 -80 2 피츠버그|Pittsburgh|ピッツバーグ|匹兹堡
+US-NJ 39.362 -74.425 3 애틀랜틱시티|Atlantic City|アトランティックシティ|大西洋城
+US-NY 40.713 -74.006 1 뉴욕|New York|ニューヨーク|纽约|Nueva York|New York
+US-NY 42.886 -78.878 2 버펄로|Buffalo|バッファロー|布法罗|Búfalo|Buffalo
+US-NY 42.65 -73.767 3 올버니|Albany|オールバニ|奥尔巴尼
+US-CT 41.763 -72.685 3 하트퍼드|Hartford|ハートフォード|哈特福德
+US-RI 41.824 -71.413 3 프로비던스|Providence|プロヴィデンス|普罗维登斯
+US-MA 42.36 -71.058 1 보스턴|Boston|ボストン|波士顿
+US-VT 44.476 -73.213 3 벌링턴|Burlington|バーリントン|伯灵顿
+US-ME 44.803 -68.768 3 뱅고어|Bangor|バンゴー|班戈`,
+};
+const ADM=`
+CN-AH|안후이성|Anhui|安徽省|安徽省
+CN-BJ|베이징시|Beijing|北京市|北京市|Pekín|Pékin
+CN-CQ|충칭시|Chongqing|重慶市|重庆市
+CN-FJ|푸젠성|Fujian|福建省|福建省
+CN-GD|광둥성|Guangdong|広東省|广东省
+CN-GS|간쑤성|Gansu|甘粛省|甘肃省
+CN-GX|광시 좡족 자치구|Guangxi|広西チワン族自治区|广西壮族自治区
+CN-GZ|구이저우성|Guizhou|貴州省|贵州省
+CN-HA|허난성|Henan|河南省|河南省
+CN-HB|후베이성|Hubei|湖北省|湖北省
+CN-HE|허베이성|Hebei|河北省|河北省
+CN-HI|하이난성|Hainan|海南省|海南省
+CN-HK|홍콩|Hong Kong|香港|香港
+CN-HL|헤이룽장성|Heilongjiang|黒竜江省|黑龙江省
+CN-HN|후난성|Hunan|湖南省|湖南省|Hunán|Hunan
+CN-JL|지린성|Jilin|吉林省|吉林省
+CN-JS|장쑤성|Jiangsu|江蘇省|江苏省
+CN-JX|장시성|Jiangxi|江西省|江西省
+CN-LN|랴오닝성|Liaoning|遼寧省|辽宁省
+CN-MO|마카오|Macau|マカオ|澳门|Macao|Macao
+CN-NM|내몽골 자치구|Inner Mongolia|内モンゴル自治区|内蒙古自治区|Mongolia Interior|Mongolie-Intérieure
+CN-NX|닝샤 후이족 자치구|Ningxia|寧夏回族自治区|宁夏回族自治区
+CN-QH|칭하이성|Qinghai|青海省|青海省
+CN-SC|쓰촨성|Sichuan|四川省|四川省
+CN-SD|산둥성|Shandong|山東省|山东省
+CN-SH|상하이시|Shanghai|上海市|上海市|Shanghái|Shanghaï
+CN-SN|산시성(陕西)|Shaanxi|陝西省|陕西省
+CN-SX|산시성(山西)|Shanxi|山西省|山西省
+CN-TJ|톈진시|Tianjin|天津市|天津市
+CN-XJ|신장 위구르 자치구|Xinjiang|新疆ウイグル自治区|新疆维吾尔自治区
+CN-XZ|티베트 자치구|Tibet|チベット自治区|西藏自治区|Tíbet|Tibet
+CN-YN|윈난성|Yunnan|雲南省|云南省
+CN-ZJ|저장성|Zhejiang|浙江省|浙江省
+JP-01|홋카이도|Hokkaido|北海道|北海道|Hokkaido|Hokkaidō
+JP-02|아오모리현|Aomori|青森県|青森县
+JP-03|이와테현|Iwate|岩手県|岩手县
+JP-04|미야기현|Miyagi|宮城県|宫城县
+JP-05|아키타현|Akita|秋田県|秋田县
+JP-06|야마가타현|Yamagata|山形県|山形县
+JP-07|후쿠시마현|Fukushima|福島県|福岛县
+JP-08|이바라키현|Ibaraki|茨城県|茨城县
+JP-09|도치기현|Tochigi|栃木県|栃木县
+JP-10|군마현|Gunma|群馬県|群马县
+JP-11|사이타마현|Saitama|埼玉県|埼玉县
+JP-12|지바현|Chiba|千葉県|千叶县
+JP-13|도쿄도|Tokyo|東京都|东京都|Tokio|Tokyo
+JP-14|가나가와현|Kanagawa|神奈川県|神奈川县
+JP-15|니가타현|Niigata|新潟県|新潟县
+JP-16|도야마현|Toyama|富山県|富山县
+JP-17|이시카와현|Ishikawa|石川県|石川县
+JP-18|후쿠이현|Fukui|福井県|福井县
+JP-19|야마나시현|Yamanashi|山梨県|山梨县
+JP-20|나가노현|Nagano|長野県|长野县
+JP-21|기후현|Gifu|岐阜県|岐阜县
+JP-22|시즈오카현|Shizuoka|静岡県|静冈县
+JP-23|아이치현|Aichi|愛知県|爱知县
+JP-24|미에현|Mie|三重県|三重县
+JP-25|시가현|Shiga|滋賀県|滋贺县
+JP-26|교토부|Kyoto|京都府|京都府|Kioto|Kyoto
+JP-27|오사카부|Osaka|大阪府|大阪府
+JP-28|효고현|Hyōgo|兵庫県|兵库县
+JP-29|나라현|Nara|奈良県|奈良县
+JP-30|와카야마현|Wakayama|和歌山県|和歌山县
+JP-31|돗토리현|Tottori|鳥取県|鸟取县
+JP-32|시마네현|Shimane|島根県|岛根县
+JP-33|오카야마현|Okayama|岡山県|冈山县
+JP-34|히로시마현|Hiroshima|広島県|广岛县
+JP-35|야마구치현|Yamaguchi|山口県|山口县
+JP-36|도쿠시마현|Tokushima|徳島県|德岛县
+JP-37|가가와현|Kagawa|香川県|香川县
+JP-38|에히메현|Ehime|愛媛県|爱媛县
+JP-39|고치현|Kōchi|高知県|高知县
+JP-40|후쿠오카현|Fukuoka|福岡県|福冈县
+JP-41|사가현|Saga|佐賀県|佐贺县
+JP-42|나가사키현|Nagasaki|長崎県|长崎县
+JP-43|구마모토현|Kumamoto|熊本県|熊本县
+JP-44|오이타현|Ōita|大分県|大分县|Oita|Ōita
+JP-45|미야자키현|Miyazaki|宮崎県|宫崎县
+JP-46|가고시마현|Kagoshima|鹿児島県|鹿儿岛县
+JP-47|오키나와현|Okinawa|沖縄県|冲绳县
+KR-11|서울특별시|Seoul|ソウル|首尔|Seúl|Séoul
+KR-26|부산광역시|Busan|釜山|釜山
+KR-27|대구광역시|Daegu|大邱|大邱
+KR-28|인천광역시|Incheon|仁川|仁川
+KR-29|광주광역시|Gwangju|光州|光州
+KR-30|대전광역시|Daejeon|大田|大田
+KR-31|울산광역시|Ulsan|蔚山|蔚山
+KR-41|경기도|Gyeonggi|京畿道|京畿道
+KR-42|강원특별자치도|Gangwon|江原道|江原道
+KR-43|충청북도|North Chungcheong|忠清北道|忠清北道|Chungcheong del Norte|Chungcheong du Nord
+KR-44|충청남도|South Chungcheong|忠清南道|忠清南道|Chungcheong del Sur|Chungcheong du Sud
+KR-45|전북특별자치도|North Jeolla|全北道|全罗北道|Jeolla del Norte|Jeolla du Nord
+KR-46|전라남도|South Jeolla|全羅南道|全罗南道|Jeolla del Sur|Jeolla du Sud
+KR-47|경상북도|North Gyeongsang|慶尚北道|庆尚北道|Gyeongsang del Norte|Gyeongsang du Nord
+KR-48|경상남도|South Gyeongsang|慶尚南道|庆尚南道|Gyeongsang del Sur|Gyeongsang du Sud
+KR-49|제주특별자치도|Jeju|済州道|济州道
+KR-50|세종특별자치시|Sejong|世宗|世宗
+US-AL|앨라배마주|Alabama|アラバマ州|亚拉巴马州
+US-AR|아칸소주|Arkansas|アーカンソー州|阿肯色州
+US-AZ|애리조나주|Arizona|アリゾナ州|亚利桑那州
+US-CA|캘리포니아주|California|カリフォルニア州|加利福尼亚州|California|Californie
+US-CO|콜로라도주|Colorado|コロラド州|科罗拉多州
+US-CT|코네티컷주|Connecticut|コネチカット州|康涅狄格州
+US-DC|컬럼비아 특별구|District of Columbia|コロンビア特別区|哥伦比亚特区|Distrito de Columbia|District de Columbia
+US-FL|플로리다주|Florida|フロリダ州|佛罗里达州|Florida|Floride
+US-GA|조지아주|Georgia|ジョージア州|佐治亚州|Georgia|Géorgie
+US-IA|아이오와주|Iowa|アイオワ州|爱荷华州
+US-ID|아이다호주|Idaho|アイダホ州|爱达荷州
+US-IL|일리노이주|Illinois|イリノイ州|伊利诺伊州
+US-IN|인디애나주|Indiana|インディアナ州|印第安纳州
+US-KS|캔자스주|Kansas|カンザス州|堪萨斯州
+US-KY|켄터키주|Kentucky|ケンタッキー州|肯塔基州
+US-LA|루이지애나주|Louisiana|ルイジアナ州|路易斯安那州|Luisiana|Louisiane
+US-MA|매사추세츠주|Massachusetts|マサチューセッツ州|马萨诸塞州
+US-MD|메릴랜드주|Maryland|メリーランド州|马里兰州
+US-ME|메인주|Maine|メイン州|缅因州
+US-MI|미시간주|Michigan|ミシガン州|密歇根州|Míchigan|Michigan
+US-MN|미네소타주|Minnesota|ミネソタ州|明尼苏达州
+US-MO|미주리주|Missouri|ミズーリ州|密苏里州|Misuri|Missouri
+US-MS|미시시피주|Mississippi|ミシシッピ州|密西西比州|Misisipi|Mississippi
+US-MT|몬태나주|Montana|モンタナ州|蒙大拿州
+US-NC|노스캐롤라이나주|North Carolina|ノースカロライナ州|北卡罗来纳州|Carolina del Norte|Caroline du Nord
+US-ND|노스다코타주|North Dakota|ノースダコタ州|北达科他州|Dakota del Norte|Dakota du Nord
+US-NE|네브래스카주|Nebraska|ネブラスカ州|内布拉斯加州
+US-NJ|뉴저지주|New Jersey|ニュージャージー州|新泽西州|Nueva Jersey|New Jersey
+US-NM|뉴멕시코주|New Mexico|ニューメキシコ州|新墨西哥州|Nuevo México|Nouveau-Mexique
+US-NV|네바다주|Nevada|ネバダ州|内华达州
+US-NY|뉴욕주|New York|ニューヨーク州|纽约州|Nueva York|New York
+US-OH|오하이오주|Ohio|オハイオ州|俄亥俄州
+US-OK|오클라호마주|Oklahoma|オクラホマ州|俄克拉荷马州
+US-OR|오리건주|Oregon|オレゴン州|俄勒冈州|Oregón|Oregon
+US-PA|펜실베이니아주|Pennsylvania|ペンシルベニア州|宾夕法尼亚州|Pensilvania|Pennsylvanie
+US-RI|로드아일랜드주|Rhode Island|ロードアイランド州|罗得岛州
+US-SC|사우스캐롤라이나주|South Carolina|サウスカロライナ州|南卡罗来纳州|Carolina del Sur|Caroline du Sud
+US-SD|사우스다코타주|South Dakota|サウスダコタ州|南达科他州|Dakota del Sur|Dakota du Sud
+US-TN|테네시주|Tennessee|テネシー州|田纳西州
+US-TX|텍사스주|Texas|テキサス州|得克萨斯州
+US-UT|유타주|Utah|ユタ州|犹他州
+US-VA|버지니아주|Virginia|バージニア州|弗吉尼亚州|Virginia|Virginie
+US-VT|버몬트주|Vermont|バーモント州|佛蒙特州
+US-WA|워싱턴주|Washington|ワシントン州|华盛顿州
+US-WI|위스콘신주|Wisconsin|ウィスコンシン州|威斯康星州
+US-WY|와이오밍주|Wyoming|ワイオミング州|怀俄明州`;
+
+/* ───────── 화면 문구 (6개 언어) ───────── */
+const LG=['ko','en','ja','zh','es','fr'],LGN={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文',es:'Español',fr:'Français'};
+const STR={
+ko:{title:'지명 최단경로',intro:'지명의 위치를 떠올려 가장 짧게 도는 순서를 찾으세요. 위치는 경로를 공개할 때 지도에 나타납니다.',lang:'언어',mode:'방식',team:'모둠 대결',solo:'연습',region:'지역',country:'한 나라',world:'세계',custom:'직접 입력',
+W:'전 세계',A:'아시아',E:'유럽',F:'아프리카',M:'아메리카',level:'난이도',lv:['쉬움','보통','어려움'],kd:['광역시와 잘 알려진 도시','전국의 시','군 지역 중심, 헷갈리는 지명 포함'],cd:['누구나 아는 대표 도시','주요 도시까지','작은 도시와 헷갈리는 지명까지'],wd:['주요 나라의 수도와 대표 도시','뉴스에 자주 나오는 도시까지','교과서 심화 수준의 도시'],curve:'거리는 둥근 지구 위의 최단 거리라서 지도에서는 선이 휘어 보입니다.',
+nPl:'장소 수 (출발지 포함)',pl:n=>`${n}곳`,nTm:'모둠 수',tm:n=>`${n}모둠`,time:'작전 시간',noT:'제한 없음',cls:'반 이름 (기록용)',clsP:'예: 1학년 3반',more:'문제 번호, 힌트, 모둠 이름',code:'문제 번호',codeP:'비워 두면 새 문제가 나옵니다',codeN:'다른 반에서 쓴 번호를 넣으면 똑같은 문제가 나옵니다.',hint:'지명 아래에 지역·나라 이름 보여 주기',sound:'소리 켜기',unit:'거리 단위',tn:n=>`${n}모둠`,
+go1:'대결 시작',go2:'연습 시작',recs:'반별 기록',full:'전체 화면',home:'처음으로',load:'지도를 불러오는 중…',lerr:'지도를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.',map:'지도',less:'줄이기',plus:'늘리기',S:'출',start:'출발',letters:'가나다라마바사아자차카타',
+free:'시간 제한 없이 상의하세요.',pause:'멈춤',run:'시간 시작',up:'시간 끝',m30:'30초 더',rule:s=>`${s}에서 출발해 모든 곳을 한 번씩 들르고, 마지막 장소에서 끝냅니다. 순서를 글자로 적으세요. 예: 나-가-라-다`,enter:'모둠 순서 입력하기',enterH:'모둠별 순서 입력',back:'작전 화면으로',done:'입력 끝',tap:s=>`${s} 차례입니다. 적은 순서대로 지명을 누르세요. 위치는 아직 나타나지 않습니다.`,undo:'하나 되돌리기',clear:'이 모둠 지우기',rest:'나머지 순서를 눌러 주세요',next:s=>`다음: ${s}`,show:'경로 공개하기',
+showH:'이제 경로를 공개합니다',showN:'모둠마다 한 곳씩 선이 이어집니다. 어느 모둠이 가장 짧을까요?',route:s=>`${s}의 경로`,play:s=>`${s} 공개`,skip:'건너뛰기',fin:'최단 경로와 순위 공개',win:s=>`${s} 우승`,tie:s=>`${s} 공동 우승`,perf:'완벽한 최단 경로',rank:n=>`${n}위`,extra:d=>`${d} 더 돌았음`,pt:n=>`${n}점`,best:'최단 경로',cmp:'모둠을 누르면 지도에서 최단 경로(점선)와 비교합니다.',pin:'지도에서 핀을 누르면 이름이 나타납니다.',avg:n=>`우리 반 평균 ${n}점`,saved:s=>`${s} 기록을 저장했어요`,nosave:'이 브라우저에서는 저장할 수 없어 창을 닫으면 사라져요',save:'기록 저장',again:'새 문제',names:'이름 보이기',hide:'이름 가리고 복습',peek:'가려진 지명 보기',
+soloH:'다음에 갈 곳을 누르세요',sp:'완벽한 최단 경로예요',ss:n=>`${n}점이에요`,leg:d=>`방금 구간 ${d}`,dash:'지도의 점선',retry1:'더 짧은 경로가 있어요. 정답을 보기 전에 한 번 더 도전해 보세요.',tries:s=>`이 문제 도전 기록: ${s}`,retry:'같은 문제 다시',ans:'정답 경로 보기',reset:'처음부터',
+recN:'같은 문제를 푼 반끼리 모둠 평균 점수로 비교합니다. 기록은 이 컴퓨터의 이 브라우저에만 남습니다.',replay:'이 문제로 대결',top:(s,n)=>`최고 ${s} ${n}점`,del:'기록 지우기',del2:'정말 지울까요? 한 번 더 누르세요',none:'아직 저장한 기록이 없습니다. 모둠 대결이 끝나면 반 이름을 넣고 저장하세요. 다음 반은 같은 문제로 겨룰 수 있습니다.',copy:'기록 표로 복사',cok:'복사했어요. 엑셀에 붙여 넣으세요.',cno:'이 브라우저에서는 복사할 수 없어요.',cols:['문제 번호','반','평균','최고 점수','날짜'],
+eCode:'문제 번호를 다시 확인해 주세요. 예: K2-07-4821',eBad:s=>`목록에 없는 지명이에요: ${s}. 위도와 경도를 붙이거나 이름을 확인해 주세요.`,eFew:'지명을 4개 이상 넣어 주세요.',list:'출제할 지명',listP:'강릉, 영월, 정선, 태백, 삼척',listN:"쉼표나 줄바꿈으로 나눕니다. 목록에 없는 곳은 '마추픽추 -13.16 -72.55'처럼 위도와 경도를 붙이세요.",pick:n=>`쓸 수 있는 지명 ${n}개에서 고르기`,find:'지명이나 지역, 나라 이름으로 찾기',nof:'찾는 지명이 없습니다. 위도와 경도를 붙여 직접 넣으세요.',sea:['동해','황해','남해'],oc:['태평양','인도양','대서양'],dok:'독도'},
+en:{title:'Shortest Route',intro:'Picture where each place is and find the order that makes the shortest trip. Locations stay hidden until the routes are revealed.',lang:'Language',mode:'Mode',team:'Team battle',solo:'Practice',region:'Map',country:'One country',world:'World',custom:'My own list',
+W:'Whole world',A:'Asia',E:'Europe',F:'Africa',M:'Americas',level:'Difficulty',lv:['Easy','Medium','Hard'],cd:['Cities everyone knows','Major cities','Smaller and easily confused cities'],wd:['Capitals and famous cities','Plus cities often in the news','Advanced geography class level'],curve:'Distances follow the globe, so lines look curved on a flat map.',
+nPl:'Places (including start)',pl:n=>`${n}`,nTm:'Teams',tm:n=>`${n}`,time:'Planning time',noT:'No limit',cls:'Class name (for records)',clsP:'e.g. Period 3',more:'Puzzle code, hints, team names',code:'Puzzle code',codeP:'Leave empty for a new puzzle',codeN:'Enter a code from another class to get exactly the same puzzle.',hint:'Show region or country under each place',sound:'Sound on',unit:'Distance unit',tn:n=>`Team ${n}`,
+go1:'Start battle',go2:'Start practice',recs:'Class records',full:'Full screen',home:'Home',load:'Loading the map…',lerr:'The map could not be loaded. Check your internet connection and reload.',map:'Map data',less:'Fewer',plus:'More',S:'S',start:'Start',letters:'ABCDEFGHIJKL',
+free:'Take as long as you need.',pause:'Pause',run:'Start timer',up:'Time is up',m30:'+30 sec',rule:s=>`Start at ${s}, visit every place once and finish at the last one. Write the order in letters, e.g. B-A-D-C`,enter:'Enter team routes',enterH:'Enter each team’s route',back:'Back to planning',done:'Done',tap:s=>`${s}: tap the places in the order the team wrote. Locations are still hidden.`,undo:'Undo last',clear:'Clear this team',rest:'Tap the remaining places',next:s=>`Next: ${s}`,show:'Reveal the routes',
+showH:'Time to reveal the routes',showN:'Each route is drawn one stop at a time. Which team found the shortest?',route:s=>`${s}’s route`,play:s=>`Reveal ${s}`,skip:'Skip',fin:'Reveal the shortest route and ranking',win:s=>`${s} wins`,tie:s=>`Tie: ${s}`,perf:'a perfect route',rank:n=>`#${n}`,extra:d=>`${d} longer`,pt:n=>`${n} pts`,best:'Shortest route',cmp:'Tap a team to compare it with the shortest route (dashed).',pin:'Tap a pin on the map to see its name.',avg:n=>`Class average: ${n}`,saved:s=>`Saved for ${s}`,nosave:'This browser cannot save records, so they disappear when you close the page',save:'Save record',again:'New puzzle',names:'Show names',hide:'Review with names hidden',peek:'Show the hidden name',
+soloH:'Tap your next stop',sp:'A perfect shortest route',ss:n=>`You scored ${n}`,leg:d=>`Last leg ${d}`,dash:'dashed on the map',retry1:'There is a shorter route. Try once more before you look at the answer.',tries:s=>`Your tries: ${s}`,retry:'Same puzzle again',ans:'Show the answer',reset:'Start over',
+recN:'Classes that played the same puzzle are compared by team average. Records stay in this browser on this computer.',replay:'Play this puzzle',top:(s,n)=>`best: ${s}, ${n}`,del:'Delete record',del2:'Delete it? Tap once more',none:'No records yet. After a team battle, enter a class name and save. The next class can then play the same puzzle.',copy:'Copy as a table',cok:'Copied. Paste it into a spreadsheet.',cno:'Copying is not available in this browser.',cols:['Puzzle code','Class','Average','Best score','Date'],
+eCode:'Please check the puzzle code. Example: U2-07-4821',eBad:s=>`Not in the list: ${s}. Add latitude and longitude, or check the spelling.`,eFew:'Enter at least 4 places.',list:'Places to use',listP:'Boston, Denver, Miami, Seattle, Chicago',listN:'Separate with commas or new lines. For a place not in the list, add latitude and longitude: Machu Picchu -13.16 -72.55',pick:n=>`Choose from ${n} places`,find:'Search by place, region or country',nof:'No match. Type it with latitude and longitude instead.',sea:['East Sea','Yellow Sea','South Sea'],oc:['Pacific Ocean','Indian Ocean','Atlantic Ocean'],dok:'Dokdo'},
+ja:{title:'地名最短ルート',intro:'地名の場所を思い浮かべて、いちばん短く回れる順番を見つけましょう。場所はルートを公開するまで地図に出ません。',lang:'言語',mode:'モード',team:'班対抗',solo:'練習',region:'地図',country:'国別',world:'世界',custom:'自分で入力',
+W:'世界全体',A:'アジア',E:'ヨーロッパ',F:'アフリカ',M:'南北アメリカ',level:'難易度',lv:['やさしい','ふつう','むずかしい'],cd:['だれでも知っている都市','主要都市まで','小さな都市や紛らわしい地名まで'],wd:['主な首都と有名都市','ニュースによく出る都市まで','地理の発展レベルの都市'],curve:'距離は地球の表面に沿った最短距離なので、地図では線が曲がって見えます。',
+nPl:'地点の数（出発地を含む）',pl:n=>`${n}か所`,nTm:'班の数',tm:n=>`${n}班`,time:'作戦時間',noT:'制限なし',cls:'クラス名（記録用）',clsP:'例：1年3組',more:'問題番号、ヒント、班の名前',code:'問題番号',codeP:'空欄なら新しい問題になります',codeN:'ほかのクラスの番号を入れると、まったく同じ問題が出ます。',hint:'地名の下に地域や国の名前を表示する',sound:'音を出す',unit:'距離の単位',tn:n=>`${n}班`,
+go1:'対戦スタート',go2:'練習スタート',recs:'クラスの記録',full:'全画面',home:'最初に戻る',load:'地図を読み込んでいます…',lerr:'地図を読み込めませんでした。インターネット接続を確認して、再読み込みしてください。',map:'地図',less:'減らす',plus:'増やす',S:'発',start:'出発',letters:'ABCDEFGHIJKL',
+free:'時間を気にせず相談しましょう。',pause:'一時停止',run:'時間スタート',up:'時間切れ',m30:'30秒追加',rule:s=>`${s}を出発して、すべての地点を1回ずつ回り、最後の地点で終わります。順番は文字で書きましょう。例：B-A-D-C`,enter:'班の順番を入力する',enterH:'班ごとの順番を入力',back:'作戦画面へ',done:'入力済み',tap:s=>`${s}の番です。書いた順に地名を押してください。場所はまだ表示されません。`,undo:'1つ戻す',clear:'この班を消す',rest:'残りの地名を押してください',next:s=>`次：${s}`,show:'ルートを公開する',
+showH:'いよいよルート公開です',showN:'班ごとに1か所ずつ線がつながります。いちばん短いのはどの班でしょう？',route:s=>`${s}のルート`,play:s=>`${s}を公開`,skip:'スキップ',fin:'最短ルートと順位を公開',win:s=>`${s}の優勝`,tie:s=>`${s}の同時優勝`,perf:'完璧な最短ルート',rank:n=>`${n}位`,extra:d=>`${d}遠回り`,pt:n=>`${n}点`,best:'最短ルート',cmp:'班を押すと、地図で最短ルート（点線）と比べられます。',pin:'地図のピンを押すと名前が出ます。',avg:n=>`クラス平均 ${n}点`,saved:s=>`${s}の記録を保存しました`,nosave:'このブラウザでは保存できないため、閉じると消えます',save:'記録を保存',again:'新しい問題',names:'名前を表示',hide:'名前を隠して復習',peek:'隠れた地名を見る',
+soloH:'次に行く場所を押してください',sp:'完璧な最短ルートです',ss:n=>`${n}点です`,leg:d=>`今の区間 ${d}`,dash:'地図の点線',retry1:'もっと短いルートがあります。答えを見る前にもう一度挑戦しましょう。',tries:s=>`この問題の記録：${s}`,retry:'同じ問題をもう一度',ans:'答えを見る',reset:'最初から',
+recN:'同じ問題を解いたクラスを班の平均点で比べます。記録はこのパソコンのこのブラウザにだけ残ります。',replay:'この問題で対戦',top:(s,n)=>`最高 ${s} ${n}点`,del:'記録を消す',del2:'本当に消しますか？もう一度押してください',none:'まだ記録がありません。班対抗が終わったらクラス名を入れて保存しましょう。次のクラスは同じ問題で対戦できます。',copy:'表としてコピー',cok:'コピーしました。表計算ソフトに貼り付けてください。',cno:'このブラウザではコピーできません。',cols:['問題番号','クラス','平均','最高点','日付'],
+eCode:'問題番号を確認してください。例：J2-07-4821',eBad:s=>`一覧にない地名です：${s}。緯度と経度を付けるか、名前を確認してください。`,eFew:'地名を4つ以上入れてください。',list:'出題する地名',listP:'札幌、仙台、金沢、広島、熊本',listN:'読点・コンマや改行で区切ります。一覧にない場所は「マチュピチュ -13.16 -72.55」のように緯度と経度を付けてください。',pick:n=>`使える地名 ${n}件から選ぶ`,find:'地名、地域、国名で探す',nof:'見つかりません。緯度と経度を付けて入力してください。',oc:['太平洋','インド洋','大西洋'],dok:'独島'},
+zh:{title:'地名最短路线',intro:'回想每个地名的位置，找出总路程最短的顺序。公布路线之前，地图上不会显示位置。',lang:'语言',mode:'模式',team:'小组对战',solo:'练习',region:'地图',country:'单个国家',world:'世界',custom:'自己输入',
+W:'全世界',A:'亚洲',E:'欧洲',F:'非洲',M:'美洲',level:'难度',lv:['简单','普通','困难'],cd:['人人都知道的城市','主要城市','较小和容易混淆的城市'],wd:['主要首都和著名城市','加上新闻中常见的城市','地理课进阶水平'],curve:'距离按地球表面的最短距离计算，所以线条在地图上看起来是弯的。',
+nPl:'地点数（含出发地）',pl:n=>`${n}个`,nTm:'小组数',tm:n=>`${n}组`,time:'讨论时间',noT:'不限时',cls:'班级名称（用于记录）',clsP:'例如：高一3班',more:'题目编号、提示、小组名称',code:'题目编号',codeP:'留空则出新题',codeN:'输入其他班用过的编号，就会出现完全相同的题目。',hint:'在地名下方显示所属地区或国家',sound:'打开声音',unit:'距离单位',tn:n=>`第${n}组`,
+go1:'开始对战',go2:'开始练习',recs:'班级记录',full:'全屏',home:'返回首页',load:'正在加载地图…',lerr:'地图加载失败。请检查网络连接后刷新页面。',map:'地图',less:'减少',plus:'增加',S:'起',start:'出发',letters:'ABCDEFGHIJKL',
+free:'不限时间，慢慢讨论。',pause:'暂停',run:'开始计时',up:'时间到',m30:'加30秒',rule:s=>`从${s}出发，每个地点只去一次，在最后一个地点结束。请用字母写下顺序，例如：B-A-D-C`,enter:'输入各组顺序',enterH:'输入各组的顺序',back:'返回讨论',done:'已完成',tap:s=>`现在是${s}。请按写下的顺序点击地名，位置暂不显示。`,undo:'撤销一步',clear:'清除本组',rest:'请点击剩余的地名',next:s=>`下一组：${s}`,show:'公布路线',
+showH:'现在公布路线',showN:'每组的路线会一站一站地连起来。哪一组最短呢？',route:s=>`${s}的路线`,play:s=>`公布${s}`,skip:'跳过',fin:'公布最短路线和排名',win:s=>`${s}获胜`,tie:s=>`${s}并列第一`,perf:'完美的最短路线',rank:n=>`第${n}名`,extra:d=>`多走了${d}`,pt:n=>`${n}分`,best:'最短路线',cmp:'点击小组，可在地图上与最短路线（虚线）比较。',pin:'点击地图上的图钉即可显示地名。',avg:n=>`全班平均 ${n}分`,saved:s=>`已保存${s}的记录`,nosave:'此浏览器无法保存，关闭页面后记录会消失',save:'保存记录',again:'新题目',names:'显示地名',hide:'隐藏地名复习',peek:'显示隐藏的地名',
+soloH:'请点击下一站',sp:'这是完美的最短路线',ss:n=>`得了${n}分`,leg:d=>`刚才一段 ${d}`,dash:'地图上的虚线',retry1:'还有更短的路线。看答案之前再试一次吧。',tries:s=>`本题成绩：${s}`,retry:'再做一次',ans:'查看答案',reset:'重新开始',
+recN:'做过同一道题的班级按小组平均分比较。记录只保存在这台电脑的这个浏览器中。',replay:'用这道题对战',top:(s,n)=>`最高 ${s} ${n}分`,del:'删除记录',del2:'确定删除吗？请再点一次',none:'还没有记录。小组对战结束后，输入班级名称并保存，下一个班就可以用同一道题比赛。',copy:'复制为表格',cok:'已复制，可粘贴到电子表格中。',cno:'此浏览器无法复制。',cols:['题目编号','班级','平均分','最高分','日期'],
+eCode:'请检查题目编号。例如：H2-07-4821',eBad:s=>`列表中没有这些地名：${s}。请加上纬度和经度，或检查名称。`,eFew:'请至少输入4个地名。',list:'要使用的地名',listP:'北京、成都、武汉、广州、西安',listN:'用顿号、逗号或换行分隔。列表中没有的地点请加上纬度和经度，例如：马丘比丘 -13.16 -72.55',pick:n=>`从${n}个地名中选择`,find:'按地名、地区或国家查找',nof:'没有找到。请加上纬度和经度直接输入。',oc:['太平洋','印度洋','大西洋'],dok:'独岛'},
+es:{title:'La ruta más corta',intro:'Piensa dónde está cada lugar y encuentra el orden con el recorrido más corto. Las ubicaciones no aparecen hasta que se muestran las rutas.',lang:'Idioma',mode:'Modo',team:'Por equipos',solo:'Práctica',region:'Mapa',country:'Un país',world:'Mundo',custom:'Mi lista',
+W:'Todo el mundo',A:'Asia',E:'Europa',F:'África',M:'América',level:'Dificultad',lv:['Fácil','Media','Difícil'],cd:['Ciudades que todos conocen','Ciudades principales','Ciudades pequeñas y fáciles de confundir'],wd:['Capitales y ciudades famosas','Más ciudades habituales en las noticias','Nivel avanzado de geografía'],curve:'Las distancias siguen la superficie del globo; por eso las líneas se ven curvas en el mapa.',
+nPl:'Lugares (con la salida)',pl:n=>`${n}`,nTm:'Equipos',tm:n=>`${n}`,time:'Tiempo para pensar',noT:'Sin límite',cls:'Nombre de la clase (registro)',clsP:'p. ej. 1.º B',more:'Código, pistas y nombres de equipo',code:'Código del reto',codeP:'Déjalo vacío para un reto nuevo',codeN:'Con el código de otra clase saldrá exactamente el mismo reto.',hint:'Mostrar la región o el país bajo cada lugar',sound:'Activar sonido',unit:'Unidad de distancia',tn:n=>`Equipo ${n}`,
+go1:'Empezar',go2:'Empezar a practicar',recs:'Registros',full:'Pantalla completa',home:'Inicio',load:'Cargando el mapa…',lerr:'No se pudo cargar el mapa. Comprueba la conexión a internet y recarga la página.',map:'Mapa',less:'Menos',plus:'Más',S:'S',start:'Salida',letters:'ABCDEFGHIJKL',
+free:'Pensad con calma, sin límite de tiempo.',pause:'Pausa',run:'Iniciar tiempo',up:'Se acabó el tiempo',m30:'+30 s',rule:s=>`Salid de ${s}, visitad cada lugar una vez y terminad en el último. Escribid el orden con letras, p. ej. B-A-D-C`,enter:'Introducir las rutas',enterH:'Ruta de cada equipo',back:'Volver a pensar',done:'Listo',tap:s=>`${s}: toca los lugares en el orden que escribió el equipo. Las ubicaciones siguen ocultas.`,undo:'Deshacer',clear:'Borrar este equipo',rest:'Toca los lugares que faltan',next:s=>`Siguiente: ${s}`,show:'Mostrar las rutas',
+showH:'Llega el momento de ver las rutas',showN:'Cada ruta se dibuja parada a parada. ¿Qué equipo hizo la más corta?',route:s=>`Ruta: ${s}`,play:s=>`Mostrar ${s}`,skip:'Saltar',fin:'Ver la ruta más corta y la clasificación',win:s=>`Gana ${s}`,tie:s=>`Empate: ${s}`,perf:'ruta perfecta',rank:n=>`${n}.º`,extra:d=>`${d} de más`,pt:n=>`${n} pts`,best:'Ruta más corta',cmp:'Toca un equipo para compararlo con la ruta más corta (línea discontinua).',pin:'Toca un marcador del mapa para ver su nombre.',avg:n=>`Media de la clase: ${n}`,saved:s=>`Guardado: ${s}`,nosave:'Este navegador no puede guardar; los registros se perderán al cerrar',save:'Guardar',again:'Reto nuevo',names:'Mostrar nombres',hide:'Repasar sin nombres',peek:'Ver el nombre oculto',
+soloH:'Toca la siguiente parada',sp:'Ruta más corta perfecta',ss:n=>`Tu puntuación: ${n}`,leg:d=>`Último tramo: ${d}`,dash:'línea discontinua del mapa',retry1:'Hay una ruta más corta. Inténtalo otra vez antes de ver la respuesta.',tries:s=>`Tus intentos: ${s}`,retry:'Repetir el reto',ans:'Ver la respuesta',reset:'Empezar de nuevo',
+recN:'Las clases que jugaron el mismo reto se comparan por la media de sus equipos. Los registros se quedan en este navegador.',replay:'Jugar este reto',top:(s,n)=>`mejor: ${s}, ${n}`,del:'Borrar registro',del2:'¿Borrar? Toca otra vez',none:'Aún no hay registros. Al terminar, escribe el nombre de la clase y guarda. La siguiente clase podrá jugar el mismo reto.',copy:'Copiar como tabla',cok:'Copiado. Pégalo en una hoja de cálculo.',cno:'Este navegador no permite copiar.',cols:['Código','Clase','Media','Mejor puntuación','Fecha'],
+eCode:'Revisa el código. Ejemplo: E2-07-4821',eBad:s=>`No están en la lista: ${s}. Añade latitud y longitud o revisa el nombre.`,eFew:'Escribe al menos 4 lugares.',list:'Lugares que usar',listP:'Madrid, Lisboa, Roma, París, Berlín',listN:'Sepáralos con comas o saltos de línea. Si un lugar no está en la lista, añade latitud y longitud: Machu Picchu -13.16 -72.55',pick:n=>`Elegir entre ${n} lugares`,find:'Buscar por lugar, región o país',nof:'Sin resultados. Escríbelo con latitud y longitud.',oc:['Océano Pacífico','Océano Índico','Océano Atlántico'],dok:'Dokdo'},
+fr:{title:'Le plus court chemin',intro:'Imaginez où se trouve chaque lieu et trouvez l’ordre qui donne le trajet le plus court. Les positions restent cachées jusqu’à la révélation des trajets.',lang:'Langue',mode:'Mode',team:'Par équipes',solo:'Entraînement',region:'Carte',country:'Un pays',world:'Monde',custom:'Ma liste',
+W:'Monde entier',A:'Asie',E:'Europe',F:'Afrique',M:'Amériques',level:'Difficulté',lv:['Facile','Moyen','Difficile'],cd:['Villes que tout le monde connaît','Grandes villes','Villes plus petites ou faciles à confondre'],wd:['Capitales et villes célèbres','Plus les villes souvent citées dans l’actualité','Niveau géographie avancé'],curve:'Les distances suivent la surface du globe : les lignes paraissent donc courbes sur la carte.',
+nPl:'Lieux (départ compris)',pl:n=>`${n}`,nTm:'Équipes',tm:n=>`${n}`,time:'Temps de réflexion',noT:'Sans limite',cls:'Nom de la classe (résultats)',clsP:'ex. 2de B',more:'Code, indices, noms d’équipe',code:'Code du défi',codeP:'Laissez vide pour un nouveau défi',codeN:'Le code d’une autre classe donne exactement le même défi.',hint:'Afficher la région ou le pays sous chaque lieu',sound:'Activer le son',unit:'Unité de distance',tn:n=>`Équipe ${n}`,
+go1:'Commencer',go2:'S’entraîner',recs:'Résultats',full:'Plein écran',home:'Accueil',load:'Chargement de la carte…',lerr:'La carte n’a pas pu être chargée. Vérifiez la connexion internet et rechargez la page.',map:'Carte',less:'Moins',plus:'Plus',S:'D',start:'Départ',letters:'ABCDEFGHIJKL',
+free:'Réfléchissez sans limite de temps.',pause:'Pause',run:'Lancer le temps',up:'Temps écoulé',m30:'+30 s',rule:s=>`Partez de ${s}, passez une fois par chaque lieu et terminez au dernier. Notez l’ordre avec les lettres, ex. B-A-D-C`,enter:'Saisir les trajets',enterH:'Trajet de chaque équipe',back:'Retour à la réflexion',done:'Terminé',tap:s=>`${s} : touchez les lieux dans l’ordre noté par l’équipe. Les positions restent cachées.`,undo:'Annuler',clear:'Effacer cette équipe',rest:'Touchez les lieux restants',next:s=>`Suivant : ${s}`,show:'Révéler les trajets',
+showH:'Place à la révélation des trajets',showN:'Chaque trajet se dessine étape par étape. Quelle équipe a trouvé le plus court ?',route:s=>`Trajet : ${s}`,play:s=>`Révéler ${s}`,skip:'Passer',fin:'Révéler le plus court chemin et le classement',win:s=>`Victoire : ${s}`,tie:s=>`Égalité : ${s}`,perf:'trajet parfait',rank:n=>n===1?'1er':`${n}e`,extra:d=>`${d} de trop`,pt:n=>`${n} pts`,best:'Plus court chemin',cmp:'Touchez une équipe pour la comparer au plus court chemin (pointillés).',pin:'Touchez une épingle sur la carte pour voir son nom.',avg:n=>`Moyenne de la classe : ${n}`,saved:s=>`Enregistré : ${s}`,nosave:'Ce navigateur ne peut pas enregistrer ; les résultats seront perdus à la fermeture',save:'Enregistrer',again:'Nouveau défi',names:'Afficher les noms',hide:'Réviser sans les noms',peek:'Voir le nom caché',
+soloH:'Touchez la prochaine étape',sp:'Le plus court chemin, parfait',ss:n=>`Votre score : ${n}`,leg:d=>`Dernière étape : ${d}`,dash:'en pointillés sur la carte',retry1:'Il existe un trajet plus court. Réessayez avant de regarder la réponse.',tries:s=>`Vos essais : ${s}`,retry:'Refaire ce défi',ans:'Voir la réponse',reset:'Recommencer',
+recN:'Les classes qui ont joué le même défi sont comparées selon la moyenne des équipes. Les résultats restent dans ce navigateur.',replay:'Jouer ce défi',top:(s,n)=>`meilleur : ${s}, ${n}`,del:'Supprimer',del2:'Supprimer ? Touchez encore une fois',none:'Aucun résultat pour l’instant. Après une partie, saisissez le nom de la classe et enregistrez. La classe suivante pourra jouer le même défi.',copy:'Copier en tableau',cok:'Copié. Collez-le dans un tableur.',cno:'La copie n’est pas possible dans ce navigateur.',cols:['Code','Classe','Moyenne','Meilleur score','Date'],
+eCode:'Vérifiez le code. Exemple : E2-07-4821',eBad:s=>`Absents de la liste : ${s}. Ajoutez la latitude et la longitude ou vérifiez le nom.`,eFew:'Saisissez au moins 4 lieux.',list:'Lieux à utiliser',listP:'Paris, Rome, Berlin, Madrid, Vienne',listN:'Séparez-les par des virgules ou des retours à la ligne. Pour un lieu absent de la liste, ajoutez latitude et longitude : Machu Picchu -13.16 -72.55',pick:n=>`Choisir parmi ${n} lieux`,find:'Chercher un lieu, une région ou un pays',nof:'Aucun résultat. Saisissez-le avec sa latitude et sa longitude.',oc:['Océan Pacifique','Océan Indien','Océan Atlantique'],dok:'Dokdo'}
+};
+const FONT={ko:['Black Han Sans','Noto Sans KR'],en:['Archivo Black','Noto Sans'],ja:['Dela Gothic One','Noto Sans JP'],zh:['Noto Sans SC','Noto Sans SC'],es:['Archivo Black','Noto Sans'],fr:['Archivo Black','Noto Sans']};
+
+/* ───────── 자료 묶기 ───────── */
+const CTY={K:'KR',J:'JP',H:'CN',U:'US'};
+const KRA={서울:11,부산:26,대구:27,인천:28,광주:29,대전:30,울산:31,세종:50,경기:41,강원:42,충북:43,충남:44,전북:45,전남:46,경북:47,경남:48,제주:49};
+const ISO=Object.fromEntries('대한민국KR 북한KP 일본JP 중국CN 타이완TW 태국TH 베트남VN 필리핀PH 싱가포르SG 인도네시아ID 인도IN 몽골MN 말레이시아MY 이란IR 이라크IQ 사우디아라비아SA 튀르키예TR 아랍에미리트AE 네팔NP 방글라데시BD 이스라엘IL 아프가니스탄AF 파키스탄PK 캄보디아KH 미얀마MM 라오스LA 카타르QA 우즈베키스탄UZ 카자흐스탄KZ 스리랑카LK 아제르바이잔AZ 요르단JO 오만OM 러시아RU 영국GB 프랑스FR 독일DE 이탈리아IT 에스파냐ES 그리스GR 오스트리아AT 네덜란드NL 스웨덴SE 노르웨이NO 핀란드FI 덴마크DK 포르투갈PT 폴란드PL 체코CZ 우크라이나UA 벨기에BE 아일랜드IE 헝가리HU 스위스CH 루마니아RO 불가리아BG 세르비아RS 아이슬란드IS 크로아티아HR 라트비아LV 에스토니아EE 리투아니아LT 보스니아_헤르체고비나BA 벨라루스BY 이집트EG 케냐KE 남아프리카_공화국ZA 모로코MA 에티오피아ET 나이지리아NG 튀니지TN 알제리DZ 세네갈SN 리비아LY 수단SD 가나GH 콩고_민주_공화국CD 탄자니아TZ 마다가스카르MG 앙골라AO 우간다UG 르완다RW 잠비아ZM 짐바브웨ZW 나미비아NA 말리ML 모잠비크MZ 소말리아SO 미국US 캐나다CA 멕시코MX 쿠바CU 브라질BR 아르헨티나AR 칠레CL 페루PE 콜롬비아CO 에콰도르EC 베네수엘라VE 볼리비아BO 파나마PA 우루과이UY 코스타리카CR 파라과이PY 오스트레일리아AU 뉴질랜드NZ 파푸아뉴기니PG 피지FJ 누벨칼레도니NC'.split(' ').map(s=>[s.slice(0,-2).replaceAll('_',' '),s.slice(-2)]));
+const rows=s=>s.trim().split('\n'),six=s=>{const [k,e,j,z,p,f]=s.split('|');return[k,e,j,z,p||e,f||e]};
+const adm=new Map(rows(ADM).map(r=>{const i=r.indexOf('|');return[r.slice(0,i),six(r.slice(i+1))]}));
+const trK=new Map(rows(TR.K).map(r=>[r.split('|')[0],six(r)])),trW=new Map(rows(TR.W).map(r=>[r.split('|')[0],six(r)]));
 const parse=(s,f)=>s.split(',').map(t=>{const m=t.match(/^(.+) (-?[\d.]+) (-?[\d.]+) (\d)$/);return f(m[1],+m[2],+m[3],+m[4])});
 const DB=[
-  ...Object.entries(KR).flatMap(([a,s])=>parse(s,(n,la,lo,v)=>({n,a,la,lo,v,g:'K'}))),
-  ...Object.entries(WD).flatMap(([g,s])=>parse(s,(x,la,lo,v)=>{const [n,a]=x.split('/');return{n,a,la,lo,v,g}}))];
-const REG={K:'국내',W:'전 세계',A:'아시아',E:'유럽',F:'아프리카',M:'아메리카',C:'직접 입력'};
-const LV={1:['쉬움',5],2:['보통',7],3:['어려움',10]};
-const LVTXT={K:['','광역시와 잘 알려진 도시','전국의 시','군 지역 중심, 헷갈리는 지명 포함'],W:['','주요 나라의 수도와 대표 도시','뉴스에 자주 나오는 도시까지','교과서 심화 수준의 도시']};
-const LET='가나다라마바사아자차카타';
+  ...Object.entries(KR).flatMap(([a,s])=>parse(s,(n,la,lo,v)=>({n,a,la,lo,v,g:'K',h:'KR-'+KRA[a],t:trK.get(n)||[n,n,n,n,n,n]}))),
+  ...Object.entries(WD).flatMap(([g,s])=>parse(s,(x,la,lo,v)=>{const [n,a]=x.split('/');return{n,a,la,lo,v,g,h:ISO[a],t:trW.get(n)||[n,n,n,n,n,n]}})),
+  ...Object.entries(NEW).flatMap(([g,s])=>rows(s).map(r=>{const m=r.match(/^(\S+) (\S+) (\S+) (\d) (.+)$/),t=six(m[5]);return{n:t[0],a:adm.get(m[1])[0],la:+m[2],lo:+m[3],v:+m[4],g,h:m[1],t}}))];
+const IDX=new Map(DB.map(p=>[p.n+'|'+p.la,p])),src=p=>IDX.get(p.n+'|'+p.la);
+const LV=[0,5,7,10];
+
+/* ───────── 저장과 언어 ───────── */
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const nav=(navigator.languages||[navigator.language||'en']).map(s=>s.toLowerCase()),hashL=()=>{const h=location.hash.slice(1).toLowerCase();return LG.includes(h)?h:''};
+const saved=get('jimyeong-opt',null);
+let O={mode:'team',g:'',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',unit:nav[0]==='en-us'?'mi':'km',lang:'',...saved};
+if(saved&&!saved.lang)O.lang='ko'; // 첫 버전에서 저장한 설정
+let lang=hashL()||O.lang||nav.map(s=>s.slice(0,2)).find(s=>LG.includes(s))||'en',li,L,dn;
+const homeOf=()=>({ko:'K',ja:'J',zh:'H',es:'E',fr:'E'})[lang]||(nav[0]==='en-us'?'U':'W');
+function setLang(l){
+  lang=l;li=LG.indexOf(l);L=STR[l];O.lang=l;
+  const loc=l==='zh'?'zh-Hans':l;try{dn=new Intl.DisplayNames([loc],{type:'region'})}catch{dn=null}
+  const d=document.documentElement,[t,b]=FONT[l],id='font-'+l;d.lang=loc;
+  d.style.setProperty('--tf',`"${t}"`);d.style.setProperty('--bf',`"${b}"`);
+  if(l!=='ko'&&!document.getElementById(id)){const k=document.createElement('link');k.id=id;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?'+(t!==b?`family=${t.replaceAll(' ','+')}&`:'')+`family=${b.replaceAll(' ','+')}:wght@400;500;700;900&display=swap`;document.head.append(k)}
+  document.title=L.title;document.getElementById('title').textContent=L.title;document.getElementById('load').textContent=L.load;document.getElementById('ml').textContent=L.map;
+}
+setLang(lang);if(!O.g)O.g=homeOf();
+const region=c=>{try{return dn.of(c)}catch{return c}};
+const NM=p=>src(p)?.t[li]||p.n;
+const HT=p=>{const s=src(p);if(!s)return'';return li===0?s.a:s.h?.includes('-')?adm.get(s.h)?.[li]||'':s.h?region(s.h):''};
+const REG=g=>CTY[g]?region(CTY[g]):g==='C'?L.custom:L[g];
+const saveO=()=>put('jimyeong-opt',O);
 
 /* ───────── 계산 ───────── */
 const rad=Math.PI/180;
@@ -165,7 +1020,7 @@ function best(P){ // 출발지 0 고정, 돌아오지 않는 최단 경로 (Held
 const score=(opt,d)=>d<=opt+1e-6?100:Math.min(99,Math.floor(100*opt/d));
 function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pool(g,v,n){
-  const all=DB.filter(p=>g==='W'?p.g!=='K':p.g===g);
+  const all=DB.filter(p=>g==='W'?'AEFMO'.includes(p.g):p.g===g);
   let r=all.filter(p=>v===1?p.v===1:v===2?p.v<=2:p.v>=2);
   if(r.length<n+4)r=all.filter(p=>v===1?p.v<=2:true);
   return r;
@@ -175,33 +1030,35 @@ function pick(list,n,code,gap){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   for(;;gap/=2){const o=[];for(const p of a){if(o.length===n)break;if(gap<1||o.every(q=>km(p,q)>=gap))o.push(p)}if(o.length===n||gap<1)return o}
 }
-const GAP={K:20,W:600,A:300,E:250,F:300,M:300,C:0};
+const GAP={K:20,J:50,H:150,U:200,W:600,A:300,E:250,F:300,M:300,C:0};
 const mkCode=(g,v,n,s)=>`${g}${v}-${String(n).padStart(2,'0')}-${s}`;
-const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KWAEFMC])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=12&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
+const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KJHUWAEFMC])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=12&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[\s.,’'-]/g,'');
+function findName(t){
+  const k=norm(t),hit=i=>DB.filter(p=>norm(p.t[i])===k);let p=hit(li);
+  for(let i=0;!p.length&&i<6;i++)p=hit(i);
+  return p.length?p:DB.filter(x=>[t+'시',t+'군'].includes(x.n)||x.n+'시'===t||x.n+'군'===t);
+}
 function readList(txt){
-  const ok=[],bad=[];
-  for(const t of txt.split(/[,\n]/).map(s=>s.trim()).filter(Boolean)){
+  const ok=[],bad=[],got=[],vote={}; // 이름이 겹치면(예: 서울, 삿포로) 다른 지명들과 같은 지도에 있는 쪽을 고른다
+  for(const t of txt.replace(/Washington, D\. ?C\./gi,'Washington D.C.').split(/[,，、\n]/).map(s=>s.trim()).filter(Boolean)){
     const m=t.match(/^(.+?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);let p;
     if(m&&Math.abs(+m[2])<=90&&Math.abs(+m[3])<=180)p={n:m[1].slice(0,20),a:'',la:+m[2],lo:+m[3]};
-    else p=DB.find(x=>x.n===t)||DB.find(x=>x.n===t+'시'||x.n===t+'군'||x.n+'시'===t||x.n+'군'===t);
-    if(!p)bad.push(t);else if(!ok.some(x=>x.n===p.n))ok.push(p);
+    else p=findName(t);
+    if(Array.isArray(p)){if(!p.length){bad.push(t);continue}new Set(p.map(x=>x.g)).forEach(g=>vote[g]=(vote[g]||0)+1)}got.push(p);
   }
+  for(const c of got){const p=Array.isArray(c)?c.reduce((a,b)=>vote[b.g]>vote[a.g]?b:a):c;if(!ok.some(x=>x.n===p.n&&x.la===p.la))ok.push(p)}
   return{ok,bad};
 }
 const inKR=P=>P.every(p=>p.la>33&&p.la<38.8&&p.lo>124.5&&p.lo<132);
+const finish=o=>{const G=new Set(o.P.map(p=>src(p)?.g));o.view=o.g!=='C'?o.g:G.size===1&&'KJHUAEFM'.includes([...G][0]||'?')?[...G][0]:inKR(o.P)?'K':'W';o.best=best(o.P);o.d=len(o.P,o.best);return o};
 function build(g,v,n,s,list){
-  const code=mkCode(g,v,n,s),src=g==='C'?list:pool(g,v,n);
-  const P=pick(src,n,code,GAP[g]).map(({n,a,la,lo})=>({n,a,la,lo}));
-  return finish({code,g,P});
+  const code=mkCode(g,v,n,s);
+  return finish({code,g,P:pick(g==='C'?list:pool(g,v,n),n,code,GAP[g]).map(({n,a,la,lo})=>({n,a,la,lo}))});
 }
-const finish=o=>{o.view=o.g==='C'?(inKR(o.P)?'K':'W'):o.g;o.best=best(o.P);o.d=len(o.P,o.best);return o};
 
-/* ───────── 저장 ───────── */
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let O={mode:'team',g:'K',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',...get('jimyeong-opt',{})};
+/* ───────── 상태 ───────── */
 let recs=get('jimyeong-rec',[]);
-const saveO=()=>put('jimyeong-opt',O);
 let S={phase:'home'}; // 진행 상태 (모두 JSON)
 let codeIn='',err='',anim=null,tick=0,token=0,armed=null;
 
@@ -209,32 +1066,39 @@ let codeIn='',err='',anim=null,tick=0,token=0,armed=null;
 const $=s=>document.querySelector(s),svg=$('#map'),panel=$('#panel');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T=i=>`var(--t${i%8})`;
-const nm=i=>O.names[i]?.trim()||`${i+1}모둠`;
-const f0=x=>Math.round(x).toLocaleString('ko-KR');
-let geo=null,proj,path,view='',W=0,H=0,demo=null;
+const tn=i=>O.names[i]?.trim()||L.tn(i+1);
+const conv=x=>O.unit==='mi'?x/1.609344:x;
+const f0=x=>Math.round(conv(x)).toLocaleString(lang==='zh'?'zh-CN':lang);
+const D=x=>conv(x)>0&&conv(x)<1?`< 1 ${O.unit}`:`${f0(x)} ${O.unit}`;
+let geo=null,proj,path,view='',vl='',W=0,H=0,demo=null;
 const PCOL={'KR-41':0,'KR-42':1,'KR-43':2,'KR-44':1,'KR-45':0,'KR-46':2,'KR-47':3,'KR-48':1,'KR-27':0,'KR-31':2,'KR-26':0,'KR-29':3,'KR-50':0,'KR-30':3,'KR-11':2,'KR-28':3,'KR-49':0};
+const OWN={K:'410',J:'392',H:'156',U:'840'},FILE={K:'southKoreaLow',J:'japanLow',H:'chinaLow',U:'usaLow'};
+const FIT={K:[[124.7,33],[131.95,38.65]],J:[[127,25.8],[146,45.7]],H:[[74,39],[135,48],[110,18.2],[123,53.5],[97,27]],U:[[-124.7,48.4],[-67,47.3],[-81,25],[-97,25.9],[-118,32.5],[-95,49.3]]};
 const mp=c=>({type:'MultiPoint',coordinates:c});
 function base(v){
-  W=svg.clientWidth;H=svg.clientHeight;view=v;if(!W||!geo)return;
-  const pad=Math.max(24,Math.min(W,H)*.05),box=[[pad,pad],[W-pad,H-pad]];
-  const seas=v==='K'?[['동해',130.2,38.15],['황해',125.35,36.3],['남해',127.9,33.95]]:[['태평양',-165,8],['인도양',78,-28],['대서양',-38,27]];
-  if(v==='K')proj=d3.geoMercator().fitExtent(box,mp([[124.7,33],[131.95,38.65]]));
+  W=svg.clientWidth;H=svg.clientHeight;view=v;vl=lang;if(!W||!geo)return;
+  const pad=Math.max(24,Math.min(W,H)*.05),box=[[pad,pad],[W-pad,H-pad]],nat=!!CTY[v];
+  if(v==='H')proj=d3.geoConicEqualArea().parallels([25,47]).rotate([-104,0]).fitExtent(box,mp(FIT.H));
+  else if(v==='U')proj=d3.geoAlbers().fitExtent(box,mp(FIT.U));
+  else if(nat)proj=d3.geoMercator().fitExtent(box,mp(FIT[v]));
   else if(v==='W')proj=d3.geoNaturalEarth1().rotate([-150,0]).fitExtent([[10,pad],[W-10,H-pad]],{type:'Sphere'});
   else{const c={A:[85,28],E:[14,51],F:[17,3],M:[-88,8]}[v];proj=d3.geoAzimuthalEqualArea().rotate([-c[0],-c[1]]).fitExtent(box,mp(DB.filter(p=>p.g===v).map(p=>[p.lo,p.la])))}
   if(v!=='W')proj.clipExtent([[-40,-40],[W+40,H+40]]);
   path=d3.geoPath(proj);
-  let h=`<path class="grat" d="${path(d3.geoGraticule().step(v==='K'?[1,1]:[15,15])())||''}"/>`;
-  if(v==='K'){
-    h+=geo.world.filter(f=>['408','392','410'].includes(f.id)&&f.id!=='410').map(f=>`<path class="land" fill="var(--far)" d="${path(f)||''}"/>`).join('');
-    h+=geo.kr.map(f=>`<path class="land" fill="var(--l${PCOL[f.properties.id]??4})" d="${path(f)||''}"/>`).join('');
-    const [x,y]=proj([131.867,37.241]);
-    h+=`<circle class="land" fill="var(--l3)" cx="${x}" cy="${y}" r="4"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="14" fill="var(--ink)">독도</text>`;
-  }else h+=geo.world.map(f=>`<path class="land" style="stroke-width:.7" fill="var(--l${f.c})" d="${path(f)||''}"/>`).join('');
-  const fs=Math.max(14,Math.min(26,W*.02));
-  for(const [t,lo,la] of seas){const q=proj([lo,la]);if(q&&q[0]>40&&q[0]<W-40&&q[1]>40&&q[1]<H-20&&!(v!=='K'&&v!=='W'&&d3.geoDistance([lo,la],[-proj.rotate()[0],-proj.rotate()[1]])>1.3))h+=`<text class="sea" x="${q[0]}" y="${q[1]}" font-size="${fs}">${t}</text>`}
+  let h=`<path class="grat" d="${path(d3.geoGraticule().step(v==='K'?[1,1]:nat?[5,5]:[15,15])())||''}"/>`;
+  const area=(f,c,s='')=>{const d=path(f);return d?`<path class="land" ${s} fill="var(--${c})" d="${d}"/>`:''};
+  if(nat){
+    h+=geo.world.filter(f=>f.id!==OWN[v]).map(f=>area(f,'far')).join('');
+    h+=geo.adm[v].map(f=>area(f,'l'+f.c)).join('');
+    if(v==='K'){const [x,y]=proj([131.867,37.241]);h+=`<circle class="land" fill="var(--l3)" cx="${x}" cy="${y}" r="4"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="14" fill="var(--ink)">${L.dok}</text>`}
+  }else h+=geo.world.map(f=>area(f,'l'+f.c,'style="stroke-width:.7"')).join('');
+  const seas=v==='K'?(L.sea?[[L.sea[0],130.2,38.15],[L.sea[1],125.35,36.3],[L.sea[2],127.9,33.95]]:[]):v==='W'?[[L.oc[0],-165,8],[L.oc[1],78,-28],[L.oc[2],-42,27]]:[];
+  const fs=Math.max(14,Math.min(26,W*.02))*(lang==='ko'||lang==='zh'||lang==='ja'?1:.8);
+  for(const [t,lo,la] of seas){const q=proj([lo,la]);if(q&&q[0]>40&&q[0]<W-40&&q[1]>40&&q[1]<H-20)h+=`<text class="sea" x="${q[0]}" y="${q[1]}" font-size="${fs}">${t.split(' ').map((w,i)=>`<tspan x="${q[0]}" dy="${i?'1.1em':0}">${w}</tspan>`).join('')}</text>`}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML=`<g>${h}</g><g id="over"></g>`;
 }
+const cjk=/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/;
 /* routes: [{r,c,o,dash,last}] · pins: 보이는 장소 번호 · order: 핀에 적을 방문 순서 */
 function over(P,routes,pins,order,opt={}){
   const g=$('#over');if(!g||!P)return;
@@ -247,11 +1111,11 @@ function over(P,routes,pins,order,opt={}){
   }
   const xy=new Map(pins.map(k=>[k,proj([P[k].lo,P[k].la])])),boxes=[...xy.values()].map(([x,y])=>[x-R,y-R,x+R,y+R]);
   for(const k of pins){
-    const [x,y]=xy.get(k),hide=opt.hide&&!opt.open.includes(k),txt=hide?'?':P[k].n;
-    const n=order?order.indexOf(k):-1,mark=k===0?'출':n>0?n:'',c=k===0?'var(--red)':opt.c||'var(--ink)',nw=opt.pop===k?'pop':'';
-    h+=`<g ${opt.hide?`class="hit" data-act="peek" data-i="${k}" tabindex="0" role="button" aria-label="${hide?'가려진 지명 보기':esc(txt)}"`:''}><circle class="pin ${nw}" cx="${x}" cy="${y}" r="${R}" fill="${c}"/><text class="pn" x="${x}" y="${y+R*.36}" font-size="${R*1.02}">${mark}</text></g>`;
+    const [x,y]=xy.get(k),hide=opt.hide&&!opt.open.includes(k),txt=hide?'?':NM(P[k]);
+    const n=order?order.indexOf(k):-1,mark=k===0?L.S:n>0?n:'',c=k===0?'var(--red)':opt.c||'var(--ink)',nw=opt.pop===k?'pop':'';
+    h+=`<g ${opt.hide?`class="hit" data-act="peek" data-i="${k}" tabindex="0" role="button" aria-label="${hide?L.peek:esc(txt)}"`:''}><circle class="pin ${nw}" cx="${x}" cy="${y}" r="${R}" fill="${c}"/><text class="pn" x="${x}" y="${y+R*.36}" font-size="${R*1.02}">${mark}</text></g>`;
     if(hide)continue;
-    const tw=[...txt].reduce((s,ch)=>s+(/[가-힣]/.test(ch)?.95:.58),0)*fs,th=fs*1.15,e=R+5;let bx,bs=1e9;
+    const tw=[...txt].reduce((s,ch)=>s+(cjk.test(ch)?.97:.6),0)*fs,th=fs*1.15,e=R+5;let bx,bs=1e9;
     for(const [dx,dy] of [[e,-th/2],[-e-tw,-th/2],[-tw/2,-e-th],[-tw/2,e],[e*.7,-e*.6-th],[e*.7,e*.6],[-e*.7-tw,-e*.6-th],[-e*.7-tw,e*.6],[-tw/2,-e-th*2],[-tw/2,e+th]]){
       const b=[x+dx,y+dy,x+dx+tw,y+dy+th];
       let s=Math.max(0,4-b[0],b[2]-W+4,4-b[1],b[3]-H+4)*400;
@@ -262,14 +1126,15 @@ function over(P,routes,pins,order,opt={}){
   }
   g.innerHTML=h;
 }
+const isHome=()=>S.phase==='home'||S.phase==='recs';
 function paint(){
-  const home=S.phase==='home'||S.phase==='recs';
-  const v=home?(O.g==='C'?'K':O.g):S.p.view;
+  const home=isHome(),v=home?(O.g==='C'?(CTY[homeOf()]?homeOf():'W'):O.g):S.p.view;
   if(!geo)return;
-  if(v!==view||W!==svg.clientWidth||H!==svg.clientHeight)base(v);
+  if(CTY[v]&&!geo.adm[v]){loadAdm(v);return}
+  if(v!==view||vl!==lang||W!==svg.clientWidth||H!==svg.clientHeight)base(v);
   if(!W)return;
   if(home){
-    if(!demo||demo.g!==v)demo=build(v,1,6,'2026');
+    if(!demo||demo.g!==v)demo=build(v,1,6,v==='K'?'2026':'2030');
     return over(demo.P,[{r:demo.best,c:'var(--red)'}],demo.best,demo.best);
   }
   const {P,best:B}=S.p,all=P.map((_,i)=>i),bestR={r:B,c:'var(--ink)',dash:1};
@@ -299,117 +1164,125 @@ function beep(f=660,d=.12,g=.12){if(!O.sound)return;try{ac??=new AudioContext();
 /* ───────── 화면 ───────── */
 const btn=(act,txt,cls='',x='')=>`<button id="b-${act}${x.match(/data-i="(-?\d+)"/)?.[1]??''}" data-act="${act}" class="${cls}" ${x}>${txt}</button>`;
 const seg=(k,items)=>`<div class="seg">${items.map(([v,t])=>`<button id="s-${k}-${v}" data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${String(O[k])===String(v)}">${t}</button>`).join('')}</div>`;
-const stepper=(k,lo,hi,u)=>`<div class="step"><button id="m-${k}" data-act="step" data-k="${k}" data-d="-1" aria-label="줄이기" ${O[k]<=lo?'disabled':''}>−</button><span>${O[k]}${u}</span><button id="p-${k}" data-act="step" data-k="${k}" data-d="1" aria-label="늘리기" ${O[k]>=hi?'disabled':''}>+</button></div>`;
-const sub=p=>O.hint&&p.a&&p.a!==p.n?`<small>${esc(p.a)}</small>`:'';
+const stepper=(k,lo,hi,u)=>`<div class="step"><button id="m-${k}" data-act="step" data-k="${k}" data-d="-1" aria-label="${L.less}" ${O[k]<=lo?'disabled':''}>−</button><span>${u(O[k])}</span><button id="p-${k}" data-act="step" data-k="${k}" data-d="1" aria-label="${L.plus}" ${O[k]>=hi?'disabled':''}>+</button></div>`;
+const sub=p=>{const h=O.hint?HT(p):'';return h&&h!==NM(p)?`<small>${esc(h)}</small>`:''};
 function cards(r,act,color){
   return`<ul class="cards">${S.p.P.map((p,i)=>{const o=r?r.indexOf(i):-1;
-    if(i===0)return`<li><div class="card start"><i>출발</i><span>${esc(p.n)}${sub(p)}</span></div></li>`;
-    const inner=`<i>${o>0?o:LET[i-1]}</i><span>${esc(p.n)}${sub(p)}</span>`;
+    if(i===0)return`<li><div class="card start"><i>${L.start}</i><span>${esc(NM(p))}${sub(p)}</span></div></li>`;
+    const inner=`<i>${o>0?o:L.letters[i-1]}</i><span>${esc(NM(p))}${sub(p)}</span>`;
     return`<li>${act?`<button id="c-${i}" class="card ${o>0?'used':''}" style="--c:${color}" data-act="${act}" data-i="${i}" ${o>0?'disabled':''}>${inner}</button>`:`<div class="card">${inner}</div>`}</li>`}).join('')}</ul>`;
 }
-const legs=r=>r.map((k,i)=>i?` → ${esc(S.p.P[k].n)}`:`<b>${esc(S.p.P[k].n)}</b>`).join('');
-const where=()=>`<p class="sub">${REG[S.p.g]}${S.p.code[1]!=='0'?', '+LV[S.p.code[1]][0]:''}, ${S.p.P.length}곳 · 문제 번호 <b>${S.p.code}</b></p>`;
+const legs=r=>r.map((k,i)=>i?` → ${esc(NM(S.p.P[k]))}`:`<b>${esc(NM(S.p.P[k]))}</b>`).join('');
+const where=()=>`<p class="sub">${REG(S.p.g)}${S.p.code[1]!=='0'?', '+L.lv[S.p.code[1]-1]:''}, ${L.pl(S.p.P.length)} · ${L.code} <b>${S.p.code}</b></p>`;
+const clsIn=x=>`<input id="cls" data-k="cls" maxlength="20" placeholder="${L.clsP}" aria-label="${L.cls}" value="${esc(O.cls)}" ${x||''}>`;
 const V={
 home(){
-  const ab=O.g==='K'||O.g==='C'?O.g:'W',t=O.mode==='team';
-  return`<p class="sub">지명의 위치를 떠올려 가장 짧게 도는 순서를 찾으세요. 위치는 경로를 공개할 때 지도에 나타납니다.</p>
-  <div class="f"><b>방식</b>${seg('mode',[['team','모둠 대결'],['solo','연습']])}</div>
-  <div class="f"><b>지역</b><div class="seg">${[['K','국내'],['W','해외'],['C','직접 입력']].map(([v,x])=>`<button id="g-${v}" data-act="set" data-k="g" data-v="${v}" aria-pressed="${ab===v}">${x}</button>`).join('')}</div>
-  ${ab==='W'?seg('g',['W','A','E','F','M'].map(k=>[k,REG[k]])):''}</div>
-  ${O.g==='C'?`<div class="f"><label for="list">출제할 지명</label><textarea id="list" data-k="list" placeholder="강릉, 영월, 정선, 태백, 삼척">${esc(O.list)}</textarea>
-    <p class="sub">쉼표나 줄바꿈으로 나눕니다. 목록에 없는 곳은 '마추픽추 -13.16 -72.55'처럼 위도와 경도를 붙이세요.</p>
-    <details id="dl"><summary>쓸 수 있는 지명 ${DB.length}개에서 고르기</summary><div><input id="find" aria-label="지명 찾기" placeholder="지명이나 도, 나라 이름으로 찾기"><div class="chips" id="chips">${chips('')}</div></div></details></div>`
-  :`<div class="f"><b>난이도</b>${seg('v',[1,2,3].map(k=>[k,LV[k][0]]))}<p class="sub">${LVTXT[ab][O.v]}${ab==='W'?'. 거리는 둥근 지구 위의 최단 거리라서 지도에서는 선이 휘어 보입니다.':''}</p></div>`}
-  <div class="two"><div class="f"><b>장소 수 (출발지 포함)</b>${stepper('n',5,12,'곳')}</div>
-  ${t?`<div class="f"><b>모둠 수</b>${stepper('teams',2,8,'모둠')}</div></div><div class="two">
-  <div class="f"><label for="time">작전 시간</label><select id="time-s" data-k="time" aria-label="작전 시간">${[[60,'1분'],[90,'1분 30초'],[120,'2분'],[180,'3분'],[300,'5분'],[0,'제한 없음']].map(([v,x])=>`<option value="${v}" ${O.time===v?'selected':''}>${x}</option>`).join('')}</select></div>
-  <div class="f"><label for="cls">반 이름 (기록용)</label><input id="cls" data-k="cls" maxlength="20" placeholder="예: 1학년 3반" value="${esc(O.cls)}"></div>`:''}</div>
-  <details id="more"><summary>문제 번호, 힌트, 모둠 이름</summary><div>
-    <div class="f"><label for="code">문제 번호</label><input id="code" value="${esc(codeIn)}" placeholder="비워 두면 새 문제가 나옵니다" autocomplete="off"><p class="sub">다른 반에서 쓴 번호를 넣으면 똑같은 문제가 나옵니다.</p></div>
-    <label class="chk"><input type="checkbox" id="hint" data-k="hint" ${O.hint?'checked':''}>지명 아래에 도·나라 이름 보여 주기</label>
-    <label class="chk"><input type="checkbox" id="sound" data-k="sound" ${O.sound?'checked':''}>소리 켜기</label>
-    ${t?`<div class="two">${Array.from({length:O.teams},(_,i)=>`<input id="nm${i}" data-n="${i}" aria-label="${i+1}모둠 이름" maxlength="12" placeholder="${i+1}모둠" value="${esc(O.names[i]||'')}">`).join('')}</div>`:''}
+  const kind=O.g==='C'?'C':CTY[O.g]?'N':'W',t=O.mode==='team',ld=kind==='W'?L.wd:O.g==='K'&&L.kd||L.cd;
+  return`<div class="row between top"><p class="sub">${L.intro}</p><select id="lang-o" data-lang aria-label="${L.lang}">${LG.map(l=>`<option value="${l}" ${l===lang?'selected':''}>${LGN[l]}</option>`).join('')}</select></div>
+  <div class="f"><b>${L.mode}</b>${seg('mode',[['team',L.team],['solo',L.solo]])}</div>
+  <div class="f"><b>${L.region}</b><div class="seg">${[['N',L.country],['W',L.world],['C',L.custom]].map(([v,x])=>`<button id="g-${v}" data-act="kind" data-v="${v}" aria-pressed="${kind===v}">${x}</button>`).join('')}</div>
+  ${kind==='N'?seg('g',Object.keys(CTY).sort((a,b)=>(b===homeOf())-(a===homeOf())).map(k=>[k,REG(k)])):kind==='W'?seg('g',['W','A','E','F','M'].map(k=>[k,REG(k)])):''}</div>
+  ${kind==='C'?`<div class="f"><label for="list">${L.list}</label><textarea id="list" data-k="list" placeholder="${L.listP}">${esc(O.list)}</textarea>
+    <p class="sub">${L.listN}</p>
+    <details id="dl"><summary>${L.pick(DB.length)}</summary><div><input id="find-o" aria-label="${L.find}" placeholder="${L.find}"><div class="chips" id="chips">${chips('')}</div></div></details></div>`
+  :`<div class="f"><b>${L.level}</b>${seg('v',[1,2,3].map(k=>[k,L.lv[k-1]]))}<p class="sub">${ld[O.v-1]}${kind==='W'?'. '+L.curve:''}</p></div>`}
+  <div class="two"><div class="f"><b>${L.nPl}</b>${stepper('n',5,12,L.pl)}</div>
+  ${t?`<div class="f"><b>${L.nTm}</b>${stepper('teams',2,8,L.tm)}</div></div><div class="two">
+  <div class="f"><label for="time-s">${L.time}</label><select id="time-s" data-k="time">${[60,90,120,180,300,0].map(v=>`<option value="${v}" ${O.time===v?'selected':''}>${v?clock(v):L.noT}</option>`).join('')}</select></div>
+  <div class="f"><label for="cls">${L.cls}</label>${clsIn()}</div>`:''}</div>
+  <details id="more"><summary>${L.more}</summary><div>
+    <div class="f"><label for="code">${L.code}</label><input id="code" value="${esc(codeIn)}" placeholder="${L.codeP}" autocomplete="off"><p class="sub">${L.codeN}</p></div>
+    <label class="chk"><input type="checkbox" id="hint" data-k="hint" ${O.hint?'checked':''}>${L.hint}</label>
+    <label class="chk"><input type="checkbox" id="sound" data-k="sound" ${O.sound?'checked':''}>${L.sound}</label>
+    <div class="f"><b>${L.unit}</b>${seg('unit',[['km','km'],['mi','mi']])}</div>
+    ${t?`<div class="two">${Array.from({length:O.teams},(_,i)=>`<input id="nm${i}" data-n="${i}" aria-label="${L.tn(i+1)}" maxlength="12" placeholder="${L.tn(i+1)}" value="${esc(O.names[i]||'')}">`).join('')}</div>`:''}
   </div></details>
   ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
-  <div class="row push">${btn('start',t?'대결 시작':'연습 시작','go')}${btn('recs','반별 기록')}${btn('full','전체 화면')}</div>`},
+  <div class="row push">${btn('start',t?L.go1:L.go2,'go')}${btn('recs',L.recs)}${btn('full',L.full)}</div>`},
 plan(){
   const run=S.run,t=O.time>0||S.left>0;
-  return`<div class="row between"><h2>작전 시간</h2>${btn('home','처음으로','quiet')}</div>
-  <div class="row between">${t?`<div id="time" role="timer" class="${S.left<=10?'low':''}">${clock(S.left)}</div>`:'<p>시간 제한 없이 상의하세요.</p>'}
-  <div class="row">${t?btn('run',run?'멈춤':S.left?'시간 시작':'시간 끝',run?'':'','' +(S.left?'':'disabled'))+btn('more','30초 더'):''}</div></div>
-  <p class="sub"><b>${esc(S.p.P[0].n)}</b>에서 출발해 모든 곳을 한 번씩 들르고, 마지막 장소에서 끝냅니다. 순서를 글자로 적으세요. 예: 나-가-라-다</p>
+  return`<div class="row between"><h2>${L.time}</h2>${btn('home',L.home,'quiet')}</div>
+  <div class="row between">${t?`<div id="time" role="timer" class="${S.left<=10?'low':''}">${clock(S.left)}</div>`:`<p>${L.free}</p>`}
+  <div class="row">${t?btn('run',run?L.pause:S.left?L.run:L.up,'',S.left?'':'disabled')+btn('more',L.m30):''}</div></div>
+  <p class="sub">${esc(L.rule(NM(S.p.P[0])))}</p>
   ${cards(null)}${where()}
-  <div class="row push">${btn('enter','모둠 순서 입력하기','go')}</div>`},
+  <div class="row push">${btn('enter',L.enter,'go')}</div>`},
 enter(){
   const t=S.cur,r=S.r[t],n=S.p.P.length,full=S.r.every(r=>r.length===n),nx=S.r.findIndex((r,i)=>i!==t&&r.length<n);
-  return`<div class="row between"><h2>모둠별 순서 입력</h2>${btn('plan','작전 화면으로','quiet')}</div>
-  <div class="tabs">${S.r.map((r,i)=>`<button id="t-${i}" data-act="tab" data-i="${i}" style="--c:${T(i)}" aria-pressed="${i===t}">${esc(nm(i))}<small>${r.length===n?'입력 끝':`${r.length-1}/${n-1}`}</small></button>`).join('')}</div>
-  <p class="sub">${esc(nm(t))}이 적은 순서대로 지명을 누르세요. 위치는 아직 나타나지 않습니다.</p>
+  return`<div class="row between"><h2>${L.enterH}</h2>${btn('plan',L.back,'quiet')}</div>
+  <div class="tabs">${S.r.map((r,i)=>`<button id="t-${i}" data-act="tab" data-i="${i}" style="--c:${T(i)}" aria-pressed="${i===t}">${esc(tn(i))}<small>${r.length===n?L.done:`${r.length-1}/${n-1}`}</small></button>`).join('')}</div>
+  <p class="sub">${esc(L.tap(tn(t)))}</p>
   ${cards(r,'put',T(t))}
-  <div class="row">${btn('undo','하나 되돌리기','',r.length<2?'disabled':'')}${btn('clear','이 모둠 지우기','',r.length<2?'disabled':'')}</div>
-  <div class="row push">${full?btn('show','경로 공개하기','go'):btn('next',nx<0?'나머지 순서를 눌러 주세요':`다음: ${esc(nm(nx))}`,'go',r.length<n?'disabled':'')}</div>`},
+  <div class="row">${btn('undo',L.undo,'',r.length<2?'disabled':'')}${btn('clear',L.clear,'',r.length<2?'disabled':'')}</div>
+  <div class="row push">${full?btn('show',L.show,'go'):btn('next',nx<0||r.length<n?L.rest:esc(L.next(tn(nx))),'go',r.length<n?'disabled':'')}</div>`},
 show(){
   const P=S.p.P,n=S.done,tot=S.r.length,t=anim?anim.t:n-1,d=S.r.map(r=>len(P,r)),mx=Math.max(1,...d.slice(0,t+1));
   const cur=t<0?null:anim?len(P,S.r[t].slice(0,anim.k+1)):d[t];
-  return`<h2>${t<0?'이제 경로를 공개합니다':`${esc(nm(t))}의 경로`}</h2>
-  ${t<0?'<p class="sub">모둠마다 한 곳씩 선이 이어집니다. 어느 모둠이 가장 짧을까요?</p>':`<div class="num" style="color:${T(t)}">${f0(cur)} <small>km</small></div>`}
-  <ul class="rank ${tot>4?'many':''}">${S.r.map((r,i)=>{const on=i<n||anim?.t===i,x=anim?.t===i?cur:d[i];return`<li><div class="r" style="--c:${T(i)}"><span class="dot"></span><b>${esc(nm(i))}</b><em>${on?f0(x)+' km':'?'}</em><span class="bar"><span style="width:${on?100*x/mx:0}%"></span></span></div></li>`}).join('')}</ul>
-  <div class="row push">${anim?btn('skip','건너뛰기','go'):n<tot?btn('play',`${esc(nm(n))} 공개`,'go'):btn('final','최단 경로와 순위 공개','go')}</div>`},
+  return`<h2>${t<0?L.showH:esc(L.route(tn(t)))}</h2>
+  ${t<0?`<p class="sub">${L.showN}</p>`:`<div class="num" style="color:${T(t)}">${f0(cur)} <small>${O.unit}</small></div>`}
+  <ul class="rank ${tot>4?'many':''}">${S.r.map((r,i)=>{const on=i<n||anim?.t===i,x=anim?.t===i?cur:d[i];return`<li><div class="r" style="--c:${T(i)}"><span class="dot"></span><b>${esc(tn(i))}</b><em>${on?D(x):'?'}</em><span class="bar"><span style="width:${on?100*x/mx:0}%"></span></span></div></li>`}).join('')}</ul>
+  <div class="row push">${anim?btn('skip',L.skip,'go'):n<tot?btn('play',esc(L.play(tn(n))),'go'):btn('final',L.fin,'go')}</div>`},
 final(){
-  const P=S.p.P,o=S.p.d,L=S.r.map((r,i)=>({i,d:len(P,r)})).map(x=>({...x,s:score(o,x.d)})).sort((a,b)=>a.d-b.d||a.i-b.i);
-  L.forEach((x,k)=>x.k=k&&x.d-L[k-1].d<1e-6?L[k-1].k:k+1);
-  const win=L.filter(x=>x.k===1),avg=L.reduce((s,x)=>s+x.s,0)/L.length;
-  return`<h2>${win.map(x=>esc(nm(x.i))).join(', ')} ${win.length>1?'공동 우승':'우승'}${win[0].s===100?', 완벽한 최단 경로':''}</h2>
-  <ul class="rank ${L.length>4?'many':''}">${L.map(x=>`<li><button id="r-${x.i}" data-act="sel" data-i="${x.i}" style="--c:${T(x.i)}" aria-pressed="${S.sel===x.i}"><span>${x.k}위</span><b>${esc(nm(x.i))}<small>${f0(x.d)} km${x.s<100?`, ${x.d-o<1?'1 km 미만':f0(x.d-o)+' km'} 더 돌았음`:''}</small></b><em>${x.s}점</em><span class="bar"><span style="width:${x.s}%"></span></span></button></li>`).join('')}
-  <li><button id="r-b" data-act="sel" data-i="-1" style="--c:var(--ink)" aria-pressed="${S.sel<0}"><span class="dot"></span><b>최단 경로</b><em>${f0(o)} km</em></button></li></ul>
-  <p class="sub">${S.hide?'지도에서 핀을 누르면 이름이 나타납니다.':'모둠을 누르면 지도에서 최단 경로(점선)와 비교합니다.'}</p>
+  const P=S.p.P,o=S.p.d,R=S.r.map((r,i)=>({i,d:len(P,r)})).map(x=>({...x,s:score(o,x.d)})).sort((a,b)=>a.d-b.d||a.i-b.i);
+  R.forEach((x,k)=>x.k=k&&x.d-R[k-1].d<1e-6?R[k-1].k:k+1);
+  const win=R.filter(x=>x.k===1),avg=R.reduce((s,x)=>s+x.s,0)/R.length,ws=esc(win.map(x=>tn(x.i)).join(', '));
+  return`<h2>${win.length>1?L.tie(ws):L.win(ws)}${win[0].s===100?', '+L.perf:''}</h2>
+  <ul class="rank ${R.length>4?'many':''}">${R.map(x=>`<li><button id="r-${x.i}" data-act="sel" data-i="${x.i}" style="--c:${T(x.i)}" aria-pressed="${S.sel===x.i}"><span>${L.rank(x.k)}</span><b>${esc(tn(x.i))}<small>${D(x.d)}${x.s<100?`, ${L.extra(D(x.d-o))}`:''}</small></b><em>${L.pt(x.s)}</em><span class="bar"><span style="width:${x.s}%"></span></span></button></li>`).join('')}
+  <li><button id="r-b" data-act="sel" data-i="-1" style="--c:var(--ink)" aria-pressed="${S.sel<0}"><span class="dot"></span><b>${L.best}</b><em>${D(o)}</em></button></li></ul>
+  <p class="sub">${S.hide?L.pin:L.cmp}</p>
   ${S.hide?'':`<p class="path">${legs(S.sel<0?S.p.best:S.r[S.sel])}</p>`}
-  <div class="box"><div class="row between"><p><b>우리 반 평균 ${avg.toFixed(1)}점</b></p>${S.saved?`<p class="sub" role="status">${esc(S.saved)}</p>`:''}</div>
-  ${S.saved?'':`<div class="row"><input id="cls" data-k="cls" maxlength="20" placeholder="반 이름, 예: 1학년 3반" aria-label="반 이름" value="${esc(O.cls)}" style="flex:1 1 180px;width:auto">${btn('save','기록 저장')}</div>`}</div>
+  <div class="box"><div class="row between"><p><b>${L.avg(avg.toFixed(1))}</b></p>${S.saved?`<p class="sub" role="status">${S.saved==='no'?L.nosave:esc(L.saved(O.cls.trim()))}</p>`:''}</div>
+  ${S.saved?'':`<div class="row">${clsIn('style="flex:1 1 180px;width:auto"')}${btn('save',L.save)}</div>`}</div>
   ${where()}
-  <div class="row push">${btn('again','새 문제','go')}${btn('hide',S.hide?'이름 보이기':'이름 가리고 복습')}${btn('recs','반별 기록')}${btn('home','처음으로')}</div>`},
+  <div class="row push">${btn('again',L.again,'go')}${btn('hide',S.hide?L.names:L.hide)}${btn('recs',L.recs)}${btn('home',L.home)}</div>`},
 solo(){
   const P=S.p.P,r=S.r[0],end=r.length===P.length,d=len(P,r),s=end?score(S.p.d,d):0;
-  return`<div class="row between"><h2>${end?(s===100?'완벽한 최단 경로예요':`${s}점이에요`):'다음에 갈 곳을 누르세요'}</h2>${btn('home','처음으로','quiet')}</div>
-  <div class="row between"><div class="num" style="color:var(--red)">${f0(d)} <small>km</small></div>${r.length>1?`<p class="sub">방금 구간 ${f0(km(P[r.at(-2)],P[r.at(-1)]))} km</p>`:''}</div>
-  ${end&&S.hide?'<p class="sub">지도에서 핀을 누르면 이름이 나타납니다.</p>':end?`<p class="path">${legs(r)}</p>${S.ans?`<div class="box"><p><b>최단 경로 ${f0(S.p.d)} km</b> (지도의 점선)</p><p class="path">${legs(S.p.best)}</p></div>`:s<100?'<p>더 짧은 경로가 있어요. 정답을 보기 전에 한 번 더 도전해 보세요.</p>':''}`:cards(r,'go','var(--red)')}
-  ${S.tries.length?`<p class="sub">이 문제 도전 기록: ${S.tries.map(x=>x+'점').join(', ')}</p>`:''}
+  return`<div class="row between"><h2>${end?(s===100?L.sp:L.ss(s)):L.soloH}</h2>${btn('home',L.home,'quiet')}</div>
+  <div class="row between"><div class="num" style="color:var(--red)">${f0(d)} <small>${O.unit}</small></div>${r.length>1?`<p class="sub">${L.leg(D(km(P[r.at(-2)],P[r.at(-1)])))}</p>`:''}</div>
+  ${end&&S.hide?`<p class="sub">${L.pin}</p>`:end?`<p class="path">${legs(r)}</p>${S.ans?`<div class="box"><p><b>${L.best} ${D(S.p.d)}</b> (${L.dash})</p><p class="path">${legs(S.p.best)}</p></div>`:s<100?`<p>${L.retry1}</p>`:''}`:cards(r,'go','var(--red)')}
+  ${S.tries.length?`<p class="sub">${L.tries(S.tries.map(x=>L.pt(x)).join(', '))}</p>`:''}
   ${where()}
-  <div class="row push">${end?`${btn('retry','같은 문제 다시','go')}${S.ans||s===100?btn('hide',S.hide?'이름 보이기':'이름 가리고 복습'):btn('ans','정답 경로 보기')}${btn('again','새 문제')}`:btn('undo','하나 되돌리기','',r.length<2?'disabled':'')+btn('retry','처음부터','',r.length<2?'disabled':'')}</div>`},
+  <div class="row push">${end?`${btn('retry',L.retry,'go')}${S.ans||s===100?btn('hide',S.hide?L.names:L.hide):btn('ans',L.ans)}${btn('again',L.again)}`:btn('undo',L.undo,'',r.length<2?'disabled':'')+btn('retry',L.reset,'',r.length<2?'disabled':'')}</div>`},
 recs(){
   const G=new Map();for(const r of recs){const k=r.code+JSON.stringify(r.P.map(p=>p.n));G.has(k)?G.get(k).push(r):G.set(k,[r])}
   const list=[...G.values()].reverse();
-  return`<div class="row between"><h2>반별 기록</h2>${btn('home','처음으로','quiet')}</div>
-  <p class="sub">같은 문제를 푼 반끼리 모둠 평균 점수로 비교합니다. 기록은 이 컴퓨터의 이 브라우저에만 남습니다.</p>
-  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG[a[0].code[0]]}, ${a[0].P.length}곳</span></p>${btn('replay','이 문제로 대결','',`data-i="${recs.indexOf(a[0])}"`)}</div>
-   <ul class="rank">${[...a].sort((x,y)=>y.avg-x.avg).map((r,i)=>{const k=recs.indexOf(r);return`<li><div class="r" style="--c:${T(i)}"><span>${i+1}위</span><b>${esc(r.cls)}<small>${esc(r.day)}, 최고 ${esc(r.top)} ${r.max}점</small></b><em>${r.avg.toFixed(1)}점</em><span class="bar"><span style="width:${r.avg}%"></span></span><span style="grid-column:1/-1">${btn('del',armed===k?'정말 지울까요? 한 번 더 누르세요':'기록 지우기','quiet',`data-i="${k}"`)}</span></div></li>`}).join('')}</ul></div>`).join('')
-  :'<p>아직 저장한 기록이 없습니다. 모둠 대결이 끝나면 반 이름을 넣고 저장하세요. 다음 반은 같은 문제로 겨룰 수 있습니다.</p>'}
-  ${recs.length?`<div class="row push">${btn('copy','기록 표로 복사')}<span class="sub" id="cp" role="status"></span></div>`:''}`}
+  return`<div class="row between"><h2>${L.recs}</h2>${btn('home',L.home,'quiet')}</div>
+  <p class="sub">${L.recN}</p>
+  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG(a[0].code[0])}, ${L.pl(a[0].P.length)}</span></p>${btn('replay',L.replay,'',`data-i="${recs.indexOf(a[0])}"`)}</div>
+   <ul class="rank">${[...a].sort((x,y)=>y.avg-x.avg).map((r,i)=>{const k=recs.indexOf(r);return`<li><div class="r" style="--c:${T(i)}"><span>${L.rank(i+1)}</span><b>${esc(r.cls)}<small>${esc(day(r))}, ${esc(L.top(r.top,r.max))}</small></b><em>${L.pt(r.avg.toFixed(1))}</em><span class="bar"><span style="width:${r.avg}%"></span></span><span style="grid-column:1/-1">${btn('del',armed===k?L.del2:L.del,'quiet',`data-i="${k}"`)}</span></div></li>`}).join('')}</ul></div>`).join('')
+  :`<p>${L.none}</p>`}
+  ${recs.length?`<div class="row push">${btn('copy',L.copy)}<span class="sub" id="cp" role="status"></span></div>`:''}`}
 };
+const day=r=>new Date(r.id).toLocaleDateString(lang==='zh'?'zh-CN':lang,{month:'long',day:'numeric'});
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-function chips(q){return DB.filter(p=>p.g==='K'||p.n!=='서울').filter(p=>!q||p.n.includes(q)||p.a.includes(q)).map(p=>`<button data-act="add" data-v="${esc(p.n)}">${esc(p.n)}</button>`).join('')||'<p class="sub">찾는 지명이 없습니다. 위도와 경도를 붙여 직접 넣으세요.</p>'}
+function chips(q){
+  const k=norm(q),seen=new Set();
+  return DB.filter(p=>!k||p.t.some(t=>norm(t).includes(k))||norm(HT(p)).includes(k)).filter(p=>{const t=p.t[li];return seen.has(t)?false:seen.add(t)}).map(p=>`<button data-act="add" data-v="${esc(p.t[li])}">${esc(p.t[li])}</button>`).join('')||`<p class="sub">${L.nof}</p>`;
+}
 function render(){
   const id=document.activeElement?.id,op=[...panel.querySelectorAll('details[open]')].map(d=>d.id),y=panel.scrollTop,ph=panel.dataset.ph;
   panel.innerHTML=V[S.phase]();panel.dataset.ph=S.phase;
   if(ph===S.phase){op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});panel.scrollTop=y;if(id)document.getElementById(id)?.focus({preventScroll:true})}
   else panel.scrollTop=0;
-  $('#title').style.display=S.phase==='home'||S.phase==='recs'?'':'none';
+  $('#title').style.display=isHome()?'':'none';
   paint();
 }
 
 /* ───────── 진행 ───────── */
 const stop=()=>{clearInterval(tick);tick=0;S.run=false;token++;anim=null};
-function begin(prob){
-  stop();err='';codeIn='';
+function begin(prob,ask=''){
+  stop();err='';
   if(!prob){
     let g=O.g,v=g==='C'?0:O.v,n=O.n,s=String(1000+Math.floor(Math.random()*9000)),list;
-    if(S.codeAsk){const c=readCode(S.codeAsk);if(!c){err='문제 번호를 다시 확인해 주세요. 예: K2-07-4821';S={phase:'home'};codeIn=S.codeAsk||'';return render()}
-      ({g,v,n,s}=c);O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}
-    if(g==='C'){const L=readList(O.list);
-      if(L.bad.length||L.ok.length<4){err=L.bad.length?`목록에 없는 지명이에요: ${L.bad.join(', ')}. 위도와 경도를 붙이거나 이름을 확인해 주세요.`:'지명을 4개 이상 넣어 주세요.';S={phase:'home'};return render()}
-      list=L.ok;n=Math.min(n,list.length)}
+    const fail=m=>{err=m;codeIn=ask;S={phase:'home'};render()};
+    if(ask){const c=readCode(ask);if(!c)return fail(L.eCode);({g,v,n,s}=c);O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}
+    if(g==='C'){const l=readList(O.list);
+      if(l.bad.length)return fail(L.eBad(l.bad.join(', ')));
+      if(l.ok.length<4)return fail(L.eFew);
+      list=l.ok;n=Math.min(n,list.length)}
     prob=build(g,v,n,s,list);saveO();
   }
+  codeIn='';
   const base={p:prob,hide:false,open:[]};
   if(O.mode==='solo')S={...base,phase:'solo',r:[[0]],tries:[],ans:false};
   else S={...base,phase:'plan',r:Array.from({length:O.teams},()=>[0]),cur:0,done:0,sel:-1,left:O.time,run:false,id:Date.now(),saved:''};
@@ -422,21 +1295,23 @@ async function play(t){
   anim=null;S.done=t+1;render();
 }
 function save(){
-  const P=S.p.P,sc=S.r.map(r=>score(S.p.d,len(P,r))),mx=Math.max(...sc),d=new Date();
-  recs=[...recs.filter(r=>r.id!==S.id),{id:S.id,code:S.p.code,P,cls:O.cls.trim(),avg:sc.reduce((a,b)=>a+b)/sc.length,max:mx,top:nm(sc.indexOf(mx)),day:`${d.getMonth()+1}월 ${d.getDate()}일`}];
-  S.saved=put('jimyeong-rec',recs)?`${O.cls.trim()} 기록을 저장했어요`:'이 브라우저에서는 저장할 수 없어 창을 닫으면 사라져요';
+  const P=S.p.P,sc=S.r.map(r=>score(S.p.d,len(P,r))),mx=Math.max(...sc);
+  recs=[...recs.filter(r=>r.id!==S.id),{id:S.id,code:S.p.code,P,cls:O.cls.trim(),avg:sc.reduce((a,b)=>a+b)/sc.length,max:mx,top:tn(sc.indexOf(mx))}];
+  S.saved=put('jimyeong-rec',recs)?'ok':'no';
 }
+function changeLang(l,push){if(!LG.includes(l)||l===lang)return;const was=homeOf();setLang(l);if(O.g===was&&isHome())O.g=homeOf();demo=null;saveO();if(push)try{history.replaceState(null,'','#'+l)}catch{}render()}
 const ACT={
-  set(b){const k=b.dataset.k,v=b.dataset.v;O[k]=k==='v'?+v:v;if(k==='v')O.n=LV[v][1];err='';saveO();render()},
+  set(b){const k=b.dataset.k,v=b.dataset.v;O[k]=k==='v'?+v:v;if(k==='v')O.n=LV[v];err='';saveO();render()},
+  kind(b){const v=b.dataset.v,h=homeOf();O.g=v==='C'?'C':v==='W'?(CTY[h]?'W':h):CTY[h]?h:'U';err='';saveO();render()},
   step(b){const k=b.dataset.k,[lo,hi]=k==='n'?[5,12]:[2,8];O[k]=Math.max(lo,Math.min(hi,O[k]+ +b.dataset.d));saveO();render()},
-  add(b){O.list=(O.list.trim()?O.list.trim().replace(/,$/,'')+', ':'')+b.dataset.v;$('#list').value=O.list;saveO()},
-  start(){S.codeAsk=codeIn.trim();const c=S.codeAsk;begin();if(err&&c)  {codeIn=c;render()}},
-  again(){S.codeAsk='';begin()},
+  add(b){O.list=(O.list.trim()?O.list.trim().replace(/[,，、]$/,'')+', ':'')+b.dataset.v;$('#list').value=O.list;saveO()},
+  start(){begin(null,codeIn.trim())},
+  again(){begin()},
   home(){stop();S={phase:'home'};err='';render()},
   recs(){stop();armed=null;S={phase:'recs'};render()},
   replay(b){const r=recs[+b.dataset.i];O.mode='team';begin(finish({code:r.code,g:r.code[0],P:r.P}))},
   del(b){const i=+b.dataset.i;if(armed!==i)armed=i;else{recs.splice(i,1);put('jimyeong-rec',recs);armed=null}render()},
-  async copy(){const t='문제 번호\t반\t평균\t최고 점수\t날짜\n'+recs.map(r=>[r.code,r.cls,r.avg.toFixed(1),r.max,r.day].join('\t')).join('\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('#cp').textContent=ok?'복사했어요. 엑셀에 붙여 넣으세요.':'이 브라우저에서는 복사할 수 없어요.'},
+  async copy(){const t=L.cols.join('\t')+'\n'+recs.map(r=>[r.code,r.cls,r.avg.toFixed(1),r.max,day(r)].join('\t')).join('\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('#cp').textContent=ok?L.cok:L.cno},
   full(){const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})}catch{}},
   run(){if(S.run){stop();return render()}S.run=true;beep(520);tick=setInterval(()=>{S.left--;const e=$('#time');if(e){e.textContent=clock(S.left);e.classList.toggle('low',S.left<=10)}if(S.left<=5&&S.left>0)beep(700,.08);if(S.left<=0){S.left=0;stop();beep(330,.9,.25);render()}},1000);render()},
   more(){S.left+=30;render()},
@@ -461,30 +1336,42 @@ const ACT={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b)});
 svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act](b)}});
-const input=e=>{const t=e.target,k=t.dataset.k;
-  if(t.id==='find')$('#chips').innerHTML=chips(t.value.trim());
+panel.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;
+  if('lang' in t.dataset)return changeLang(t.value,true);
+  if(t.id==='find-o')$('#chips').innerHTML=chips(t.value.trim());
   else if(t.id==='code')codeIn=t.value;
   else if(t.dataset.n)O.names[t.dataset.n]=t.value;
   else if(k)O[k]=t.type==='checkbox'?t.checked:k==='time'?+t.value:t.value;
-  if(k||t.dataset.n)saveO()};
-panel.addEventListener('input',input);
+  if(k||t.dataset.n)saveO()});
+addEventListener('hashchange',()=>{const l=hashL();if(l)changeLang(l)});
 const ro=new ResizeObserver(()=>paint());ro.observe(svg);
 
 /* ───────── 시작 ───────── */
+const CDN='https://cdn.jsdelivr.net/npm/',wait={};
+const oops=e=>{const l=$('#load');l.hidden=false;l.textContent=L.lerr;console.error(e)};
+function tint(F){ // 이웃한 지역끼리 다른 색
+  const at=new Map(),nb=F.map(()=>new Set());
+  F.forEach((f,i)=>{const w=c=>{if(typeof c[0]==='number'){const k=c.join();const s=at.get(k);if(!s)at.set(k,new Set([i]));else{s.forEach(j=>{if(j!==i){nb[i].add(j);nb[j].add(i)}});s.add(i)}}else c.forEach(w)};w(f.geometry.coordinates)});
+  F.forEach((f,i)=>{const used=[...nb[i]].map(j=>F[j].c);f.c=PCOL[f.properties.id]??[(i*3)%5,0,1,2,3,4].find(x=>!used.includes(x))??4});
+  return F;
+}
+function loadAdm(v){
+  if(wait[v])return;$('#load').hidden=false;
+  wait[v]=import(CDN+`@amcharts/amcharts5-geodata@5.1.4/${FILE[v]}.js`).then(m=>{geo.adm[v]=tint(m.default.features.filter(f=>f.properties.id!=='CN-TW'));$('#load').hidden=true;paint()}).catch(e=>{wait[v]=null;oops(e)});
+}
 async function loadMap(){
-  const L=$('#load');
   try{
-    const u='https://cdn.jsdelivr.net/npm/';
-    const [w,k]=await Promise.all([import(u+'world-atlas@2.0.2/countries-50m.json/+esm'),import(u+'@amcharts/amcharts5-geodata@5.1.4/southKoreaLow.js')]);
-    const o=w.default.objects.countries,nb=topojson.neighbors(o.geometries),c=[];
+    const w=(await import(CDN+'world-atlas@2.0.2/countries-50m.json/+esm')).default;
+    const o=w.objects.countries,nb=topojson.neighbors(o.geometries),c=[];
     o.geometries.forEach((g,i)=>{const used=nb[i].map(j=>c[j]);c[i]=[(i*7)%5,0,1,2,3,4].find(x=>!used.includes(x))??0});
-    geo={kr:k.default.features,world:topojson.feature(w.default,o).features.map((f,i)=>(f.c=c[i],f))};
-    L.hidden=true;paint();
-  }catch(e){L.textContent='지도를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.';console.error(e)}
+    geo={adm:{},world:topojson.feature(w,o).features.map((f,i)=>(f.c=c[i],f))};
+    $('#load').hidden=true;paint();
+  }catch(e){oops(e)}
 }
 function boot(d){if(d?.S){S=d.S;S.run=false;codeIn=d.codeIn||''}render();loadMap()}
 const hot=window.claude?.hot;hot?.snapshot(()=>({S,codeIn}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
+
 }
 </script>
 </body>
