@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지명 최단경로</title>
+<meta name="claude:search" content="큰 화면 하나로 함께 하는 지리 수업용 지명 게임. 위치가 숨겨진 지명들을 어떤 순서로 돌아야 가장 짧은지 모둠별로 정하고, 지도에 경로를 하나씩 공개해 최단 경로와 비교한다. 국내와 해외, 난이도, 장소 수, 모둠 수를 고르며 혼자 하는 연습 모드와 반별 기록이 있다. 지리부도처럼 파스텔색으로 칠한 지도가 화면을 채운다. 외판원 문제, TSP, 지도 퀴즈, geography quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#a5d9e8,#0d3a4a);--sea2:light-dark(#8fccde,#14495b);--sheet:light-dark(#fff,#0a2530);--ink:light-dark(#10303d,#eef7f9);--soft:light-dark(#4a6470,#a9c4cd);
+--line:light-dark(#c9d8dd,#2b5160);--fill:light-dark(#eef5f7,#123643);--red:light-dark(#d92b20,#ff7a6b);--on:light-dark(#fff,#0a2530);--casing:light-dark(#fff,#071d26);
+--l0:light-dark(#fbe39a,#6b5f35);--l1:light-dark(#f7c4b4,#6e4a42);--l2:light-dark(#c9e2a6,#4b6239);--l3:light-dark(#e3cbe8,#5b4a66);--l4:light-dark(#fdf3d7,#5d5a4a);--far:light-dark(#dfe8e6,#234450);
+--t0:light-dark(#d92b20,#ff8a7d);--t1:light-dark(#1450c4,#8db8ff);--t2:light-dark(#0a6b36,#7fe0a4);--t3:light-dark(#7d22b0,#dca4ff);--t4:light-dark(#b85500,#ffb870);--t5:light-dark(#00707c,#6fe3ee);--t6:light-dark(#b8126f,#ff9bd2);--t7:light-dark(#57422f,#d8bfa6);
+--big:clamp(17px,1.65vw,36px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,37vw,760px)}
+#stage{position:relative;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+#title{position:absolute;left:clamp(16px,2.4vw,44px);top:clamp(14px,2.2vw,38px);margin:0;font:400 clamp(32px,3.6vw,68px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;pointer-events:none}
+#note{position:absolute;left:clamp(16px,2.4vw,44px);bottom:12px;margin:0;font-size:13px;color:var(--ink)}
+#note a{color:inherit}
+#load{position:absolute;inset:auto 0 45%;text-align:center;font-weight:700}
+#panel{background:var(--sheet);font-size:clamp(16px,1.1vw,24px);overflow-y:auto;padding:clamp(16px,1.6vw,32px);display:flex;flex-direction:column;gap:clamp(12px,1.1vw,20px)}
+h2{font-size:clamp(20px,1.7vw,34px);line-height:1.2;margin:0;font-weight:900}
+p{margin:0}
+.sub{color:var(--soft);font-size:clamp(14px,1.1vw,24px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.push{margin-top:auto;position:sticky;bottom:calc(-1*clamp(16px,1.6vw,32px));background:var(--sheet);padding-block:10px;z-index:1}
+.many{gap:5px!important}.many .bar{height:5px!important}.many li>button,.many div.r{padding:3px 12px!important;min-height:44px;font-size:clamp(16px,1.35vw,28px)!important}.many b small{display:inline!important;margin-left:.6em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:8px;background:var(--sheet);font-weight:700;font-size:clamp(16px,1.1vw,24px);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:var(--on);font-size:clamp(18px,1.4vw,28px);font-weight:900;flex:1 1 auto;padding:12px 20px}
+.quiet{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;padding-inline:10px}
+[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.f{display:grid;gap:6px}
+.f>b,.f>label{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--sheet)}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.step{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;font-weight:900;font-size:20px}
+.step button{padding:0;font-size:22px}
+details{border-top:2px solid var(--line);padding-top:6px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1}
+details[open]>summary::after{content:"−"}
+details>div{display:grid;gap:14px}
+.err{color:var(--red);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto}
+.chips button{min-height:44px;padding:4px 12px;font-weight:500}
+#time{font:400 clamp(64px,7.4vw,150px)/1 "Black Han Sans","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+#time.low{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font-size:var(--big);min-height:clamp(52px,8vh,110px);padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:var(--sheet);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.card i{flex:none;width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:50%;background:var(--fill);font-style:normal;font-size:.8em}
+.card small{display:block;font-size:.68em;font-weight:500;color:var(--soft)}
+.card.used{background:var(--fill)}
+.card.used i{background:var(--c,var(--red));color:var(--on)}
+.card.start{border-color:var(--red)}
+.card.start i{background:var(--red);color:var(--on);width:auto;padding:0 .6em;border-radius:1em}
+.card:disabled{opacity:1}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tabs button{padding:6px;border-color:var(--c);overflow-wrap:anywhere;line-height:1.2}
+.tabs [aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.tabs small{display:block;font-weight:500}
+.num{font:400 clamp(44px,5vw,104px)/1 "Black Han Sans","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.num small{font-size:.45em}
+.rank{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.rank li>button,.rank div.r{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-align:left;padding:8px 14px;font-size:var(--big);border:2px solid var(--line);border-radius:8px;font-weight:700}
+.rank [aria-pressed=true]{background:var(--fill);color:var(--ink);border-color:var(--c,var(--ink))}
+.rank .bar{grid-column:1/-1;height:10px;background:var(--fill);border-radius:5px;overflow:hidden}
+.rank [aria-pressed=true] .bar{background:var(--line)}
+.rank .bar span{display:block;height:100%;background:var(--c)}
+.rank .dot{width:1.1em;height:1.1em;border-radius:50%;background:var(--c)}
+.rank em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.rank em small,.rank b small{font-weight:500;font-size:.72em;color:var(--soft);display:block}
+.path{font-size:clamp(15px,1.2vw,26px);line-height:1.6}
+.box{border-top:2px solid var(--line);padding-top:12px;display:grid;gap:10px}
+/* map */
+.land{stroke:var(--casing);stroke-width:1}
+.grat{fill:none;stroke:var(--sea2);stroke-width:1}
+.sea{fill:var(--ink);opacity:.5;font-weight:500;text-anchor:middle;letter-spacing:.3em}
+.leg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lab{font-weight:900;fill:var(--ink);stroke:var(--casing);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.pin{stroke:var(--casing);stroke-width:3}
+.pn{font-weight:900;fill:var(--on);text-anchor:middle}
+.hit{cursor:pointer}
+.draw{stroke-dasharray:1;animation:draw .55s ease-out both}
+.pop{animation:pop .3s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.draw,.pop{animation:none}.draw{stroke-dasharray:none}}
+@media(max-width:860px){html,body{height:auto}#app{height:auto;grid-template-columns:minmax(0,1fr)}#stage{height:min(62vh,100vw)}#panel{overflow:visible}#note{font-size:13px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.card{padding:6px 8px;gap:8px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <svg id="map" role="img" aria-label="게임 지도"></svg>
+    <h1 id="title">지명 최단경로</h1>
+    <p id="load" role="status">지도를 불러오는 중…</p>
+    <p id="note">지도: <a href="https://www.amcharts.com/" target="_blank" rel="noopener">amCharts</a>, Natural Earth</p>
+  </main>
+  <section id="panel" aria-label="게임 진행"></section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+/* ───────── 지명 자료: 이름 위도 경도 난이도(1 쉬움, 2 보통, 3 어려움) ───────── */
+const KR = {
+서울:'서울 37.566 126.978 1',부산:'부산 35.180 129.075 1',대구:'대구 35.871 128.601 1,군위 36.243 128.573 3',인천:'인천 37.456 126.705 1,강화 37.747 126.488 3',
+광주:'광주 35.160 126.851 1',대전:'대전 36.350 127.385 1',울산:'울산 35.539 129.311 1',세종:'세종 36.480 127.289 1',제주:'제주시 33.500 126.531 1,서귀포 33.254 126.560 1',
+경기:'수원 37.263 127.029 1,성남 37.420 127.127 2,고양 37.658 126.832 2,용인 37.241 127.178 2,부천 37.503 126.766 2,안산 37.322 126.831 2,안양 37.394 126.957 2,남양주 37.636 127.217 2,화성 37.200 126.831 2,평택 36.992 127.113 2,의정부 37.738 127.034 2,시흥 37.380 126.803 2,파주 37.760 126.780 2,광명 37.479 126.865 2,김포 37.615 126.716 2,군포 37.362 126.935 2,광주(경기) 37.429 127.255 2,이천 37.272 127.435 2,양주 37.785 127.046 2,오산 37.150 127.077 2,구리 37.594 127.130 2,안성 37.008 127.280 2,포천 37.895 127.200 2,의왕 37.345 126.968 2,하남 37.539 127.215 2,여주 37.298 127.637 2,동두천 37.904 127.061 2,과천 37.429 126.988 2,양평 37.492 127.488 3,가평 37.831 127.510 3,연천 38.096 127.075 3',
+강원:'춘천 37.881 127.730 1,원주 37.342 127.920 1,강릉 37.752 128.876 1,속초 38.207 128.592 1,동해시 37.525 129.114 2,태백 37.164 128.986 2,삼척 37.450 129.165 2,평창 37.371 128.390 2,홍천 37.697 127.889 3,횡성 37.492 127.985 3,영월 37.184 128.462 3,정선 37.381 128.661 3,철원 38.147 127.313 3,화천 38.106 127.708 3,양구 38.110 127.990 3,인제 38.070 128.170 3,고성(강원) 38.381 128.468 3,양양 38.075 128.619 3',
+충북:'청주 36.642 127.489 1,충주 36.991 127.926 1,제천 37.133 128.191 2,보은 36.489 127.729 3,옥천 36.306 127.571 3,영동 36.175 127.783 3,증평 36.785 127.581 3,진천 36.855 127.436 3,괴산 36.815 127.787 3,음성 36.940 127.690 3,단양 36.985 128.366 3',
+충남:'천안 36.815 127.114 1,공주 36.447 127.119 2,보령 36.333 126.613 2,아산 36.790 127.002 2,서산 36.785 126.450 2,논산 36.187 127.099 2,계룡 36.275 127.249 2,당진 36.890 126.646 2,금산 36.109 127.488 3,부여 36.276 126.910 3,서천 36.080 126.691 3,청양 36.459 126.802 3,홍성 36.601 126.661 3,예산 36.680 126.845 3,태안 36.746 126.298 3',
+전북:'전주 35.824 127.148 1,군산 35.968 126.737 1,익산 35.948 126.958 2,정읍 35.570 126.856 2,남원 35.416 127.390 2,김제 35.804 126.881 2,완주 35.905 127.162 3,진안 35.792 127.425 3,무주 36.007 127.661 3,장수 35.647 127.521 3,임실 35.618 127.289 3,순창 35.374 127.138 3,고창 35.436 126.702 3,부안 35.732 126.733 3',
+전남:'목포 34.812 126.392 1,여수 34.760 127.662 1,순천 34.951 127.487 1,나주 35.016 126.711 2,광양 34.941 127.696 2,담양 35.321 126.988 3,곡성 35.282 127.292 3,구례 35.203 127.463 3,고흥 34.611 127.285 3,보성 34.771 127.080 3,화순 35.065 126.987 3,장흥 34.682 126.907 3,강진 34.642 126.767 3,해남 34.574 126.599 3,영암 34.800 126.697 3,무안 34.990 126.482 3,함평 35.066 126.517 3,영광 35.277 126.512 3,장성 35.302 126.785 3,완도 34.311 126.755 3,진도 34.487 126.263 3,신안 34.833 126.351 3',
+경북:'포항 36.019 129.343 1,경주 35.856 129.225 1,안동 36.568 128.729 1,김천 36.140 128.114 2,구미 36.119 128.344 2,영주 36.806 128.624 2,영천 35.973 128.939 2,상주 36.411 128.159 2,문경 36.587 128.187 2,경산 35.825 128.741 2,의성 36.353 128.697 3,청송 36.436 129.057 3,영양 36.667 129.112 3,영덕 36.415 129.365 3,청도 35.647 128.734 3,고령 35.726 128.263 3,성주 35.919 128.283 3,칠곡 35.995 128.402 3,예천 36.658 128.453 3,봉화 36.893 128.732 3,울진 36.993 129.400 3,울릉 37.484 130.906 3',
+경남:'창원 35.228 128.682 1,진주 35.180 128.108 1,통영 34.854 128.433 2,사천 35.004 128.064 2,김해 35.228 128.889 2,밀양 35.504 128.747 2,거제 34.880 128.621 2,양산 35.335 129.037 2,의령 35.322 128.262 3,함안 35.272 128.406 3,창녕 35.545 128.492 3,고성(경남) 34.973 128.322 3,남해군 34.838 127.892 3,하동 35.067 127.751 3,산청 35.415 127.873 3,함양 35.520 127.725 3,거창 35.687 127.910 3,합천 35.567 128.166 3'};
+/* 해외: 이름/나라 위도 경도 난이도 — A 아시아, E 유럽, F 아프리카, M 아메리카, O 오세아니아 */
+const WD = {
+A:'서울/대한민국 37.57 126.98 1,평양/북한 39.03 125.75 1,도쿄/일본 35.68 139.69 1,베이징/중국 39.90 116.40 1,타이베이/타이완 25.03 121.57 1,방콕/태국 13.76 100.50 1,하노이/베트남 21.03 105.85 1,마닐라/필리핀 14.60 120.98 1,싱가포르/싱가포르 1.29 103.85 1,자카르타/인도네시아 -6.21 106.85 1,뉴델리/인도 28.61 77.21 1,울란바토르/몽골 47.92 106.92 1,쿠알라룸푸르/말레이시아 3.14 101.69 1,테헤란/이란 35.69 51.39 1,바그다드/이라크 33.31 44.37 1,리야드/사우디아라비아 24.71 46.68 1,앙카라/튀르키예 39.93 32.86 1,상하이/중국 31.23 121.47 2,홍콩/중국 22.32 114.17 2,오사카/일본 34.69 135.50 2,삿포로/일본 43.06 141.35 2,호찌민/베트남 10.78 106.70 2,뭄바이/인도 19.08 72.88 2,두바이/아랍에미리트 25.20 55.27 2,이스탄불/튀르키예 41.01 28.98 2,카트만두/네팔 27.71 85.32 2,다카/방글라데시 23.81 90.41 2,텔아비브/이스라엘 32.08 34.78 2,카불/아프가니스탄 34.53 69.17 2,이슬라마바드/파키스탄 33.69 73.05 2,프놈펜/캄보디아 11.56 104.92 2,양곤/미얀마 16.84 96.17 2,비엔티안/라오스 17.97 102.63 2,도하/카타르 25.29 51.53 2,타슈켄트/우즈베키스탄 41.30 69.24 3,아스타나/카자흐스탄 51.17 71.43 3,알마티/카자흐스탄 43.24 76.89 3,벵갈루루/인도 12.97 77.59 3,콜카타/인도 22.57 88.36 3,콜롬보/스리랑카 6.93 79.86 3,시안/중국 34.34 108.94 3,충칭/중국 29.56 106.55 3,라싸/중국 29.65 91.14 3,우루무치/중국 43.83 87.62 3,바쿠/아제르바이잔 40.41 49.87 3,암만/요르단 31.95 35.93 3,메카/사우디아라비아 21.42 39.83 3,무스카트/오만 23.59 58.41 3,블라디보스토크/러시아 43.12 131.89 3,이르쿠츠크/러시아 52.29 104.28 3,노보시비르스크/러시아 55.03 82.92 3',
+E:'런던/영국 51.51 -0.13 1,파리/프랑스 48.86 2.35 1,베를린/독일 52.52 13.40 1,로마/이탈리아 41.90 12.50 1,마드리드/에스파냐 40.42 -3.70 1,모스크바/러시아 55.76 37.62 1,아테네/그리스 37.98 23.73 1,빈/오스트리아 48.21 16.37 1,암스테르담/네덜란드 52.37 4.90 1,스톡홀름/스웨덴 59.33 18.07 1,오슬로/노르웨이 59.91 10.75 1,헬싱키/핀란드 60.17 24.94 1,코펜하겐/덴마크 55.68 12.57 1,리스본/포르투갈 38.72 -9.14 1,바르샤바/폴란드 52.23 21.01 1,프라하/체코 50.08 14.44 1,키이우/우크라이나 50.45 30.52 1,브뤼셀/벨기에 50.85 4.35 2,더블린/아일랜드 53.35 -6.26 2,부다페스트/헝가리 47.50 19.04 2,바르셀로나/에스파냐 41.39 2.17 2,밀라노/이탈리아 45.46 9.19 2,뮌헨/독일 48.14 11.58 2,베른/스위스 46.95 7.45 2,부쿠레슈티/루마니아 44.43 26.10 2,소피아/불가리아 42.70 23.32 2,베오그라드/세르비아 44.79 20.45 2,레이캬비크/아이슬란드 64.15 -21.94 2,상트페테르부르크/러시아 59.93 30.34 2,에든버러/영국 55.95 -3.19 2,로테르담/네덜란드 51.92 4.48 3,함부르크/독일 53.55 9.99 3,프랑크푸르트/독일 50.11 8.68 3,마르세유/프랑스 43.30 5.37 3,나폴리/이탈리아 40.85 14.27 3,자그레브/크로아티아 45.81 15.98 3,리가/라트비아 56.95 24.11 3,탈린/에스토니아 59.44 24.75 3,빌뉴스/리투아니아 54.69 25.28 3,사라예보/보스니아 헤르체고비나 43.86 18.41 3,툴루즈/프랑스 43.60 1.44 3,리버풀/영국 53.41 -2.98 3,포르투/포르투갈 41.15 -8.61 3,베르겐/노르웨이 60.39 5.32 3,민스크/벨라루스 53.90 27.56 3',
+F:'카이로/이집트 30.04 31.24 1,나이로비/케냐 -1.29 36.82 1,케이프타운/남아프리카 공화국 -33.92 18.42 1,카사블랑카/모로코 33.57 -7.59 1,아디스아바바/에티오피아 9.03 38.74 1,요하네스버그/남아프리카 공화국 -26.20 28.05 1,라고스/나이지리아 6.52 3.38 1,튀니스/튀니지 36.81 10.18 1,알제/알제리 36.75 3.06 1,다카르/세네갈 14.72 -17.47 1,트리폴리/리비아 32.89 13.19 2,하르툼/수단 15.50 32.56 2,아크라/가나 5.60 -0.19 2,킨샤사/콩고 민주 공화국 -4.32 15.31 2,다르에스살람/탄자니아 -6.79 39.21 2,안타나나리보/마다가스카르 -18.88 47.51 2,루안다/앙골라 -8.84 13.23 2,라바트/모로코 34.02 -6.84 2,아부자/나이지리아 9.06 7.50 2,캄팔라/우간다 0.35 32.58 3,키갈리/르완다 -1.94 30.06 3,루사카/잠비아 -15.39 28.32 3,하라레/짐바브웨 -17.83 31.05 3,빈트후크/나미비아 -22.56 17.07 3,바마코/말리 12.64 -8.00 3,몸바사/케냐 -4.04 39.67 3,마푸투/모잠비크 -25.97 32.58 3,더반/남아프리카 공화국 -29.86 31.02 3,모가디슈/소말리아 2.04 45.34 3,팀북투/말리 16.77 -3.00 3',
+M:'워싱턴 D.C./미국 38.91 -77.04 1,뉴욕/미국 40.71 -74.01 1,로스앤젤레스/미국 34.05 -118.24 1,시카고/미국 41.88 -87.63 1,샌프란시스코/미국 37.77 -122.42 1,밴쿠버/캐나다 49.28 -123.12 1,오타와/캐나다 45.42 -75.70 1,멕시코시티/멕시코 19.43 -99.13 1,아바나/쿠바 23.11 -82.37 1,브라질리아/브라질 -15.79 -47.88 1,리우데자네이루/브라질 -22.91 -43.17 1,부에노스아이레스/아르헨티나 -34.60 -58.38 1,산티아고/칠레 -33.45 -70.67 1,리마/페루 -12.05 -77.04 1,보고타/콜롬비아 4.71 -74.07 1,시애틀/미국 47.61 -122.33 2,토론토/캐나다 43.65 -79.38 2,몬트리올/캐나다 45.50 -73.57 2,마이애미/미국 25.76 -80.19 2,휴스턴/미국 29.76 -95.37 2,보스턴/미국 42.36 -71.06 2,애틀랜타/미국 33.75 -84.39 2,상파울루/브라질 -23.55 -46.63 2,키토/에콰도르 -0.18 -78.47 2,카라카스/베네수엘라 10.48 -66.90 2,라파스/볼리비아 -16.49 -68.12 2,파나마시티/파나마 8.98 -79.52 2,몬테비데오/우루과이 -34.90 -56.16 2,디트로이트/미국 42.33 -83.05 3,덴버/미국 39.74 -104.99 3,뉴올리언스/미국 29.95 -90.07 3,피츠버그/미국 40.44 -80.00 3,댈러스/미국 32.78 -96.80 3,앵커리지/미국 61.22 -149.90 3,캘거리/캐나다 51.05 -114.07 3,몬테레이/멕시코 25.69 -100.32 3,산호세/코스타리카 9.93 -84.08 3,마나우스/브라질 -3.12 -60.02 3,쿠스코/페루 -13.53 -71.97 3,아순시온/파라과이 -25.26 -57.58 3,우수아이아/아르헨티나 -54.80 -68.30 3',
+O:'캔버라/오스트레일리아 -35.28 149.13 1,시드니/오스트레일리아 -33.87 151.21 1,웰링턴/뉴질랜드 -41.29 174.78 1,멜버른/오스트레일리아 -37.81 144.96 2,오클랜드/뉴질랜드 -36.85 174.76 2,퍼스/오스트레일리아 -31.95 115.86 2,호놀룰루/미국 21.31 -157.86 2,브리즈번/오스트레일리아 -27.47 153.03 3,다윈/오스트레일리아 -12.46 130.85 3,포트모르즈비/파푸아뉴기니 -9.44 147.18 3,수바/피지 -18.14 178.44 3,누메아/누벨칼레도니 -22.27 166.45 3'};
+const parse=(s,f)=>s.split(',').map(t=>{const m=t.match(/^(.+) (-?[\d.]+) (-?[\d.]+) (\d)$/);return f(m[1],+m[2],+m[3],+m[4])});
+const DB=[
+  ...Object.entries(KR).flatMap(([a,s])=>parse(s,(n,la,lo,v)=>({n,a,la,lo,v,g:'K'}))),
+  ...Object.entries(WD).flatMap(([g,s])=>parse(s,(x,la,lo,v)=>{const [n,a]=x.split('/');return{n,a,la,lo,v,g}}))];
+const REG={K:'국내',W:'전 세계',A:'아시아',E:'유럽',F:'아프리카',M:'아메리카',C:'직접 입력'};
+const LV={1:['쉬움',5],2:['보통',7],3:['어려움',10]};
+const LVTXT={K:['','광역시와 잘 알려진 도시','전국의 시','군 지역 중심, 헷갈리는 지명 포함'],W:['','주요 나라의 수도와 대표 도시','뉴스에 자주 나오는 도시까지','교과서 심화 수준의 도시']};
+const LET='가나다라마바사아자차카타';
+
+/* ───────── 계산 ───────── */
+const rad=Math.PI/180;
+const km=(p,q)=>{const a=Math.sin((q.la-p.la)*rad/2)**2+Math.cos(p.la*rad)*Math.cos(q.la*rad)*Math.sin((q.lo-p.lo)*rad/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(a)))};
+const len=(P,r)=>{let d=0;for(let i=1;i<r.length;i++)d+=km(P[r[i-1]],P[r[i]]);return d};
+function best(P){ // 출발지 0 고정, 돌아오지 않는 최단 경로 (Held–Karp, 정확한 값)
+  const m=P.length-1,N=1<<m,D=P.map(p=>P.map(q=>km(p,q)));
+  const c=new Float64Array(N*m).fill(Infinity),b=new Int8Array(N*m).fill(-1);
+  for(let j=0;j<m;j++)c[(1<<j)*m+j]=D[0][j+1];
+  for(let s=1;s<N;s++)for(let j=0;j<m;j++){const v=c[s*m+j];if(v===Infinity)continue;
+    for(let k=0;k<m;k++)if(!(s>>k&1)){const i=(s|1<<k)*m+k,w=v+D[j+1][k+1];if(w<c[i]){c[i]=w;b[i]=j}}}
+  let s=N-1,j=0;for(let k=1;k<m;k++)if(c[s*m+k]<c[s*m+j])j=k;
+  const r=[];while(j>=0){r.unshift(j+1);const p=b[s*m+j];s^=1<<j;j=p}
+  return[0,...r];
+}
+const score=(opt,d)=>d<=opt+1e-6?100:Math.min(99,Math.floor(100*opt/d));
+function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pool(g,v,n){
+  const all=DB.filter(p=>g==='W'?p.g!=='K':p.g===g);
+  let r=all.filter(p=>v===1?p.v===1:v===2?p.v<=2:p.v>=2);
+  if(r.length<n+4)r=all.filter(p=>v===1?p.v<=2:true);
+  return r;
+}
+function pick(list,n,code,gap){
+  const R=rng(code),a=[...list];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  for(;;gap/=2){const o=[];for(const p of a){if(o.length===n)break;if(gap<1||o.every(q=>km(p,q)>=gap))o.push(p)}if(o.length===n||gap<1)return o}
+}
+const GAP={K:20,W:600,A:300,E:250,F:300,M:300,C:0};
+const mkCode=(g,v,n,s)=>`${g}${v}-${String(n).padStart(2,'0')}-${s}`;
+const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KWAEFMC])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=12&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
+function readList(txt){
+  const ok=[],bad=[];
+  for(const t of txt.split(/[,\n]/).map(s=>s.trim()).filter(Boolean)){
+    const m=t.match(/^(.+?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);let p;
+    if(m&&Math.abs(+m[2])<=90&&Math.abs(+m[3])<=180)p={n:m[1].slice(0,20),a:'',la:+m[2],lo:+m[3]};
+    else p=DB.find(x=>x.n===t)||DB.find(x=>x.n===t+'시'||x.n===t+'군'||x.n+'시'===t||x.n+'군'===t);
+    if(!p)bad.push(t);else if(!ok.some(x=>x.n===p.n))ok.push(p);
+  }
+  return{ok,bad};
+}
+const inKR=P=>P.every(p=>p.la>33&&p.la<38.8&&p.lo>124.5&&p.lo<132);
+function build(g,v,n,s,list){
+  const code=mkCode(g,v,n,s),src=g==='C'?list:pool(g,v,n);
+  const P=pick(src,n,code,GAP[g]).map(({n,a,la,lo})=>({n,a,la,lo}));
+  return finish({code,g,P});
+}
+const finish=o=>{o.view=o.g==='C'?(inKR(o.P)?'K':'W'):o.g;o.best=best(o.P);o.d=len(o.P,o.best);return o};
+
+/* ───────── 저장 ───────── */
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let O={mode:'team',g:'K',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',...get('jimyeong-opt',{})};
+let recs=get('jimyeong-rec',[]);
+const saveO=()=>put('jimyeong-opt',O);
+let S={phase:'home'}; // 진행 상태 (모두 JSON)
+let codeIn='',err='',anim=null,tick=0,token=0,armed=null;
+
+/* ───────── 지도 ───────── */
+const $=s=>document.querySelector(s),svg=$('#map'),panel=$('#panel');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=i=>`var(--t${i%8})`;
+const nm=i=>O.names[i]?.trim()||`${i+1}모둠`;
+const f0=x=>Math.round(x).toLocaleString('ko-KR');
+let geo=null,proj,path,view='',W=0,H=0,demo=null;
+const PCOL={'KR-41':0,'KR-42':1,'KR-43':2,'KR-44':1,'KR-45':0,'KR-46':2,'KR-47':3,'KR-48':1,'KR-27':0,'KR-31':2,'KR-26':0,'KR-29':3,'KR-50':0,'KR-30':3,'KR-11':2,'KR-28':3,'KR-49':0};
+const mp=c=>({type:'MultiPoint',coordinates:c});
+function base(v){
+  W=svg.clientWidth;H=svg.clientHeight;view=v;if(!W||!geo)return;
+  const pad=Math.max(24,Math.min(W,H)*.05),box=[[pad,pad],[W-pad,H-pad]];
+  const seas=v==='K'?[['동해',130.2,38.15],['황해',125.35,36.3],['남해',127.9,33.95]]:[['태평양',-165,8],['인도양',78,-28],['대서양',-38,27]];
+  if(v==='K')proj=d3.geoMercator().fitExtent(box,mp([[124.7,33],[131.95,38.65]]));
+  else if(v==='W')proj=d3.geoNaturalEarth1().rotate([-150,0]).fitExtent([[10,pad],[W-10,H-pad]],{type:'Sphere'});
+  else{const c={A:[85,28],E:[14,51],F:[17,3],M:[-88,8]}[v];proj=d3.geoAzimuthalEqualArea().rotate([-c[0],-c[1]]).fitExtent(box,mp(DB.filter(p=>p.g===v).map(p=>[p.lo,p.la])))}
+  if(v!=='W')proj.clipExtent([[-40,-40],[W+40,H+40]]);
+  path=d3.geoPath(proj);
+  let h=`<path class="grat" d="${path(d3.geoGraticule().step(v==='K'?[1,1]:[15,15])())||''}"/>`;
+  if(v==='K'){
+    h+=geo.world.filter(f=>['408','392','410'].includes(f.id)&&f.id!=='410').map(f=>`<path class="land" fill="var(--far)" d="${path(f)||''}"/>`).join('');
+    h+=geo.kr.map(f=>`<path class="land" fill="var(--l${PCOL[f.properties.id]??4})" d="${path(f)||''}"/>`).join('');
+    const [x,y]=proj([131.867,37.241]);
+    h+=`<circle class="land" fill="var(--l3)" cx="${x}" cy="${y}" r="4"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="14" fill="var(--ink)">독도</text>`;
+  }else h+=geo.world.map(f=>`<path class="land" style="stroke-width:.7" fill="var(--l${f.c})" d="${path(f)||''}"/>`).join('');
+  const fs=Math.max(14,Math.min(26,W*.02));
+  for(const [t,lo,la] of seas){const q=proj([lo,la]);if(q&&q[0]>40&&q[0]<W-40&&q[1]>40&&q[1]<H-20&&!(v!=='K'&&v!=='W'&&d3.geoDistance([lo,la],[-proj.rotate()[0],-proj.rotate()[1]])>1.3))h+=`<text class="sea" x="${q[0]}" y="${q[1]}" font-size="${fs}">${t}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<g>${h}</g><g id="over"></g>`;
+}
+/* routes: [{r,c,o,dash,last}] · pins: 보이는 장소 번호 · order: 핀에 적을 방문 순서 */
+function over(P,routes,pins,order,opt={}){
+  const g=$('#over');if(!g||!P)return;
+  const w0=Math.max(4,Math.min(9,W*.006)),R=Math.max(12,Math.min(22,W*.0135)),fs=Math.max(15,Math.min(32,W*.0215));
+  let h='';
+  for(const t of routes)for(let i=1;i<t.r.length;i++){
+    const w=w0*(t.wide?2.1:1),d=path({type:'LineString',coordinates:[t.r[i-1],t.r[i]].map(k=>[P[k].lo,P[k].la])})||'';
+    const a=t.last&&i===t.r.length-1;
+    h+=`<g opacity="${t.o??1}"><path class="leg" stroke="var(--casing)" stroke-width="${(t.dash?w*.7:w)+4}" d="${d}" ${a?'opacity="0"':''}/><path class="leg ${a?'draw':''}" ${a?'pathLength="1"':''} stroke="${t.c}" stroke-width="${t.dash?w*.7:w}" ${t.dash?`stroke-dasharray="${w*1.6} ${w*1.7}"`:''} d="${d}"/></g>`;
+  }
+  const xy=new Map(pins.map(k=>[k,proj([P[k].lo,P[k].la])])),boxes=[...xy.values()].map(([x,y])=>[x-R,y-R,x+R,y+R]);
+  for(const k of pins){
+    const [x,y]=xy.get(k),hide=opt.hide&&!opt.open.includes(k),txt=hide?'?':P[k].n;
+    const n=order?order.indexOf(k):-1,mark=k===0?'출':n>0?n:'',c=k===0?'var(--red)':opt.c||'var(--ink)',nw=opt.pop===k?'pop':'';
+    h+=`<g ${opt.hide?`class="hit" data-act="peek" data-i="${k}" tabindex="0" role="button" aria-label="${hide?'가려진 지명 보기':esc(txt)}"`:''}><circle class="pin ${nw}" cx="${x}" cy="${y}" r="${R}" fill="${c}"/><text class="pn" x="${x}" y="${y+R*.36}" font-size="${R*1.02}">${mark}</text></g>`;
+    if(hide)continue;
+    const tw=[...txt].reduce((s,ch)=>s+(/[가-힣]/.test(ch)?.95:.58),0)*fs,th=fs*1.15,e=R+5;let bx,bs=1e9;
+    for(const [dx,dy] of [[e,-th/2],[-e-tw,-th/2],[-tw/2,-e-th],[-tw/2,e],[e*.7,-e*.6-th],[e*.7,e*.6],[-e*.7-tw,-e*.6-th],[-e*.7-tw,e*.6],[-tw/2,-e-th*2],[-tw/2,e+th]]){
+      const b=[x+dx,y+dy,x+dx+tw,y+dy+th];
+      let s=Math.max(0,4-b[0],b[2]-W+4,4-b[1],b[3]-H+4)*400;
+      for(const q of boxes)s+=Math.max(0,Math.min(b[2],q[2])-Math.max(b[0],q[0]))*Math.max(0,Math.min(b[3],q[3])-Math.max(b[1],q[1]));
+      if(s<bs-.5){bs=s;bx=b}
+    }
+    boxes.push(bx);h+=`<text class="lab ${nw}" x="${bx[0]}" y="${bx[1]+fs*.93}" font-size="${fs}">${esc(txt)}</text>`;
+  }
+  g.innerHTML=h;
+}
+function paint(){
+  const home=S.phase==='home'||S.phase==='recs';
+  const v=home?(O.g==='C'?'K':O.g):S.p.view;
+  if(!geo)return;
+  if(v!==view||W!==svg.clientWidth||H!==svg.clientHeight)base(v);
+  if(!W)return;
+  if(home){
+    if(!demo||demo.g!==v)demo=build(v,1,6,'2026');
+    return over(demo.P,[{r:demo.best,c:'var(--red)'}],demo.best,demo.best);
+  }
+  const {P,best:B}=S.p,all=P.map((_,i)=>i),bestR={r:B,c:'var(--ink)',dash:1};
+  if(S.phase==='plan'||S.phase==='enter')return over(P,[],[0],null);
+  if(S.phase==='show'){
+    const t=anim?anim.t:S.done-1;
+    if(t<0)return over(P,[],[0],null);
+    const r=anim?S.r[t].slice(0,anim.k+1):S.r[t];
+    const old=S.r.slice(0,t).map((r,i)=>({r,c:T(i),o:.18}));
+    return over(P,[...old,{r,c:T(t),last:!!anim}],t>0?all:r,r,{c:T(t),pop:t===0&&anim?r.at(-1):-1});
+  }
+  const hid={hide:S.hide,open:S.open||[]};
+  if(S.phase==='final'){
+    const s=S.sel;
+    return s<0?over(P,[{...bestR,dash:0}],all,B,hid):over(P,[{r:S.r[s],c:T(s),wide:1},bestR],all,S.r[s],{...hid,c:T(s)});
+  }
+  if(S.phase==='solo'){
+    const r=S.r[0],end=r.length===P.length;
+    over(P,[{r,c:'var(--red)',last:S.fresh,wide:S.ans},...(S.ans?[bestR]:[])],r,r,{...hid,hide:end&&S.hide,pop:S.fresh?r.at(-1):-1});S.fresh=false;
+  }
+}
+
+/* ───────── 소리 ───────── */
+let ac;
+function beep(f=660,d=.12,g=.12){if(!O.sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.setValueAtTime(g,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
+
+/* ───────── 화면 ───────── */
+const btn=(act,txt,cls='',x='')=>`<button id="b-${act}${x.match(/data-i="(-?\d+)"/)?.[1]??''}" data-act="${act}" class="${cls}" ${x}>${txt}</button>`;
+const seg=(k,items)=>`<div class="seg">${items.map(([v,t])=>`<button id="s-${k}-${v}" data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${String(O[k])===String(v)}">${t}</button>`).join('')}</div>`;
+const stepper=(k,lo,hi,u)=>`<div class="step"><button id="m-${k}" data-act="step" data-k="${k}" data-d="-1" aria-label="줄이기" ${O[k]<=lo?'disabled':''}>−</button><span>${O[k]}${u}</span><button id="p-${k}" data-act="step" data-k="${k}" data-d="1" aria-label="늘리기" ${O[k]>=hi?'disabled':''}>+</button></div>`;
+const sub=p=>O.hint&&p.a&&p.a!==p.n?`<small>${esc(p.a)}</small>`:'';
+function cards(r,act,color){
+  return`<ul class="cards">${S.p.P.map((p,i)=>{const o=r?r.indexOf(i):-1;
+    if(i===0)return`<li><div class="card start"><i>출발</i><span>${esc(p.n)}${sub(p)}</span></div></li>`;
+    const inner=`<i>${o>0?o:LET[i-1]}</i><span>${esc(p.n)}${sub(p)}</span>`;
+    return`<li>${act?`<button id="c-${i}" class="card ${o>0?'used':''}" style="--c:${color}" data-act="${act}" data-i="${i}" ${o>0?'disabled':''}>${inner}</button>`:`<div class="card">${inner}</div>`}</li>`}).join('')}</ul>`;
+}
+const legs=r=>r.map((k,i)=>i?` → ${esc(S.p.P[k].n)}`:`<b>${esc(S.p.P[k].n)}</b>`).join('');
+const where=()=>`<p class="sub">${REG[S.p.g]}${S.p.code[1]!=='0'?', '+LV[S.p.code[1]][0]:''}, ${S.p.P.length}곳 · 문제 번호 <b>${S.p.code}</b></p>`;
+const V={
+home(){
+  const ab=O.g==='K'||O.g==='C'?O.g:'W',t=O.mode==='team';
+  return`<p class="sub">지명의 위치를 떠올려 가장 짧게 도는 순서를 찾으세요. 위치는 경로를 공개할 때 지도에 나타납니다.</p>
+  <div class="f"><b>방식</b>${seg('mode',[['team','모둠 대결'],['solo','연습']])}</div>
+  <div class="f"><b>지역</b><div class="seg">${[['K','국내'],['W','해외'],['C','직접 입력']].map(([v,x])=>`<button id="g-${v}" data-act="set" data-k="g" data-v="${v}" aria-pressed="${ab===v}">${x}</button>`).join('')}</div>
+  ${ab==='W'?seg('g',['W','A','E','F','M'].map(k=>[k,REG[k]])):''}</div>
+  ${O.g==='C'?`<div class="f"><label for="list">출제할 지명</label><textarea id="list" data-k="list" placeholder="강릉, 영월, 정선, 태백, 삼척">${esc(O.list)}</textarea>
+    <p class="sub">쉼표나 줄바꿈으로 나눕니다. 목록에 없는 곳은 '마추픽추 -13.16 -72.55'처럼 위도와 경도를 붙이세요.</p>
+    <details id="dl"><summary>쓸 수 있는 지명 ${DB.length}개에서 고르기</summary><div><input id="find" aria-label="지명 찾기" placeholder="지명이나 도, 나라 이름으로 찾기"><div class="chips" id="chips">${chips('')}</div></div></details></div>`
+  :`<div class="f"><b>난이도</b>${seg('v',[1,2,3].map(k=>[k,LV[k][0]]))}<p class="sub">${LVTXT[ab][O.v]}${ab==='W'?'. 거리는 둥근 지구 위의 최단 거리라서 지도에서는 선이 휘어 보입니다.':''}</p></div>`}
+  <div class="two"><div class="f"><b>장소 수 (출발지 포함)</b>${stepper('n',5,12,'곳')}</div>
+  ${t?`<div class="f"><b>모둠 수</b>${stepper('teams',2,8,'모둠')}</div></div><div class="two">
+  <div class="f"><label for="time">작전 시간</label><select id="time-s" data-k="time" aria-label="작전 시간">${[[60,'1분'],[90,'1분 30초'],[120,'2분'],[180,'3분'],[300,'5분'],[0,'제한 없음']].map(([v,x])=>`<option value="${v}" ${O.time===v?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="f"><label for="cls">반 이름 (기록용)</label><input id="cls" data-k="cls" maxlength="20" placeholder="예: 1학년 3반" value="${esc(O.cls)}"></div>`:''}</div>
+  <details id="more"><summary>문제 번호, 힌트, 모둠 이름</summary><div>
+    <div class="f"><label for="code">문제 번호</label><input id="code" value="${esc(codeIn)}" placeholder="비워 두면 새 문제가 나옵니다" autocomplete="off"><p class="sub">다른 반에서 쓴 번호를 넣으면 똑같은 문제가 나옵니다.</p></div>
+    <label class="chk"><input type="checkbox" id="hint" data-k="hint" ${O.hint?'checked':''}>지명 아래에 도·나라 이름 보여 주기</label>
+    <label class="chk"><input type="checkbox" id="sound" data-k="sound" ${O.sound?'checked':''}>소리 켜기</label>
+    ${t?`<div class="two">${Array.from({length:O.teams},(_,i)=>`<input id="nm${i}" data-n="${i}" aria-label="${i+1}모둠 이름" maxlength="12" placeholder="${i+1}모둠" value="${esc(O.names[i]||'')}">`).join('')}</div>`:''}
+  </div></details>
+  ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
+  <div class="row push">${btn('start',t?'대결 시작':'연습 시작','go')}${btn('recs','반별 기록')}${btn('full','전체 화면')}</div>`},
+plan(){
+  const run=S.run,t=O.time>0||S.left>0;
+  return`<div class="row between"><h2>작전 시간</h2>${btn('home','처음으로','quiet')}</div>
+  <div class="row between">${t?`<div id="time" role="timer" class="${S.left<=10?'low':''}">${clock(S.left)}</div>`:'<p>시간 제한 없이 상의하세요.</p>'}
+  <div class="row">${t?btn('run',run?'멈춤':S.left?'시간 시작':'시간 끝',run?'':'','' +(S.left?'':'disabled'))+btn('more','30초 더'):''}</div></div>
+  <p class="sub"><b>${esc(S.p.P[0].n)}</b>에서 출발해 모든 곳을 한 번씩 들르고, 마지막 장소에서 끝냅니다. 순서를 글자로 적으세요. 예: 나-가-라-다</p>
+  ${cards(null)}${where()}
+  <div class="row push">${btn('enter','모둠 순서 입력하기','go')}</div>`},
+enter(){
+  const t=S.cur,r=S.r[t],n=S.p.P.length,full=S.r.every(r=>r.length===n),nx=S.r.findIndex((r,i)=>i!==t&&r.length<n);
+  return`<div class="row between"><h2>모둠별 순서 입력</h2>${btn('plan','작전 화면으로','quiet')}</div>
+  <div class="tabs">${S.r.map((r,i)=>`<button id="t-${i}" data-act="tab" data-i="${i}" style="--c:${T(i)}" aria-pressed="${i===t}">${esc(nm(i))}<small>${r.length===n?'입력 끝':`${r.length-1}/${n-1}`}</small></button>`).join('')}</div>
+  <p class="sub">${esc(nm(t))}이 적은 순서대로 지명을 누르세요. 위치는 아직 나타나지 않습니다.</p>
+  ${cards(r,'put',T(t))}
+  <div class="row">${btn('undo','하나 되돌리기','',r.length<2?'disabled':'')}${btn('clear','이 모둠 지우기','',r.length<2?'disabled':'')}</div>
+  <div class="row push">${full?btn('show','경로 공개하기','go'):btn('next',nx<0?'나머지 순서를 눌러 주세요':`다음: ${esc(nm(nx))}`,'go',r.length<n?'disabled':'')}</div>`},
+show(){
+  const P=S.p.P,n=S.done,tot=S.r.length,t=anim?anim.t:n-1,d=S.r.map(r=>len(P,r)),mx=Math.max(1,...d.slice(0,t+1));
+  const cur=t<0?null:anim?len(P,S.r[t].slice(0,anim.k+1)):d[t];
+  return`<h2>${t<0?'이제 경로를 공개합니다':`${esc(nm(t))}의 경로`}</h2>
+  ${t<0?'<p class="sub">모둠마다 한 곳씩 선이 이어집니다. 어느 모둠이 가장 짧을까요?</p>':`<div class="num" style="color:${T(t)}">${f0(cur)} <small>km</small></div>`}
+  <ul class="rank ${tot>4?'many':''}">${S.r.map((r,i)=>{const on=i<n||anim?.t===i,x=anim?.t===i?cur:d[i];return`<li><div class="r" style="--c:${T(i)}"><span class="dot"></span><b>${esc(nm(i))}</b><em>${on?f0(x)+' km':'?'}</em><span class="bar"><span style="width:${on?100*x/mx:0}%"></span></span></div></li>`}).join('')}</ul>
+  <div class="row push">${anim?btn('skip','건너뛰기','go'):n<tot?btn('play',`${esc(nm(n))} 공개`,'go'):btn('final','최단 경로와 순위 공개','go')}</div>`},
+final(){
+  const P=S.p.P,o=S.p.d,L=S.r.map((r,i)=>({i,d:len(P,r)})).map(x=>({...x,s:score(o,x.d)})).sort((a,b)=>a.d-b.d||a.i-b.i);
+  L.forEach((x,k)=>x.k=k&&x.d-L[k-1].d<1e-6?L[k-1].k:k+1);
+  const win=L.filter(x=>x.k===1),avg=L.reduce((s,x)=>s+x.s,0)/L.length;
+  return`<h2>${win.map(x=>esc(nm(x.i))).join(', ')} ${win.length>1?'공동 우승':'우승'}${win[0].s===100?', 완벽한 최단 경로':''}</h2>
+  <ul class="rank ${L.length>4?'many':''}">${L.map(x=>`<li><button id="r-${x.i}" data-act="sel" data-i="${x.i}" style="--c:${T(x.i)}" aria-pressed="${S.sel===x.i}"><span>${x.k}위</span><b>${esc(nm(x.i))}<small>${f0(x.d)} km${x.s<100?`, ${x.d-o<1?'1 km 미만':f0(x.d-o)+' km'} 더 돌았음`:''}</small></b><em>${x.s}점</em><span class="bar"><span style="width:${x.s}%"></span></span></button></li>`).join('')}
+  <li><button id="r-b" data-act="sel" data-i="-1" style="--c:var(--ink)" aria-pressed="${S.sel<0}"><span class="dot"></span><b>최단 경로</b><em>${f0(o)} km</em></button></li></ul>
+  <p class="sub">${S.hide?'지도에서 핀을 누르면 이름이 나타납니다.':'모둠을 누르면 지도에서 최단 경로(점선)와 비교합니다.'}</p>
+  ${S.hide?'':`<p class="path">${legs(S.sel<0?S.p.best:S.r[S.sel])}</p>`}
+  <div class="box"><div class="row between"><p><b>우리 반 평균 ${avg.toFixed(1)}점</b></p>${S.saved?`<p class="sub" role="status">${esc(S.saved)}</p>`:''}</div>
+  ${S.saved?'':`<div class="row"><input id="cls" data-k="cls" maxlength="20" placeholder="반 이름, 예: 1학년 3반" aria-label="반 이름" value="${esc(O.cls)}" style="flex:1 1 180px;width:auto">${btn('save','기록 저장')}</div>`}</div>
+  ${where()}
+  <div class="row push">${btn('again','새 문제','go')}${btn('hide',S.hide?'이름 보이기':'이름 가리고 복습')}${btn('recs','반별 기록')}${btn('home','처음으로')}</div>`},
+solo(){
+  const P=S.p.P,r=S.r[0],end=r.length===P.length,d=len(P,r),s=end?score(S.p.d,d):0;
+  return`<div class="row between"><h2>${end?(s===100?'완벽한 최단 경로예요':`${s}점이에요`):'다음에 갈 곳을 누르세요'}</h2>${btn('home','처음으로','quiet')}</div>
+  <div class="row between"><div class="num" style="color:var(--red)">${f0(d)} <small>km</small></div>${r.length>1?`<p class="sub">방금 구간 ${f0(km(P[r.at(-2)],P[r.at(-1)]))} km</p>`:''}</div>
+  ${end&&S.hide?'<p class="sub">지도에서 핀을 누르면 이름이 나타납니다.</p>':end?`<p class="path">${legs(r)}</p>${S.ans?`<div class="box"><p><b>최단 경로 ${f0(S.p.d)} km</b> (지도의 점선)</p><p class="path">${legs(S.p.best)}</p></div>`:s<100?'<p>더 짧은 경로가 있어요. 정답을 보기 전에 한 번 더 도전해 보세요.</p>':''}`:cards(r,'go','var(--red)')}
+  ${S.tries.length?`<p class="sub">이 문제 도전 기록: ${S.tries.map(x=>x+'점').join(', ')}</p>`:''}
+  ${where()}
+  <div class="row push">${end?`${btn('retry','같은 문제 다시','go')}${S.ans||s===100?btn('hide',S.hide?'이름 보이기':'이름 가리고 복습'):btn('ans','정답 경로 보기')}${btn('again','새 문제')}`:btn('undo','하나 되돌리기','',r.length<2?'disabled':'')+btn('retry','처음부터','',r.length<2?'disabled':'')}</div>`},
+recs(){
+  const G=new Map();for(const r of recs){const k=r.code+JSON.stringify(r.P.map(p=>p.n));G.has(k)?G.get(k).push(r):G.set(k,[r])}
+  const list=[...G.values()].reverse();
+  return`<div class="row between"><h2>반별 기록</h2>${btn('home','처음으로','quiet')}</div>
+  <p class="sub">같은 문제를 푼 반끼리 모둠 평균 점수로 비교합니다. 기록은 이 컴퓨터의 이 브라우저에만 남습니다.</p>
+  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG[a[0].code[0]]}, ${a[0].P.length}곳</span></p>${btn('replay','이 문제로 대결','',`data-i="${recs.indexOf(a[0])}"`)}</div>
+   <ul class="rank">${[...a].sort((x,y)=>y.avg-x.avg).map((r,i)=>{const k=recs.indexOf(r);return`<li><div class="r" style="--c:${T(i)}"><span>${i+1}위</span><b>${esc(r.cls)}<small>${esc(r.day)}, 최고 ${esc(r.top)} ${r.max}점</small></b><em>${r.avg.toFixed(1)}점</em><span class="bar"><span style="width:${r.avg}%"></span></span><span style="grid-column:1/-1">${btn('del',armed===k?'정말 지울까요? 한 번 더 누르세요':'기록 지우기','quiet',`data-i="${k}"`)}</span></div></li>`}).join('')}</ul></div>`).join('')
+  :'<p>아직 저장한 기록이 없습니다. 모둠 대결이 끝나면 반 이름을 넣고 저장하세요. 다음 반은 같은 문제로 겨룰 수 있습니다.</p>'}
+  ${recs.length?`<div class="row push">${btn('copy','기록 표로 복사')}<span class="sub" id="cp" role="status"></span></div>`:''}`}
+};
+const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function chips(q){return DB.filter(p=>p.g==='K'||p.n!=='서울').filter(p=>!q||p.n.includes(q)||p.a.includes(q)).map(p=>`<button data-act="add" data-v="${esc(p.n)}">${esc(p.n)}</button>`).join('')||'<p class="sub">찾는 지명이 없습니다. 위도와 경도를 붙여 직접 넣으세요.</p>'}
+function render(){
+  const id=document.activeElement?.id,op=[...panel.querySelectorAll('details[open]')].map(d=>d.id),y=panel.scrollTop,ph=panel.dataset.ph;
+  panel.innerHTML=V[S.phase]();panel.dataset.ph=S.phase;
+  if(ph===S.phase){op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});panel.scrollTop=y;if(id)document.getElementById(id)?.focus({preventScroll:true})}
+  else panel.scrollTop=0;
+  $('#title').style.display=S.phase==='home'||S.phase==='recs'?'':'none';
+  paint();
+}
+
+/* ───────── 진행 ───────── */
+const stop=()=>{clearInterval(tick);tick=0;S.run=false;token++;anim=null};
+function begin(prob){
+  stop();err='';codeIn='';
+  if(!prob){
+    let g=O.g,v=g==='C'?0:O.v,n=O.n,s=String(1000+Math.floor(Math.random()*9000)),list;
+    if(S.codeAsk){const c=readCode(S.codeAsk);if(!c){err='문제 번호를 다시 확인해 주세요. 예: K2-07-4821';S={phase:'home'};codeIn=S.codeAsk||'';return render()}
+      ({g,v,n,s}=c);O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}
+    if(g==='C'){const L=readList(O.list);
+      if(L.bad.length||L.ok.length<4){err=L.bad.length?`목록에 없는 지명이에요: ${L.bad.join(', ')}. 위도와 경도를 붙이거나 이름을 확인해 주세요.`:'지명을 4개 이상 넣어 주세요.';S={phase:'home'};return render()}
+      list=L.ok;n=Math.min(n,list.length)}
+    prob=build(g,v,n,s,list);saveO();
+  }
+  const base={p:prob,hide:false,open:[]};
+  if(O.mode==='solo')S={...base,phase:'solo',r:[[0]],tries:[],ans:false};
+  else S={...base,phase:'plan',r:Array.from({length:O.teams},()=>[0]),cur:0,done:0,sel:-1,left:O.time,run:false,id:Date.now(),saved:''};
+  render();
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(t){
+  const my=++token,n=S.p.P.length;
+  for(let k=1;k<n;k++){anim={t,k};render();beep(440+k*40,.1,.08);await sleep(720);if(my!==token)return}
+  anim=null;S.done=t+1;render();
+}
+function save(){
+  const P=S.p.P,sc=S.r.map(r=>score(S.p.d,len(P,r))),mx=Math.max(...sc),d=new Date();
+  recs=[...recs.filter(r=>r.id!==S.id),{id:S.id,code:S.p.code,P,cls:O.cls.trim(),avg:sc.reduce((a,b)=>a+b)/sc.length,max:mx,top:nm(sc.indexOf(mx)),day:`${d.getMonth()+1}월 ${d.getDate()}일`}];
+  S.saved=put('jimyeong-rec',recs)?`${O.cls.trim()} 기록을 저장했어요`:'이 브라우저에서는 저장할 수 없어 창을 닫으면 사라져요';
+}
+const ACT={
+  set(b){const k=b.dataset.k,v=b.dataset.v;O[k]=k==='v'?+v:v;if(k==='v')O.n=LV[v][1];err='';saveO();render()},
+  step(b){const k=b.dataset.k,[lo,hi]=k==='n'?[5,12]:[2,8];O[k]=Math.max(lo,Math.min(hi,O[k]+ +b.dataset.d));saveO();render()},
+  add(b){O.list=(O.list.trim()?O.list.trim().replace(/,$/,'')+', ':'')+b.dataset.v;$('#list').value=O.list;saveO()},
+  start(){S.codeAsk=codeIn.trim();const c=S.codeAsk;begin();if(err&&c)  {codeIn=c;render()}},
+  again(){S.codeAsk='';begin()},
+  home(){stop();S={phase:'home'};err='';render()},
+  recs(){stop();armed=null;S={phase:'recs'};render()},
+  replay(b){const r=recs[+b.dataset.i];O.mode='team';begin(finish({code:r.code,g:r.code[0],P:r.P}))},
+  del(b){const i=+b.dataset.i;if(armed!==i)armed=i;else{recs.splice(i,1);put('jimyeong-rec',recs);armed=null}render()},
+  async copy(){const t='문제 번호\t반\t평균\t최고 점수\t날짜\n'+recs.map(r=>[r.code,r.cls,r.avg.toFixed(1),r.max,r.day].join('\t')).join('\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('#cp').textContent=ok?'복사했어요. 엑셀에 붙여 넣으세요.':'이 브라우저에서는 복사할 수 없어요.'},
+  full(){const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})}catch{}},
+  run(){if(S.run){stop();return render()}S.run=true;beep(520);tick=setInterval(()=>{S.left--;const e=$('#time');if(e){e.textContent=clock(S.left);e.classList.toggle('low',S.left<=10)}if(S.left<=5&&S.left>0)beep(700,.08);if(S.left<=0){S.left=0;stop();beep(330,.9,.25);render()}},1000);render()},
+  more(){S.left+=30;render()},
+  plan(){S.phase='plan';render()},
+  enter(){stop();S.phase='enter';render()},
+  tab(b){S.cur=+b.dataset.i;render()},
+  put(b){S.r[S.cur].push(+b.dataset.i);beep(560,.06,.06);render()},
+  undo(){const r=S.r[S.cur||0];if(r.length>1)r.pop();render()},
+  clear(){S.r[S.cur]=[0];render()},
+  next(){const n=S.p.P.length,i=S.r.findIndex(r=>r.length<n);if(i>=0)S.cur=i;render()},
+  show(){S.phase='show';S.done=0;render()},
+  play(){play(S.done)},
+  skip(){const t=anim.t;token++;anim=null;S.done=t+1;render()},
+  final(){S.phase='final';S.sel=-1;if(O.cls.trim())save();[523,659,784].forEach((f,i)=>setTimeout(beep,i*140,f,.3));render()},
+  sel(b){S.sel=+b.dataset.i;render()},
+  save(){if(!O.cls.trim()){$('#cls').focus();return}saveO();save();render()},
+  hide(){S.hide=!S.hide;S.open=[];render()},
+  peek(b){const i=+b.dataset.i;S.open=S.open.includes(i)?S.open.filter(x=>x!==i):[...S.open,i];paint()},
+  go(b){const r=S.r[0];r.push(+b.dataset.i);S.fresh=true;const e=r.length===S.p.P.length;if(e)S.tries.push(score(S.p.d,len(S.p.P,r)));beep(e?784:480+r.length*30,e?.4:.08);render()},
+  retry(){S.r=[[0]];S.ans=S.hide=false;render()},
+  ans(){S.ans=true;render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b)});
+svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act](b)}});
+const input=e=>{const t=e.target,k=t.dataset.k;
+  if(t.id==='find')$('#chips').innerHTML=chips(t.value.trim());
+  else if(t.id==='code')codeIn=t.value;
+  else if(t.dataset.n)O.names[t.dataset.n]=t.value;
+  else if(k)O[k]=t.type==='checkbox'?t.checked:k==='time'?+t.value:t.value;
+  if(k||t.dataset.n)saveO()};
+panel.addEventListener('input',input);
+const ro=new ResizeObserver(()=>paint());ro.observe(svg);
+
+/* ───────── 시작 ───────── */
+async function loadMap(){
+  const L=$('#load');
+  try{
+    const u='https://cdn.jsdelivr.net/npm/';
+    const [w,k]=await Promise.all([import(u+'world-atlas@2.0.2/countries-50m.json/+esm'),import(u+'@amcharts/amcharts5-geodata@5.1.4/southKoreaLow.js')]);
+    const o=w.default.objects.countries,nb=topojson.neighbors(o.geometries),c=[];
+    o.geometries.forEach((g,i)=>{const used=nb[i].map(j=>c[j]);c[i]=[(i*7)%5,0,1,2,3,4].find(x=>!used.includes(x))??0});
+    geo={kr:k.default.features,world:topojson.feature(w.default,o).features.map((f,i)=>(f.c=c[i],f))};
+    L.hidden=true;paint();
+  }catch(e){L.textContent='지도를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.';console.error(e)}
+}
+function boot(d){if(d?.S){S=d.S;S.run=false;codeIn=d.codeIn||''}render();loadMap()}
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,codeIn}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
