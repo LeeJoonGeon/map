@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>지명 최단경로</title>
-<meta name="claude:search" content="큰 화면 하나로 함께 하는 지리 수업용 지명 게임. 위치가 숨겨진 지명들을 어떤 순서로 돌아야 가장 짧은지 모둠별로 정하고, 지도에 경로를 하나씩 공개해 최단 경로와 비교한다. 지도, 난이도, 장소 수, 모둠 수를 고르며 혼자 하는 연습 모드와 반별 기록이 있다. 지리부도처럼 파스텔색으로 칠한 지도가 화면을 채운다. 한국, 일본, 중국, 미국, 유럽 등 지도와 한국어, English, 日本語, 中文, Español, Français를 고를 수 있다. 외판원 문제, TSP, geography quiz.">
+<meta name="claude:search" content="큰 화면 하나로 함께 하는 지리 수업용 지명 게임. 위치가 숨겨진 지명들을 어떤 순서로 돌아야 가장 짧은지 모둠별로 정하고, 지도에 경로를 하나씩 공개해 최단 경로와 비교한다. 지도, 난이도, 장소 수, 모둠 수를 고르며 혼자 하는 연습 모드와 반별 기록이 있다. 지리부도처럼 파스텔색으로 칠한 지도가 화면을 채운다. 한국, 일본, 중국, 미국, 유럽 등 지도와 한국어, English, 日本語, 中文, Español, Français를 고를 수 있다. 서울 지하철 1~9호선에서 여러 곳을 가장 빨리 도는 순서와 환승역을 찾는 게임도 있다. 외판원 문제, TSP, geography quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -21,7 +21,7 @@ body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 var(--bf,"Not
 #stage{position:relative;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
 #title{position:absolute;left:clamp(16px,2.4vw,44px);top:clamp(14px,2.2vw,38px);margin:0;font:400 clamp(32px,3.6vw,68px)/1.05 var(--tf,"Black Han Sans"),var(--bf,"Noto Sans KR"),"Malgun Gothic","Yu Gothic","Microsoft YaHei",sans-serif;pointer-events:none}
-#note{position:absolute;left:clamp(16px,2.4vw,44px);bottom:12px;margin:0;font-size:13px;color:var(--ink)}
+#note,#note-s{position:absolute;left:clamp(16px,2.4vw,44px);bottom:12px;margin:0;font-size:13px;color:var(--ink);max-width:92%}
 #note a{color:inherit}
 #load{position:absolute;inset:auto 0 45%;text-align:center;font-weight:700}
 #panel{background:var(--sheet);font-size:clamp(16px,1.1vw,24px);overflow-y:auto;padding:clamp(16px,1.6vw,32px);display:flex;flex-direction:column;gap:clamp(12px,1.1vw,20px)}
@@ -97,6 +97,15 @@ details>div{display:grid;gap:14px}
 :root:lang(en),:root:lang(es),:root:lang(fr){--big:clamp(16px,1.32vw,30px)}
 #time,.num{font-weight:900;font-synthesis:none}
 .card.start{gap:8px}.card.start i{font-size:.62em}
+/* 지하철 */
+:root{--s1:light-dark(#0052a4,#3a86de);--s2:#00a84d;--s3:#ef7c1c;--s4:#00a5de;--s5:light-dark(#996cac,#a97fbb);--s6:#cd7c2f;--s7:light-dark(#747f00,#8b9712);--s8:#e6186c;--s9:light-dark(#bdb092,#c9bd9f);--n1:#fff;--n2:#0b1f28;--n3:#0b1f28;--n4:#0b1f28;--n5:#fff;--n6:#0b1f28;--n7:#fff;--n8:#fff;--n9:#0b1f28;--city:light-dark(#f1f4ee,#16323d)}
+.ln,.card .ln{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--c);font:900 .72em/1 "Noto Sans KR","Malgun Gothic",sans-serif}
+.lns{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;font-style:normal;font-size:.86em;flex:none;max-width:3.4em}
+.sb .card{font-size:calc(var(--big)*.84);min-height:clamp(48px,6.4vh,92px);gap:8px;padding:5px 10px}.sb .card.start i{font-size:.72em}.sb.tr .card{min-height:clamp(44px,5.4vh,80px);border-style:dashed}
+.cost{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 14px;background:var(--fill);border-radius:8px}
+.hop{white-space:nowrap;color:var(--soft)}.hop .ln{margin:0 .3em 0 .15em}
+.tiny{font-weight:500;fill:var(--ink);stroke:var(--city);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+[data-sm="1"] #time{font-size:clamp(48px,4.4vw,96px)}[data-sm="1"] .sb .card{min-height:clamp(44px,5.2vh,76px)}[data-sm="1"]{gap:clamp(8px,.7vw,14px)}#net.dim{opacity:.3}#net.off{display:none}
 /* map */
 .land{stroke:var(--casing);stroke-width:1}
 .grat{fill:none;stroke:var(--sea2);stroke-width:1}
@@ -122,6 +131,7 @@ details>div{display:grid;gap:14px}
     <h1 id="title">지명 최단경로</h1>
     <p id="load" role="status">지도를 불러오는 중…</p>
     <p id="note"><span id="ml">지도</span>: <a href="https://www.amcharts.com/" target="_blank" rel="noopener">amCharts</a>, Natural Earth</p>
+    <p id="note-s" hidden>1~9호선 서울 구간. 역 위치: Wikidata. 시간은 게임 규칙이며 실제 운행 시간과 다릅니다.</p>
   </main>
   <section id="panel" aria-label="게임 진행"></section>
 </div>
@@ -906,6 +916,21 @@ US-VT|버몬트주|Vermont|バーモント州|佛蒙特州
 US-WA|워싱턴주|Washington|ワシントン州|华盛顿州
 US-WI|위스콘신주|Wisconsin|ウィスコンシン州|威斯康星州
 US-WY|와이오밍주|Wyoming|ワイオミング州|怀俄明州`;
+const SUBPOS=`도봉산 37.6894 127.0458,도봉 37.6792 127.0453,방학 37.6672 127.0442,창동 37.6525 127.0469,녹천 37.6447 127.0508,월계 37.6317 127.0581,광운대 37.6231 127.0614,석계 37.6147 127.0653,신이문 37.6025 127.0675,외대앞 37.595 127.0628,회기 37.5892 127.0572,청량리 37.5806 127.0482,제기동 37.5784 127.0346,신설동 37.5755 127.0234,동묘앞 37.5719 127.0142,동대문 37.5706 127.0083,종로5가 37.5708 127.0019,종로3가 37.57 126.9917,종각 37.5703 126.9831,시청 37.5647 126.9769,서울역 37.5558 126.972,남영 37.5406 126.9714,용산 37.5301 126.9651,노량진 37.5143 126.942,대방 37.5133 126.9264,신길 37.5169 126.9175,영등포 37.5156 126.9078,신도림 37.5092 126.8911,구로 37.5031 126.8822,구일 37.4961 126.8697,개봉 37.4945 126.8585,오류동 37.4945 126.8453,온수 37.492 126.823,가산디지털단지 37.4817 126.8825,독산 37.4656 126.8897,금천구청 37.4556 126.8942,을지로입구 37.5661 126.9825,을지로3가 37.5663 126.9928,을지로4가 37.5667 126.9981,동대문역사문화공원 37.565 127.0078,신당 37.5656 127.0194,상왕십리 37.5642 127.0294,왕십리 37.5613 127.0386,한양대 37.5553 127.0436,뚝섬 37.5472 127.0475,성수 37.5444 127.0561,건대입구 37.54 127.0697,구의 37.5381 127.0858,강변 37.535 127.0947,잠실나루 37.5203 127.1039,잠실 37.5133 127.1003,잠실새내 37.5114 127.0861,종합운동장 37.5111 127.0736,삼성 37.5089 127.0632,선릉 37.5044 127.049,역삼 37.5008 127.0369,강남 37.4979 127.0276,교대 37.4936 127.0136,서초 37.4919 127.0081,방배 37.4814 126.9978,사당 37.4765 126.9816,낙성대 37.4769 126.9639,서울대입구 37.4811 126.9528,봉천 37.4824 126.9419,신림 37.4842 126.9297,신대방 37.4872 126.9131,구로디지털단지 37.4853 126.9014,대림 37.4933 126.895,문래 37.5189 126.895,영등포구청 37.5258 126.8966,당산 37.5344 126.9022,합정 37.5492 126.9136,홍대입구 37.5567 126.9236,신촌 37.5553 126.9369,이대 37.5567 126.9458,아현 37.5574 126.9562,충정로 37.56 126.9636,용답 37.5619 127.0509,신답 37.57 127.0465,용두 37.574 127.0381,도림천 37.5144 126.8828,양천구청 37.5122 126.8656,신정네거리 37.52 126.8528,까치산 37.5317 126.8467,구파발 37.6367 126.9188,연신내 37.6188 126.9213,불광 37.6108 126.9295,녹번 37.6009 126.9358,홍제 37.589 126.9438,무악재 37.5822 126.9504,독립문 37.5745 126.9579,경복궁 37.5758 126.9736,안국 37.5764 126.9854,충무로 37.5613 126.9945,동대입구 37.559 127.0056,약수 37.5541 127.0102,금호 37.548 127.016,옥수 37.5406 127.0189,압구정 37.5274 127.0283,신사 37.5162 127.0198,잠원 37.5129 127.0112,고속터미널 37.5059 127.0045,남부터미널 37.485 127.0162,양재 37.4844 127.0339,매봉 37.4869 127.0467,도곡 37.4908 127.0554,대치 37.4945 127.0634,학여울 37.4965 127.0699,대청 37.4935 127.0795,일원 37.4838 127.084,수서 37.4869 127.1019,가락시장 37.4931 127.1181,경찰병원 37.4958 127.1243,오금 37.5019 127.1281,불암산 37.67 127.0788,상계 37.661 127.0734,노원 37.6564 127.0634,쌍문 37.6486 127.0347,수유 37.6381 127.0257,미아 37.6266 127.026,미아사거리 37.6132 127.03,길음 37.6033 127.025,성신여대입구 37.5926 127.0164,한성대입구 37.5884 127.0062,혜화 37.5823 127.0019,명동 37.5609 126.9867,회현 37.5585 126.9781,숙대입구 37.5446 126.9721,삼각지 37.5355 126.9739,신용산 37.5291 126.9679,이촌 37.5225 126.9732,동작 37.5028 126.9803,이수 37.4878 126.982,남태령 37.4638 126.9891,방화 37.5775 126.8128,개화산 37.5722 126.8061,김포공항 37.5625 126.8008,송정 37.5611 126.8119,마곡 37.5602 126.8254,발산 37.5586 126.8372,우장산 37.5489 126.8364,화곡 37.5417 126.8403,신정 37.525 126.8563,목동 37.5261 126.8648,오목교 37.5245 126.8751,양평 37.5256 126.8861,영등포시장 37.5227 126.9051,여의도 37.5217 126.9242,여의나루 37.5271 126.9328,마포 37.5397 126.9461,공덕 37.5431 126.9511,애오개 37.5534 126.9567,서대문 37.5658 126.9666,광화문 37.5716 126.9766,청구 37.5603 127.0139,신금호 37.5544 127.0211,행당 37.5575 127.0297,마장 37.5661 127.0431,답십리 37.5669 127.0525,장한평 37.5617 127.0636,군자 37.5572 127.0794,아차산 37.552 127.0896,광나루 37.5453 127.1036,천호 37.5385 127.1238,강동 37.5358 127.1322,길동 37.5378 127.14,굽은다리 37.5456 127.1428,명일 37.5514 127.1439,고덕 37.555 127.1542,상일동 37.5567 127.1658,강일 37.5574 127.1759,둔촌동 37.5278 127.1361,올림픽공원 37.5161 127.1309,방이 37.5086 127.1258,개롱 37.4981 127.135,거여 37.4933 127.1436,마천 37.495 127.1528,응암 37.5983 126.9156,역촌 37.6061 126.9228,독바위 37.6186 126.9328,구산 37.6114 126.9172,새절 37.5911 126.9136,증산 37.5839 126.9097,디지털미디어시티 37.5765 126.9013,월드컵경기장 37.5697 126.8992,마포구청 37.5639 126.9031,망원 37.5561 126.91,상수 37.5478 126.9225,광흥창 37.5475 126.9319,대흥 37.5478 126.9422,효창공원앞 37.5392 126.9594,녹사평 37.5347 126.9867,이태원 37.5344 126.9939,한강진 37.5394 127.0017,버티고개 37.5478 127.0064,창신 37.5794 127.0153,보문 37.5856 127.0197,안암 37.5864 127.0292,고려대 37.5906 127.0364,월곡 37.6019 127.0417,상월곡 37.6064 127.0483,돌곶이 37.6106 127.0564,태릉입구 37.6177 127.0757,화랑대 37.62 127.0847,봉화산 37.6175 127.0914,신내 37.6129 127.1032,수락산 37.6778 127.0553,마들 37.6647 127.0578,중계 37.6447 127.0642,하계 37.6364 127.0681,공릉 37.6255 127.073,먹골 37.6106 127.0778,중화 37.6025 127.0792,상봉 37.5956 127.0858,면목 37.5886 127.0875,사가정 37.5808 127.0883,용마산 37.5736 127.0867,중곡 37.5658 127.0842,어린이대공원 37.5478 127.0744,자양 37.5317 127.0667,청담 37.5192 127.0519,강남구청 37.5172 127.0414,학동 37.5142 127.0317,논현 37.5111 127.0214,반포 37.5081 127.0117,내방 37.4878 126.9936,남성 37.4844 126.9711,숭실대입구 37.4961 126.9539,상도 37.5028 126.9478,장승배기 37.5047 126.9392,신대방삼거리 37.4997 126.9283,보라매 37.5 126.92,신풍 37.5 126.91,남구로 37.4861 126.8872,철산 37.4761 126.8681,광명사거리 37.4792 126.8547,천왕 37.4867 126.8386,암사역사공원 37.5568 127.1358,암사 37.55 127.1275,강동구청 37.5308 127.1206,몽촌토성 37.5175 127.1128,석촌 37.5053 127.1069,송파 37.4997 127.1122,문정 37.4859 127.1224,장지 37.4782 127.1263,복정 37.4708 127.1269,개화 37.5786 126.7983,공항시장 37.5636 126.8103,신방화 37.5675 126.8167,마곡나루 37.5672 126.829,양천향교 37.5683 126.8414,가양 37.5611 126.8553,증미 37.5575 126.8617,등촌 37.5511 126.8647,염창 37.5469 126.8747,신목동 37.5442 126.8831,선유도 37.5378 126.8939,국회의사당 37.5286 126.9175,샛강 37.5175 126.9281,노들 37.5131 126.9531,흑석 37.5089 126.9636,구반포 37.5014 126.9872,신반포 37.5033 126.9958,사평 37.5042 127.0152,신논현 37.5044 127.0244,언주 37.5072 127.0339,선정릉 37.5103 127.0438,삼성중앙 37.5128 127.0525,봉은사 37.5142 127.0603,삼전 37.5045 127.0872,석촌고분 37.5024 127.0966,송파나루 37.5112 127.1128,한성백제 37.5167 127.1162,둔촌오륜 37.5198 127.1384,중앙보훈병원 37.5288 127.1485`;
+const SUBLN=`1 도봉산 도봉 방학 창동 녹천 월계 광운대 석계 신이문 외대앞 회기 청량리 제기동 신설동 동묘앞 동대문 종로5가 종로3가 종각 시청 서울역 남영 용산 노량진 대방 신길 영등포 신도림 구로 구일 개봉 오류동 온수
+1 구로 가산디지털단지 독산 금천구청
+2 시청 을지로입구 을지로3가 을지로4가 동대문역사문화공원 신당 상왕십리 왕십리 한양대 뚝섬 성수 건대입구 구의 강변 잠실나루 잠실 잠실새내 종합운동장 삼성 선릉 역삼 강남 교대 서초 방배 사당 낙성대 서울대입구 봉천 신림 신대방 구로디지털단지 대림 신도림 문래 영등포구청 당산 합정 홍대입구 신촌 이대 아현 충정로 시청
+2 성수 용답 신답 용두 신설동
+2 신도림 도림천 양천구청 신정네거리 까치산
+3 구파발 연신내 불광 녹번 홍제 무악재 독립문 경복궁 안국 종로3가 을지로3가 충무로 동대입구 약수 금호 옥수 압구정 신사 잠원 고속터미널 교대 남부터미널 양재 매봉 도곡 대치 학여울 대청 일원 수서 가락시장 경찰병원 오금
+4 불암산 상계 노원 창동 쌍문 수유 미아 미아사거리 길음 성신여대입구 한성대입구 혜화 동대문 동대문역사문화공원 충무로 명동 회현 서울역 숙대입구 삼각지 신용산 이촌 동작 이수 사당 남태령
+5 방화 개화산 김포공항 송정 마곡 발산 우장산 화곡 까치산 신정 목동 오목교 양평 영등포구청 영등포시장 신길 여의도 여의나루 마포 공덕 애오개 충정로 서대문 광화문 종로3가 을지로4가 동대문역사문화공원 청구 신금호 행당 왕십리 마장 답십리 장한평 군자 아차산 광나루 천호 강동 길동 굽은다리 명일 고덕 상일동 강일
+5 강동 둔촌동 올림픽공원 방이 오금 개롱 거여 마천
+6> 응암 역촌 불광 독바위 연신내 구산 응암
+6 응암 새절 증산 디지털미디어시티 월드컵경기장 마포구청 망원 합정 상수 광흥창 대흥 공덕 효창공원앞 삼각지 녹사평 이태원 한강진 버티고개 약수 청구 신당 동묘앞 창신 보문 안암 고려대 월곡 상월곡 돌곶이 석계 태릉입구 화랑대 봉화산 신내
+7 도봉산 수락산 마들 노원 중계 하계 공릉 태릉입구 먹골 중화 상봉 면목 사가정 용마산 중곡 군자 어린이대공원 건대입구 자양 청담 강남구청 학동 논현 반포 고속터미널 내방 이수 남성 숭실대입구 상도 장승배기 신대방삼거리 보라매 신풍 대림 남구로 가산디지털단지 철산 광명사거리 천왕 온수
+8 암사역사공원 암사 천호 강동구청 몽촌토성 잠실 석촌 송파 가락시장 문정 장지 복정
+9 개화 김포공항 공항시장 신방화 마곡나루 양천향교 가양 증미 등촌 염창 신목동 선유도 당산 국회의사당 여의도 샛강 노량진 노들 흑석 동작 구반포 신반포 고속터미널 사평 신논현 언주 선정릉 삼성중앙 봉은사 종합운동장 삼전 석촌고분 석촌 송파나루 한성백제 올림픽공원 둔촌오륜 중앙보훈병원`;
 
 /* ───────── 화면 문구 (6개 언어) ───────── */
 const LG=['ko','en','ja','zh','es','fr'],LGN={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文',es:'Español',fr:'Français'};
@@ -1001,9 +1026,9 @@ const LV=[0,5,7,10];
 /* ───────── 저장과 언어 ───────── */
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-const nav=(navigator.languages||[navigator.language||'en']).map(s=>s.toLowerCase()),hashL=()=>{const h=location.hash.slice(1).toLowerCase();return LG.includes(h)?h:''};
+const nav=(navigator.languages||[navigator.language||'en']).map(s=>s.toLowerCase()),wantSub=()=>location.hash.toLowerCase()==='#subway',hashL=()=>{const h=location.hash.slice(1).toLowerCase();return LG.includes(h)?h:wantSub()?'ko':''};
 const saved=get('jimyeong-opt',null);
-let O={mode:'team',g:'',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',unit:nav[0]==='en-us'?'mi':'km',lang:'',...saved};
+let O={game:'place',sv:1,sn:5,mode:'team',g:'',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',unit:nav[0]==='en-us'?'mi':'km',lang:'',...saved};
 if(saved&&!saved.lang)O.lang='ko'; // 첫 버전에서 저장한 설정
 let lang=hashL()||O.lang||nav.map(s=>s.slice(0,2)).find(s=>LG.includes(s))||'en',li,L,dn;
 const homeOf=()=>({ko:'K',ja:'J',zh:'H',es:'E',fr:'E'})[lang]||(nav[0]==='en-us'?'U':'W');
@@ -1015,12 +1040,12 @@ function setLang(l){
   if(l!=='ko'&&!document.getElementById(id)){const k=document.createElement('link');k.id=id;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?'+(t!==b?`family=${t.replaceAll(' ','+')}&`:'')+`family=${b.replaceAll(' ','+')}:wght@400;500;700;900&display=swap`;document.head.append(k)}
   document.title=L.title;document.getElementById('title').textContent=L.title;document.getElementById('load').textContent=L.load;document.getElementById('ml').textContent=L.map;
 }
-setLang(lang);if(!O.g)O.g=homeOf();
+setLang(lang);if(!O.g)O.g=homeOf();if(wantSub())O.game='sub';
 const region=c=>{try{return dn.of(c)}catch{return c}};
 const NM=p=>src(p)?.t[li]||p.n;
 const HT=p=>{const s=src(p);if(!s)return'';return li===0?s.a:s.h?.includes('-')?adm.get(s.h)?.[li]||'':s.h?region(s.h):''};
-const REG=g=>CTY[g]?region(CTY[g]):g==='C'?L.custom:L[g];
-const saveO=()=>put('jimyeong-opt',O);
+const REG=g=>g==='S'?'서울 지하철':CTY[g]?region(CTY[g]):g==='C'?L.custom:L[g];
+const saveO=()=>put('jimyeong-opt',O),tag=()=>{if(lang==='ko')try{history.replaceState(null,'',O.game==='sub'?'#subway':'#ko')}catch{}};
 
 /* ───────── 계산 ───────── */
 const rad=Math.PI/180;
@@ -1051,7 +1076,7 @@ function pick(list,n,code,gap){
 }
 const GAP={K:20,J:50,H:150,U:200,W:600,A:300,E:250,F:300,M:300,C:0};
 const mkCode=(g,v,n,s)=>`${g}${v}-${String(n).padStart(2,'0')}-${s}`;
-const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KJHUWAEFMC])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=12&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
+const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KJHUWAEFMCS])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=(m[1]==='S'?7:12)&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[\s.,’'-]/g,'');
 function findName(t){
   const k=norm(t),hit=i=>DB.filter(p=>norm(p.t[i])===k);let p=hit(li);
@@ -1075,6 +1100,181 @@ function build(g,v,n,s,list){
   const code=mkCode(g,v,n,s);
   return finish({code,g,P:pick(g==='C'?list:pool(g,v,n),n,code,GAP[g]).map(({n,a,la,lo})=>({n,a,la,lo}))});
 }
+
+/* ───────── 서울 지하철 (1~9호선, 한국어 화면) ─────────
+   규칙: 한 정거장 2분, 호선이 바뀔 때마다 4분, 한 번에 이어지지 않는 두 역을 바로 적으면 10분 더 */
+const HOP=2,CHG=4,LOST=10;
+const ST=new Map(SUBPOS.split(',').map(t=>{const [n,la,lo]=t.split(' ');return[n,{n,la:+la,lo:+lo,ln:[]}]}));
+const SEG=SUBLN.split('\n').map(r=>{const [l,...a]=r.trim().split(' ');return{l:+l[0],one:l.endsWith('>'),a}});
+const NXT=new Map(),EDGE=new Map(),ek=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+for(const {l,one,a} of SEG)a.forEach((s,i)=>{
+  const p=ST.get(s),add=(x,y)=>{const k=x+'|'+l;if(!NXT.has(k))NXT.set(k,[]);if(!NXT.get(k).includes(y))NXT.get(k).push(y)};
+  if(!p.ln.includes(l))p.ln.push(l);
+  if(i){add(a[i-1],s);if(!one)add(s,a[i-1]);const e=ek(a[i-1],s);EDGE.set(e,[...new Set([...(EDGE.get(e)||[]),l])])}
+});
+ST.forEach(p=>p.ln.sort());
+const PLACES='경복궁/경복궁 북촌한옥마을/안국 광화문광장/광화문 덕수궁/시청 남대문시장/회현 명동거리/명동 남산골한옥마을/충무로 종묘/종로3가 보신각/종각 광장시장/종로5가 동대문디자인플라자/동대문역사문화공원 대학로/혜화 서대문형무소/독립문 홍대거리/홍대입구 이화여대/이대 망원한강공원/망원 서울월드컵경기장/월드컵경기장 선유도공원/선유도 여의도한강공원/여의나루 국회의사당/국회의사당 고척스카이돔/구일 서울식물원/마곡나루 김포공항/김포공항 노량진수산시장/노량진 국립현충원/동작 전쟁기념관/삼각지 국립중앙박물관/이촌 이태원거리/이태원 효창공원/효창공원앞 서울숲/뚝섬 성수동카페거리/성수 어린이대공원/어린이대공원 아차산/아차산 뚝섬한강공원/자양 잠실야구장/종합운동장 롯데월드/잠실 올림픽공원/올림픽공원 코엑스/삼성 선정릉/선정릉 가로수길/신사 예술의전당/남부터미널 고속버스터미널/고속터미널 보라매공원/보라매 도봉산/도봉산 서울시립과학관/하계 경동시장/제기동 서울풍물시장/신설동 서울역/서울역 고려대학교/고려대 가락시장/가락시장 신당동떡볶이타운/신당'.split(' ').map(t=>{const [n,s]=t.split('/'),p=ST.get(s);return{n,s,la:p.la,lo:p.lo}});
+const KNOWN='강남 신촌 이대 홍대입구 혜화 명동 회현 이태원 압구정 신사 삼성 역삼 선릉 서울대입구 신림 구로디지털단지 수유 미아사거리 길음 광화문 종각 경복궁 안국 여의나루 목동 발산 마곡 가양 고려대 월드컵경기장 디지털미디어시티 망원 상수 신논현 봉은사 청담 논현 학동 수서 양재 대치 암사 몽촌토성 문정 장지 상봉 면목 용산 영등포 구로 회기 외대앞 광운대 청량리 제기동 구파발 홍제 독립문 성수 뚝섬 강변 한양대 길동 명일 고덕 방화 장한평 답십리 상도 숭실대입구 개봉 독산'.split(' ');
+const stP=n=>{const p=ST.get(n);return{n,s:n,la:p.la,lo:p.lo}};
+const poolS=v=>v===1?PLACES:[...ST.values()].filter(p=>v===3||p.ln.length>1||KNOWN.includes(p.n)).map(p=>stP(p.n));
+
+/* 최단 시간: 칸 = '역|호선' */
+const memF=new Map(),memA=new Map(),memR=new Map();
+function from(k){
+  if(memF.has(k))return memF.get(k);
+  const d=new Map([[k,0]]),pv=new Map(),q=[[k]];
+  for(let t=0;t<q.length;t++)for(const x of q[t]||[]){
+    if(d.get(x)!==t)continue;
+    const [s,l]=x.split('|'),go=(y,w)=>{if(!(d.get(y)<=t+w)){d.set(y,t+w);pv.set(y,x);(q[t+w]??=[]).push(y)}};
+    for(const y of NXT.get(x)||[])go(y+'|'+l,HOP);
+    for(const m of ST.get(s).ln)if(m!==+l)go(s+'|'+m,CHG);
+  }
+  const o={d,pv};memF.set(k,o);return o;
+}
+function trace(a,b){ // 칸 a → 칸 b, 호선별 구간으로
+  const {pv}=from(a),c=[b];while(c[0]!==a)c.unshift(pv.get(c[0]));
+  const o=[];for(const x of c){const [s,l]=x.split('|'),e=o.at(-1);if(e&&e.l===+l)e.st.push(s);else o.push({l:+l,st:[s]})}
+  return o;
+}
+function along(l,a,b){ // 갈아타지 않고 한 호선으로만
+  const k=a+'|'+l;let pv=memA.get(k);
+  if(!pv){pv=new Map([[a,null]]);const q=[a];for(const s of q)for(const y of NXT.get(s+'|'+l)||[])if(!pv.has(y)){pv.set(y,s);q.push(y)}memA.set(k,pv)}
+  const o=[b];while(o[0]!==a)o.unshift(pv.get(o[0]));return o;
+}
+const spS=(a,b)=>Math.min(...ST.get(a).ln.flatMap(l=>{const d=from(a+'|'+l).d;return ST.get(b).ln.map(m=>d.get(b+'|'+m))}));
+function ride(p,r){ // 적은 순서대로 탔을 때. 두 역을 잇는 호선이 여럿이면 가장 빠른 쪽
+  const key=p.code+r.join();if(memR.has(key))return memR.get(key);
+  const s=r.map(i=>p.P[i].s);let cur=new Map(ST.get(s[0]).ln.map(l=>[l,{t:0,x:0,hop:0,lost:0,legs:[]}]));
+  for(let i=1;i<s.length;i++){
+    const a=s[i-1],b=s[i],A=ST.get(a).ln,B=ST.get(b).ln,both=A.filter(l=>B.includes(l)),nx=new Map();
+    const put=(l,o)=>{const q=nx.get(l);if(!q||o.t<q.t)nx.set(l,o)};
+    for(const [l,o] of cur){
+      if(both.length)for(const m of both){const st=along(m,a,b),x=l===m?0:1,h=st.length-1;put(m,{t:o.t+x*CHG+h*HOP,x:o.x+x,hop:o.hop+h,lost:o.lost,legs:[...o.legs,{l:m,st,i}]})}
+      else for(const m of B){const g=trace(a+'|'+l,b+'|'+m),x=g.length-1,h=g.reduce((n,e)=>n+e.st.length-1,0);put(m,{t:o.t+x*CHG+h*HOP+LOST,x:o.x+x,hop:o.hop+h,lost:o.lost+1,legs:[...o.legs,...g.filter(e=>e.st.length>1).map(e=>({...e,i,lost:1}))]})}
+    }
+    cur=nx;
+  }
+  const o=[...cur.values()].reduce((a,b)=>b.t<a.t?b:a);memR.set(key,o);return o;
+}
+function bestS(ss){ // 모든 순서와 모든 환승을 따져 정확한 최단 시간 (Held–Karp)
+  const N=ss.flatMap((s,i)=>ST.get(s).ln.map(l=>({i,k:s+'|'+l}))),K=N.length,F=1<<ss.length;
+  const D=N.map(a=>{const {d}=from(a.k);return N.map(b=>d.get(b.k))}),c=new Float64Array(F*K).fill(Infinity),pv=new Int16Array(F*K).fill(-1);
+  N.forEach((a,j)=>{if(!a.i)c[K+j]=0});
+  for(let s=1;s<F;s+=2)for(let j=0;j<K;j++){const v=c[s*K+j];if(v===Infinity)continue;
+    for(let k=0;k<K;k++)if(!(s>>N[k].i&1)){const q=(s|1<<N[k].i)*K+k,w=v+D[j][k];if(w<c[q]){c[q]=w;pv[q]=j}}}
+  let s=F-1,j=0;for(let k=1;k<K;k++)if(c[s*K+k]<c[s*K+j])j=k;
+  const t=c[s*K+j],seq=[];while(j>=0){seq.unshift(j);const p=pv[s*K+j];s^=1<<N[j].i;j=p}
+  const nm=[ss[0]],add=x=>{if(nm.at(-1)!==x)nm.push(x)};
+  for(let i=1;i<seq.length;i++){const g=trace(N[seq[i-1]].k,N[seq[i]].k);g.slice(1).forEach(e=>add(e.st[0]));add(ss[N[seq[i]].i])}
+  return{t,nm};
+}
+const reqDone=(p,r)=>{for(let i=0;i<p.req;i++)if(!r.includes(i))return false;return true};
+function finishS(o){const b=bestS(o.P.slice(0,o.req).map(p=>p.s));o.g=o.view='S';o.best=b.nm.map(x=>o.P.findIndex(p=>p.s===x));o.d=b.t;return o}
+function buildS(v,n,s){
+  const code=mkCode('S',v,n,s);
+  for(let z=0;;z++){
+    const seed=code+(z?'~'+z:''),q=pick(poolS(v),n,seed,2.4),ss=q.map(p=>p.s),b=bestS(ss),X=[...new Set(b.nm.filter(x=>!ss.includes(x)))];
+    if(z<150&&(!X.length||X.length>[0,2,4,5][v]||b.nm.length>n+[0,2,4,5][v]))continue; // 갈아탈 곳을 고민할 거리가 있는 문제만, 쉬움은 환승이 적은 것만
+    const R=rng(seed+'x'),far=ST.size,C=[...ST.values()].filter(p=>p.ln.length>1&&!ss.includes(p.n)&&!X.includes(p.n)).map(p=>{let w=far;for(const a of ss)for(const e of ss)if(a!==e)w=Math.min(w,spS(a,p.n)+spS(p.n,e)-spS(a,e));return[w+R()*6,p.n]}).sort((a,e)=>a[0]-e[0]);
+    const T=[...X,...C.slice(0,Math.max(0,(n<6?4:5)-X.length)).map(c=>c[1])].sort();
+    return finishS({code,req:n,P:[...q.map(({n,s,la,lo})=>({n,s,la,lo})),...T.map(stP)]});
+  }
+}
+function factS(p){ // 직선거리와 지하철 시간이 어긋나는 두 쌍
+  const q=p.P.slice(0,p.req),a=[];
+  for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){const d=km(q[i],q[j]),t=Math.min(spS(q[i].s,q[j].s),spS(q[j].s,q[i].s));a.push({d,t,x:t/d,n:`${q[i].n} ↔ ${q[j].n}`})}
+  a.sort((x,y)=>y.x-x.x);const s=a[0],f=a.at(-1);
+  return s.x>=1.5*f.x?[s,f]:null;
+}
+
+/* 문구 */
+const SL=Object.assign(Object.create(STR.ko),{title:'서울 지하철 최단시간',intro:'여러 곳을 지하철로 모두 들러야 합니다. 어떤 순서로 돌고 어디에서 갈아타야 가장 빠를까요?',
+  lvs:['유명한 장소. 들를 곳이 노선도에 표시됩니다.','환승역과 이름난 역. 들를 곳이 노선도에 표시됩니다.','모든 역. 노선도와 호선 번호를 가립니다.'],nPl:'들를 곳 수 (출발지 포함)',
+  rule:s=>`${s}에서 출발해 모든 곳을 들르고, 마지막 장소에서 끝냅니다. 갈아탈 역도 순서에 넣으세요. 예: 나-바-가-다`,tap:s=>`${s} 차례입니다. 적은 순서대로 누르세요. 환승역도 함께 누릅니다.`,rest:'들를 곳을 모두 눌러 주세요',
+  showN:'모둠마다 한 구간씩 노선을 따라 이어집니다. 어느 모둠이 가장 빨리 돌았을까요?',fin:'가장 빠른 경로와 순위 공개',best:'가장 빠른 경로',perf:'완벽한 경로',extra:d=>`${d} 더 걸림`,
+  cmp:'모둠을 누르면 노선도에서 가장 빠른 경로(점선)와 비교합니다.',pin:'노선도에서 핀을 누르면 이름이 나타납니다.',soloH:'다음에 갈 곳이나 환승역을 누르세요',sp:'가장 빠른 경로예요',dash:'노선도의 점선',retry1:'더 빠른 경로가 있어요. 정답을 보기 전에 한 번 더 도전해 보세요.',
+  eCode:'문제 번호를 다시 확인해 주세요. 예: S1-05-4821'});
+const isSub=()=>lang==='ko'&&O.game==='sub',onS=()=>S.p?.g==='S',LL=()=>onS()||isHome()&&isSub()?SL:STR[lang];
+const cost=(p,r)=>p.g==='S'?ride(p,r).t:len(p.P,r),full=(p,r)=>p.g==='S'?reqDone(p,r):r.length===p.P.length;
+const seen=(p,r)=>p.g==='S'?p.P.slice(1,p.req).filter((_,i)=>r.includes(i+1)).length:r.length-1,goal=p=>p.g==='S'?p.req-1:p.P.length-1;
+const amt=x=>onS()?`${x}분`:D(x),big=x=>onS()?`${x} <small>분</small>`:`${f0(x)} <small>${O.unit}</small>`;
+const LN=l=>`<i class="ln" style="--c:var(--s${l});color:var(--n${l})" role="img" aria-label="${l}호선" title="${l}호선">${l}</i>`,yk=s=>s.endsWith('역')?s:s+'역';
+
+/* 노선도: 역의 실제 위치를 바탕으로 도심을 넓혀 직접 그린다 */
+const RIVER=[[37.63,126.72],[37.6,126.795],[37.584,126.835],[37.574,126.861],[37.556,126.888],[37.5425,126.9085],[37.536,126.925],[37.5325,126.937],[37.525,126.946],[37.518,126.952],[37.5145,126.963],[37.5115,126.98],[37.5165,126.997],[37.527,127.0115],[37.5345,127.0235],[37.5375,127.035],[37.532,127.053],[37.5255,127.062],[37.5215,127.078],[37.5235,127.092],[37.529,127.1],[37.5375,127.1085],[37.5455,127.116],[37.556,127.12],[37.568,127.131],[37.5775,127.157],[37.578,127.2],[37.56,127.26]];
+const BADGE=[[1,'금천구청'],[1,'월계'],[2,'신림'],[2,'한양대'],[3,'구파발'],[3,'대청'],[4,'남태령'],[4,'불암산'],[5,'방화'],[5,'강일'],[5,'마천'],[6,'신내'],[6,'구산'],[7,'사가정'],[7,'천왕'],[8,'암사역사공원'],[8,'복정'],[9,'개화'],[9,'중앙보훈병원']];
+let SX;
+function legD(l,st){ // 한 호선을 따라가는 선. 두 호선이 겹치는 구간은 나란히
+  const w=lwS(),o=[];
+  for(let i=1;i<st.length;i++){
+    let p=SX(ST.get(st[i-1])),q=SX(ST.get(st[i]));const e=EDGE.get(ek(st[i-1],st[i]))||[l];
+    if(e.length>1){const s=st[i-1]<st[i]?1:-1,h=Math.hypot(q[0]-p[0],q[1]-p[1])||1,k=(e.indexOf(l)-(e.length-1)/2)*w*s/h,dx=-(q[1]-p[1])*k,dy=(q[0]-p[0])*k;p=[p[0]+dx,p[1]+dy];q=[q[0]+dx,q[1]+dy]}
+    o.push(p,q);
+  }
+  return'M'+o.map(p=>p.map(x=>x.toFixed(1)).join(' ')).join('L');
+}
+const lwS=()=>Math.max(3.5,Math.min(8,W*.0052));
+function baseS(){
+  W=svg.clientWidth;H=svg.clientHeight;view='S';vl=lang;if(!W)return;
+  const raw=p=>{const x=(p.lo-126.985)*88.2,y=(37.545-p.la)*111.2,f=(Math.hypot(x,y)+1)**-.34;return[x*f,y*f]};
+  const A=[...ST.values()].map(raw),X=A.map(a=>a[0]),Y=A.map(a=>a[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+  const px=Math.max(30,W*.055),pt=W<700?50:Math.max(30,H*.065),pb=W<700?64:pt;let kx=(W-2*px)/(x1-x0),ky=(H-pt-pb)/(y1-y0);const k=Math.min(kx,ky)*1.25;kx=Math.min(kx,k);ky=Math.min(ky,k);
+  SX=p=>{const [x,y]=raw(p);return[W/2+(x-(x0+x1)/2)*kx,(H+pt-pb)/2+(y-(y0+y1)/2)*ky]};
+  const rv=RIVER.flatMap(([la,lo],i)=>i?[1,2,3,4].map(t=>{const [a,b]=RIVER[i-1];return SX({la:a+(la-a)*t/4,lo:b+(lo-b)*t/4})}):[SX({la,lo})]);
+  const w=lwS(),rd='M'+rv[0]+rv.slice(1,-1).map((p,i)=>{const q=rv[i+2];return`Q${p} ${(p[0]+q[0])/2} ${(p[1]+q[1])/2}`}).join('');
+  let h=`<rect width="${W}" height="${H}" fill="var(--city)"/><path d="${rd}" fill="none" stroke="var(--sea)" stroke-width="${Math.min(W,H)*.042}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const [hx,hy]=SX({la:37.588,lo:126.828});h+=`<text class="sea" x="${hx}" y="${hy-Math.min(W,H)*.03}" font-size="${Math.max(13,W*.014)}">한강</text>`;
+  let n='';
+  for(const {l,a} of SEG)n+=`<path class="leg" stroke="var(--s${l})" stroke-width="${w}" d="${legD(l,a)}"/>`;
+  ST.forEach(p=>{const [x,y]=SX(p),t=p.ln.length>1;n+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t?w*.95:w*.42}" fill="var(--casing)" ${t?`stroke="var(--ink)" stroke-width="${w*.36}"`:''}/>`});
+  const [cx,cy]=SX({la:37.545,lo:126.985}),br=Math.max(9,w*1.75);
+  for(const [l,s] of BADGE){const [x,y]=SX(ST.get(s)),q=Math.hypot(x-cx,y-cy),e=br+w*1.4,bx=x+(x-cx)/q*e,by=y+(y-cy)/q*e;n+=`<circle cx="${bx}" cy="${by}" r="${br}" fill="var(--s${l})"/><text x="${bx}" y="${by+br*.4}" text-anchor="middle" font-size="${br*1.25}" font-weight="900" fill="var(--n${l})">${l}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<g>${h}</g><g id="net">${n}</g><g id="over"></g>`;
+}
+function paintS(){
+  $('#load').hidden=true;
+  if(view!=='S'||W!==svg.clientWidth||H!==svg.clientHeight)baseS();
+  if(!W)return;
+  const net=c=>$('#net').setAttribute('class',c),uq=(...a)=>[...new Set(a.flat())];
+  if(isHome()){net('');return over([],[],[],null,{tiny:1})}
+  const {P,req,best:B,code}=S.p,hard=code[1]==='3',all=P.map((_,i)=>i),need=all.slice(0,req);
+  const mark=o=>k=>{if(!k)return'출';const a=(o||[]).flatMap((x,i)=>x===k?[i]:[]);return a.length?a.join('·'):o&&S.phase!=='solo'?'':SL.letters[k-1]};
+  const tone=(o,c)=>k=>!k?'var(--red)':o&&!o.includes(k)||k>=req&&!o?'var(--soft)':c||'var(--ink)';
+  const start=()=>{net(hard?'off':'');over(P,[],hard?[0]:all,null,{mark:mark(),pc:tone(),tiny:!hard})};
+  if(S.phase==='plan'||S.phase==='enter')return start();
+  const bestR={r:B,c:'var(--ink)',dash:1},hid={hide:S.hide,open:S.open||[]};
+  if(S.phase==='show'){
+    const t=anim?anim.t:S.done-1;if(t<0)return start();
+    const r=anim?S.r[t].slice(0,anim.k+1):S.r[t];net('dim');
+    return over(P,[{r,last:!!anim}],hard&&!t?uq(r):uq(need,r),r,{mark:mark(r),pc:tone(r,T(t)),pop:anim&&hard&&!t?r.at(-1):-1,tiny:1});
+  }
+  if(S.phase==='final'){
+    const s=S.sel;net('dim');
+    return s<0?over(P,[{r:B}],uq(need,B),B,{...hid,mark:mark(B),pc:tone(B),tiny:1}):over(P,[{r:S.r[s],c:T(s),wide:1},bestR],uq(need,S.r[s],B),S.r[s],{...hid,mark:mark(S.r[s]),pc:tone(S.r[s],T(s)),tiny:1});
+  }
+  const r=S.r[0],end=full(S.p,r);net(hard&&!end?'off':r.length>1?'dim':'');
+  over(P,[S.ans?{r,c:'var(--red)',wide:1}:{r,last:S.fresh},...(S.ans?[bestR]:[])],end?uq(need,r,S.ans?B:[]):hard?uq(r):all,r,{...hid,hide:end&&S.hide,mark:mark(r),pc:tone(r),pop:S.fresh&&hard?r.at(-1):-1,tiny:!hard||end});S.fresh=false;
+}
+
+/* 화면 조각 */
+function cardsS(r,act,color){
+  const {P,req,code}=S.p,hard=code[1]==='3',end=r&&full(S.p,r);
+  const one=i=>{
+    const p=P[i],o=(r||[]).flatMap((x,k)=>x===i&&k?[k]:[]),info=`<span>${esc(p.n)}${p.n!==p.s&&p.n!==yk(p.s)?`<small>${esc(yk(p.s))}</small>`:''}</span>${hard?'':`<em class="lns">${ST.get(p.s).ln.map(LN).join('')}</em>`}`;
+    const body=`<i>${i?o.length?o.join('·'):SL.letters[i-1]:'출발'}</i>${info}`;
+    return`<li>${act?`<button id="c-${i}" class="card ${i?'':'start'} ${o.length?'used':''}" style="--c:${color}" data-act="${act}" data-i="${i}" ${end||r.at(-1)===i?'disabled':''}>${body}</button>`:`<div class="card ${i?'':'start'}">${body}</div>`}</li>`};
+  const ix=P.map((_,i)=>i);
+  return`<ul class="cards sb">${ix.slice(0,req).map(one).join('')}</ul><div class="f"><b>환승역 후보 <small class="sub">필요한 곳만 골라 쓰세요</small></b><ul class="cards sb tr">${ix.slice(req).map(one).join('')}</ul></div>`;
+}
+const costRule=()=>`<p class="cost"><b>한 정거장 ${HOP}분</b><b>환승 ${CHG}분</b><b>갈아탈 역을 빠뜨리면 ${LOST}분 더</b></p>`;
+function legsS(r){
+  const q=ride(S.p,r),nm=s=>S.p.P.find(p=>p.s===s)?.n||s;
+  return`<b>${esc(S.p.P[r[0]].n)}</b>`+q.legs.map((g,k)=>` <span class="hop">${LN(g.l)}${g.st.length-1}정거장${g.lost&&q.legs[k-1]?.i!==g.i?` (+${LOST}분)`:''}</span> <b>${esc(nm(g.st.at(-1)))}</b>`).join('');
+}
+const sumS=r=>{const q=ride(S.p,r);return`<p class="sub">정거장 ${q.hop}개 × ${HOP}분 + 환승 ${q.x}번 × ${CHG}분${q.lost?` + 환승역 빠뜨림 ${q.lost}번 × ${LOST}분`:''} = <b>${q.t}분</b></p>`};
+function factH(){const f=factS(S.p);return f?`<div class="box"><p><b>가까운 곳이 꼭 빠른 곳은 아니에요</b></p><p class="sub">${f.map(a=>`${esc(a.n)}: 직선거리 ${a.d.toFixed(1)} km, 지하철 ${a.t}분`).join('<br>')}</p></div>`:''}
+
 
 /* ───────── 상태 ───────── */
 let recs=get('jimyeong-rec',[]);
@@ -1120,19 +1320,21 @@ function base(v){
 const cjk=/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/;
 /* routes: [{r,c,o,dash,last}] · pins: 보이는 장소 번호 · order: 핀에 적을 방문 순서 */
 function over(P,routes,pins,order,opt={}){
-  const g=$('#over');if(!g||!P)return;
-  const w0=Math.max(4,Math.min(9,W*.006)),R=Math.max(12,Math.min(22,W*.0135)),fs=Math.max(15,Math.min(32,W*.0215));
+  const g=$('#over'),sb=view==='S';if(!g||!P)return;
+  const w0=sb?lwS()*1.5:Math.max(4,Math.min(9,W*.006)),R=Math.max(12,Math.min(22,W*.0135))*(sb?.9:1),fs=Math.max(15,Math.min(32,W*.0215))*(sb?.84:1);
   let h='';
-  for(const t of routes)for(let i=1;i<t.r.length;i++){
-    const w=w0*(t.wide?2.1:1),d=path({type:'LineString',coordinates:[t.r[i-1],t.r[i]].map(k=>[P[k].lo,P[k].la])})||'';
-    const a=t.last&&i===t.r.length-1;
-    h+=`<g opacity="${t.o??1}"><path class="leg" stroke="var(--casing)" stroke-width="${(t.dash?w*.7:w)+4}" d="${d}" ${a?'opacity="0"':''}/><path class="leg ${a?'draw':''}" ${a?'pathLength="1"':''} stroke="${t.c}" stroke-width="${t.dash?w*.7:w}" ${t.dash?`stroke-dasharray="${w*1.6} ${w*1.7}"`:''} d="${d}"/></g>`;
-  }
-  const xy=new Map(pins.map(k=>[k,proj([P[k].lo,P[k].la])])),boxes=[...xy.values()].map(([x,y])=>[x-R,y-R,x+R,y+R]);
+  const segs=t=>sb?ride(S.p,t.r).legs.map(e=>({i:e.i,c:t.c||`var(--s${e.l})`,d:legD(e.l,e.st)})):t.r.slice(1).map((k,i)=>({i:i+1,c:t.c,d:path({type:'LineString',coordinates:[t.r[i],k].map(k=>[P[k].lo,P[k].la])})||''}));
+  for(const t of routes){let under='',top='';for(const {i,c,d} of segs(t)){
+    const w=w0*(t.wide?2.1:1),a=t.last&&i===t.r.length-1;
+    const cs=`<path class="leg" stroke="var(--casing)" stroke-width="${(t.dash?w*.7:w)+4}" d="${d}" ${a?'opacity="0"':''}/>`,ln=`<path class="leg ${a?'draw':''}" ${a?'pathLength="1"':''} stroke="${c}" stroke-width="${t.dash?w*.7:w}" ${t.dash?`stroke-dasharray="${w*1.6} ${w*1.7}"`:''} d="${d}"/>`;
+    if(sb){under+=cs;top+=ln}else h+=`<g opacity="${t.o??1}">${cs}${ln}</g>`;
+  }h+=under+top}
+  let ty='';const routed=h;h='';
+  const xy=new Map(pins.map(k=>[k,sb?SX(P[k]):proj([P[k].lo,P[k].la])])),boxes=[...xy.values()].map(([x,y])=>[x-R,y-R,x+R,y+R]);
   for(const k of pins){
     const [x,y]=xy.get(k),hide=opt.hide&&!opt.open.includes(k),txt=hide?'?':NM(P[k]);
-    const n=order?order.indexOf(k):-1,mark=k===0?L.S:n>0?n:'',c=k===0?'var(--red)':opt.c||'var(--ink)',nw=opt.pop===k?'pop':'';
-    h+=`<g ${opt.hide?`class="hit" data-act="peek" data-i="${k}" tabindex="0" role="button" aria-label="${hide?L.peek:esc(txt)}"`:''}><circle class="pin ${nw}" cx="${x}" cy="${y}" r="${R}" fill="${c}"/><text class="pn" x="${x}" y="${y+R*.36}" font-size="${R*1.02}">${mark}</text></g>`;
+    const n=order?order.indexOf(k):-1,mark=opt.mark?opt.mark(k):k===0?L.S:n>0?n:'',c=opt.pc?opt.pc(k):k===0?'var(--red)':opt.c||'var(--ink)',nw=opt.pop===k?'pop':'';
+    h+=`<g ${opt.hide?`class="hit" data-act="peek" data-i="${k}" tabindex="0" role="button" aria-label="${hide?L.peek:esc(txt)}"`:''}><circle class="pin ${nw}" cx="${x}" cy="${y}" r="${R}" fill="${c}"/><text class="pn" x="${x}" y="${y+R*.36}" font-size="${R*(String(mark).length>2?.8:1.02)}">${mark}</text></g>`;
     if(hide)continue;
     const tw=[...txt].reduce((s,ch)=>s+(cjk.test(ch)?.97:.6),0)*fs,th=fs*1.15,e=R+5;let bx,bs=1e9;
     for(const [dx,dy] of [[e,-th/2],[-e-tw,-th/2],[-tw/2,-e-th],[-tw/2,e],[e*.7,-e*.6-th],[e*.7,e*.6],[-e*.7-tw,-e*.6-th],[-e*.7-tw,e*.6],[-tw/2,-e-th*2],[-tw/2,e+th]]){
@@ -1143,12 +1345,22 @@ function over(P,routes,pins,order,opt={}){
     }
     boxes.push(bx);h+=`<text class="lab ${nw}" x="${bx[0]}" y="${bx[1]+fs*.93}" font-size="${fs}">${esc(txt)}</text>`;
   }
-  g.innerHTML=h;
+  if(opt.tiny)ST.forEach(p=>{ // 다른 환승역 이름은 빈자리에만 작게
+    if(p.ln.length<2||pins.some(k=>P[k].s===p.n))return;
+    const [x,y]=SX(p),f=Math.max(11,fs*.62),tw=[...p.n].reduce((s,ch)=>s+(cjk.test(ch)?.97:.6),0)*f,e=lwS()*1.5,th=f*1.1;
+    for(const [dx,dy] of [[e,-th/2],[-e-tw,-th/2],[-tw/2,-e-th],[-tw/2,e],[e*.8,-e*.8-th],[e*.8,e*.8],[-e*.8-tw,e*.8],[-e*.8-tw,-e*.8-th]]){
+      const b=[x+dx,y+dy,x+dx+tw,y+dy+th];
+      if(b[0]<4||b[1]<4||b[2]>W-4||b[3]>H-4||boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))continue;
+      boxes.push(b);ty+=`<text class="tiny" x="${b[0]}" y="${b[1]+f*.93}" font-size="${f}">${p.n}</text>`;break;
+    }
+  });
+  g.innerHTML=routed+ty+h;
 }
 const isHome=()=>S.phase==='home'||S.phase==='recs';
 function paint(){
+  if(isHome()?isSub():S.p.view==='S')return paintS();
   const home=isHome(),v=home?(O.g==='C'?(CTY[homeOf()]?homeOf():'W'):O.g):S.p.view;
-  if(!geo)return;
+  if(!geo){if(!wait.w)loadMap();return}
   if(CTY[v]&&!geo.adm[v]){loadAdm(v);return}
   if(v!==view||vl!==lang||W!==svg.clientWidth||H!==svg.clientHeight)base(v);
   if(!W)return;
@@ -1186,34 +1398,37 @@ const seg=(k,items)=>`<div class="seg">${items.map(([v,t])=>`<button id="s-${k}-
 const stepper=(k,lo,hi,u)=>`<div class="step"><button id="m-${k}" data-act="step" data-k="${k}" data-d="-1" aria-label="${L.less}" ${O[k]<=lo?'disabled':''}>−</button><span>${u(O[k])}</span><button id="p-${k}" data-act="step" data-k="${k}" data-d="1" aria-label="${L.plus}" ${O[k]>=hi?'disabled':''}>+</button></div>`;
 const sub=p=>{const h=O.hint?HT(p):'';return h&&h!==NM(p)?`<small>${esc(h)}</small>`:''};
 function cards(r,act,color){
+  if(onS())return cardsS(r,act,color);
   return`<ul class="cards">${S.p.P.map((p,i)=>{const o=r?r.indexOf(i):-1;
     if(i===0)return`<li><div class="card start"><i>${L.start}</i><span>${esc(NM(p))}${sub(p)}</span></div></li>`;
     const inner=`<i>${o>0?o:L.letters[i-1]}</i><span>${esc(NM(p))}${sub(p)}</span>`;
     return`<li>${act?`<button id="c-${i}" class="card ${o>0?'used':''}" style="--c:${color}" data-act="${act}" data-i="${i}" ${o>0?'disabled':''}>${inner}</button>`:`<div class="card">${inner}</div>`}</li>`}).join('')}</ul>`;
 }
-const legs=r=>r.map((k,i)=>i?` → ${esc(NM(S.p.P[k]))}`:`<b>${esc(NM(S.p.P[k]))}</b>`).join('');
-const where=()=>`<p class="sub">${REG(S.p.g)}${S.p.code[1]!=='0'?', '+L.lv[S.p.code[1]-1]:''}, ${L.pl(S.p.P.length)} · ${L.code} <b>${S.p.code}</b></p>`;
+const legs=r=>onS()?legsS(r):r.map((k,i)=>i?` → ${esc(NM(S.p.P[k]))}`:`<b>${esc(NM(S.p.P[k]))}</b>`).join('');
+const dist=r=>cost(S.p,r);
+const where=()=>`<p class="sub">${REG(S.p.g)}${S.p.code[1]!=='0'?', '+L.lv[S.p.code[1]-1]:''}, ${L.pl(S.p.req||S.p.P.length)} · ${L.code} <b>${S.p.code}</b></p>`;
 const clsIn=x=>`<input id="cls" data-k="cls" maxlength="20" placeholder="${L.clsP}" aria-label="${L.cls}" value="${esc(O.cls)}" ${x||''}>`;
 const V={
 home(){
-  const kind=O.g==='C'?'C':CTY[O.g]?'N':'W',t=O.mode==='team',ld=kind==='W'?L.wd:O.g==='K'&&L.kd||L.cd;
+  const sb=isSub(),kind=sb?'S':O.g==='C'?'C':CTY[O.g]?'N':'W',t=O.mode==='team',ld=kind==='W'?L.wd:O.g==='K'&&L.kd||L.cd;
   return`<div class="row between top"><p class="sub">${L.intro}</p><div class="lang"><button id="lang-b" data-act="langs" aria-expanded="false" aria-controls="lang-m" aria-label="${L.lang}: ${LGN[lang]}">${flag(lang)}<span>${LGN[lang]}</span></button><div id="lang-m" role="group" aria-label="${L.lang}" hidden>${LG.map(l=>`<button data-act="lang" data-v="${l}" lang="${l}" aria-pressed="${l===lang}">${flag(l)}<span>${LGN[l]}</span></button>`).join('')}</div></div></div>
+  ${lang==='ko'?`<div class="f"><b>게임</b>${seg('game',[['place','지명'],['sub','지하철']])}</div>`:''}
   <div class="f"><b>${L.mode}</b>${seg('mode',[['team',L.team],['solo',L.solo]])}</div>
-  <div class="f"><b>${L.region}</b><div class="seg">${[['N',L.country],['W',L.world],['C',L.custom]].map(([v,x])=>`<button id="g-${v}" data-act="kind" data-v="${v}" aria-pressed="${kind===v}">${x}</button>`).join('')}</div>
+  ${sb?`${costRule()}<div class="f"><b>${L.level}</b>${seg('sv',[1,2,3].map(k=>[k,L.lv[k-1]]))}<p class="sub">${L.lvs[O.sv-1]}</p></div>`:`<div class="f"><b>${L.region}</b><div class="seg">${[['N',L.country],['W',L.world],['C',L.custom]].map(([v,x])=>`<button id="g-${v}" data-act="kind" data-v="${v}" aria-pressed="${kind===v}">${x}</button>`).join('')}</div>
   ${kind==='N'?seg('g',Object.keys(CTY).sort((a,b)=>(b===homeOf())-(a===homeOf())).map(k=>[k,REG(k)])):kind==='W'?seg('g',['W','A','E','F','M'].map(k=>[k,REG(k)])):''}</div>
   ${kind==='C'?`<div class="f"><label for="list">${L.list}</label><textarea id="list" data-k="list" placeholder="${L.listP}">${esc(O.list)}</textarea>
     <p class="sub">${L.listN}</p>
     <details id="dl"><summary>${L.pick(DB.length)}</summary><div><input id="find-o" aria-label="${L.find}" placeholder="${L.find}"><div class="chips" id="chips">${chips('')}</div></div></details></div>`
-  :`<div class="f"><b>${L.level}</b>${seg('v',[1,2,3].map(k=>[k,L.lv[k-1]]))}<p class="sub">${ld[O.v-1]}${kind==='W'?'. '+L.curve:''}</p></div>`}
-  <div class="two"><div class="f"><b>${L.nPl}</b>${stepper('n',5,12,L.pl)}</div>
+  :`<div class="f"><b>${L.level}</b>${seg('v',[1,2,3].map(k=>[k,L.lv[k-1]]))}<p class="sub">${ld[O.v-1]}${kind==='W'?'. '+L.curve:''}</p></div>`}`}
+  <div class="two"><div class="f"><b>${L.nPl}</b>${sb?stepper('sn',4,7,L.pl):stepper('n',5,12,L.pl)}</div>
   ${t?`<div class="f"><b>${L.nTm}</b>${stepper('teams',2,8,L.tm)}</div></div><div class="two">
   <div class="f"><label for="time-s">${L.time}</label><select id="time-s" data-k="time">${[60,90,120,180,300,0].map(v=>`<option value="${v}" ${O.time===v?'selected':''}>${v?clock(v):L.noT}</option>`).join('')}</select></div>
   <div class="f"><label for="cls">${L.cls}</label>${clsIn()}</div>`:''}</div>
   <details id="more"><summary>${L.more}</summary><div>
     <div class="f"><label for="code">${L.code}</label><input id="code" value="${esc(codeIn)}" placeholder="${L.codeP}" autocomplete="off"><p class="sub">${L.codeN}</p></div>
-    <label class="chk"><input type="checkbox" id="hint" data-k="hint" ${O.hint?'checked':''}>${L.hint}</label>
+    ${sb?'':`<label class="chk"><input type="checkbox" id="hint" data-k="hint" ${O.hint?'checked':''}>${L.hint}</label>`}
     <label class="chk"><input type="checkbox" id="sound" data-k="sound" ${O.sound?'checked':''}>${L.sound}</label>
-    <div class="f"><b>${L.unit}</b>${seg('unit',[['km','km'],['mi','mi']])}</div>
+    ${sb?'':`<div class="f"><b>${L.unit}</b>${seg('unit',[['km','km'],['mi','mi']])}</div>`}
     ${t?`<div class="two">${Array.from({length:O.teams},(_,i)=>`<input id="nm${i}" data-n="${i}" aria-label="${L.tn(i+1)}" maxlength="12" placeholder="${L.tn(i+1)}" value="${esc(O.names[i]||'')}">`).join('')}</div>`:''}
   </div></details>
   ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
@@ -1223,42 +1438,44 @@ plan(){
   return`<div class="row between"><h2>${L.time}</h2>${btn('home',L.home,'quiet')}</div>
   <div class="row between">${t?`<div id="time" role="timer" class="${S.left<=10?'low':''}">${clock(S.left)}</div>`:`<p>${L.free}</p>`}
   <div class="row">${t?btn('run',run?L.pause:S.left?L.run:L.up,'',S.left?'':'disabled')+btn('more',L.m30):''}</div></div>
-  <p class="sub">${esc(L.rule(NM(S.p.P[0])))}</p>
+  <p class="sub">${esc(L.rule(NM(S.p.P[0])))}</p>${onS()?costRule():''}
   ${cards(null)}${where()}
   <div class="row push">${btn('enter',L.enter,'go')}</div>`},
 enter(){
-  const t=S.cur,r=S.r[t],n=S.p.P.length,full=S.r.every(r=>r.length===n),nx=S.r.findIndex((r,i)=>i!==t&&r.length<n);
+  const t=S.cur,r=S.r[t],p=S.p,ok=full(p,r),all=S.r.every(r=>full(p,r)),nx=S.r.findIndex((r,i)=>i!==t&&!full(p,r));
   return`<div class="row between"><h2>${L.enterH}</h2>${btn('plan',L.back,'quiet')}</div>
-  <div class="tabs">${S.r.map((r,i)=>`<button id="t-${i}" data-act="tab" data-i="${i}" style="--c:${T(i)}" aria-pressed="${i===t}">${esc(tn(i))}<small>${r.length===n?L.done:`${r.length-1}/${n-1}`}</small></button>`).join('')}</div>
+  <div class="tabs">${S.r.map((r,i)=>`<button id="t-${i}" data-act="tab" data-i="${i}" style="--c:${T(i)}" aria-pressed="${i===t}">${esc(tn(i))}<small>${full(p,r)?L.done:`${seen(p,r)}/${goal(p)}`}</small></button>`).join('')}</div>
   <p class="sub">${esc(L.tap(tn(t)))}</p>
   ${cards(r,'put',T(t))}
   <div class="row">${btn('undo',L.undo,'',r.length<2?'disabled':'')}${btn('clear',L.clear,'',r.length<2?'disabled':'')}</div>
-  <div class="row push">${full?btn('show',L.show,'go'):btn('next',nx<0||r.length<n?L.rest:esc(L.next(tn(nx))),'go',r.length<n?'disabled':'')}</div>`},
+  <div class="row push">${all?btn('show',L.show,'go'):btn('next',nx<0||!ok?L.rest:esc(L.next(tn(nx))),'go',ok?'':'disabled')}</div>`},
 show(){
-  const P=S.p.P,n=S.done,tot=S.r.length,t=anim?anim.t:n-1,d=S.r.map(r=>len(P,r)),mx=Math.max(1,...d.slice(0,t+1));
-  const cur=t<0?null:anim?len(P,S.r[t].slice(0,anim.k+1)):d[t];
+  const n=S.done,tot=S.r.length,t=anim?anim.t:n-1,d=S.r.map(dist),mx=Math.max(1,...d.slice(0,t+1));
+  const cur=t<0?null:anim?dist(S.r[t].slice(0,anim.k+1)):d[t];
   return`<h2>${t<0?L.showH:esc(L.route(tn(t)))}</h2>
-  ${t<0?`<p class="sub">${L.showN}</p>`:`<div class="num" style="color:${T(t)}">${f0(cur)} <small>${O.unit}</small></div>`}
-  <ul class="rank ${tot>4?'many':''}">${S.r.map((r,i)=>{const on=i<n||anim?.t===i,x=anim?.t===i?cur:d[i];return`<li><div class="r" style="--c:${T(i)}"><span class="dot"></span><b>${esc(tn(i))}</b><em>${on?D(x):'?'}</em><span class="bar"><span style="width:${on?100*x/mx:0}%"></span></span></div></li>`}).join('')}</ul>
+  ${t<0?`<p class="sub">${L.showN}</p>`:`<div class="num" style="color:${T(t)}">${big(cur)}</div>`}
+  <ul class="rank ${tot>4?'many':''}">${S.r.map((r,i)=>{const on=i<n||anim?.t===i,x=anim?.t===i?cur:d[i];return`<li><div class="r" style="--c:${T(i)}"><span class="dot"></span><b>${esc(tn(i))}</b><em>${on?amt(x):'?'}</em><span class="bar"><span style="width:${on?100*x/mx:0}%"></span></span></div></li>`}).join('')}</ul>
   <div class="row push">${anim?btn('skip',L.skip,'go'):n<tot?btn('play',esc(L.play(tn(n))),'go'):btn('final',L.fin,'go')}</div>`},
 final(){
-  const P=S.p.P,o=S.p.d,R=S.r.map((r,i)=>({i,d:len(P,r)})).map(x=>({...x,s:score(o,x.d)})).sort((a,b)=>a.d-b.d||a.i-b.i);
+  const o=S.p.d,R=S.r.map((r,i)=>({i,d:dist(r)})).map(x=>({...x,s:score(o,x.d)})).sort((a,b)=>a.d-b.d||a.i-b.i);
   R.forEach((x,k)=>x.k=k&&x.d-R[k-1].d<1e-6?R[k-1].k:k+1);
   const win=R.filter(x=>x.k===1),avg=R.reduce((s,x)=>s+x.s,0)/R.length,ws=esc(win.map(x=>tn(x.i)).join(', '));
   return`<h2>${win.length>1?L.tie(ws):L.win(ws)}${win[0].s===100?', '+L.perf:''}</h2>
-  <ul class="rank ${R.length>4?'many':''}">${R.map(x=>`<li><button id="r-${x.i}" data-act="sel" data-i="${x.i}" style="--c:${T(x.i)}" aria-pressed="${S.sel===x.i}"><span>${L.rank(x.k)}</span><b>${esc(tn(x.i))}<small>${D(x.d)}${x.s<100?`, ${L.extra(D(x.d-o))}`:''}</small></b><em>${L.pt(x.s)}</em><span class="bar"><span style="width:${x.s}%"></span></span></button></li>`).join('')}
-  <li><button id="r-b" data-act="sel" data-i="-1" style="--c:var(--ink)" aria-pressed="${S.sel<0}"><span class="dot"></span><b>${L.best}</b><em>${D(o)}</em></button></li></ul>
+  <ul class="rank ${R.length>(onS()?2:4)?'many':''}">${R.map(x=>`<li><button id="r-${x.i}" data-act="sel" data-i="${x.i}" style="--c:${T(x.i)}" aria-pressed="${S.sel===x.i}"><span>${L.rank(x.k)}</span><b>${esc(tn(x.i))}<small>${amt(x.d)}${x.s<100?`, ${L.extra(amt(x.d-o))}`:''}</small></b><em>${L.pt(x.s)}</em><span class="bar"><span style="width:${x.s}%"></span></span></button></li>`).join('')}
+  <li><button id="r-b" data-act="sel" data-i="-1" style="--c:var(--ink)" aria-pressed="${S.sel<0}"><span class="dot"></span><b>${L.best}</b><em>${amt(o)}</em></button></li></ul>
   <p class="sub">${S.hide?L.pin:L.cmp}</p>
-  ${S.hide?'':`<p class="path">${legs(S.sel<0?S.p.best:S.r[S.sel])}</p>`}
+  ${S.hide?'':`<p class="path">${legs(S.sel<0?S.p.best:S.r[S.sel])}</p>${onS()?sumS(S.sel<0?S.p.best:S.r[S.sel])+factH():''}`}
   <div class="box"><div class="row between"><p><b>${L.avg(avg.toFixed(1))}</b></p>${S.saved?`<p class="sub" role="status">${S.saved==='no'?L.nosave:esc(L.saved(O.cls.trim()))}</p>`:''}</div>
   ${S.saved?'':`<div class="row">${clsIn('style="flex:1 1 180px;width:auto"')}${btn('save',L.save)}</div>`}</div>
   ${where()}
   <div class="row push">${btn('again',L.again,'go')}${btn('hide',S.hide?L.names:L.hide)}${btn('recs',L.recs)}${btn('home',L.home)}</div>`},
 solo(){
-  const P=S.p.P,r=S.r[0],end=r.length===P.length,d=len(P,r),s=end?score(S.p.d,d):0;
+  const P=S.p.P,r=S.r[0],end=full(S.p,r),d=dist(r),s=end?score(S.p.d,d):0;
   return`<div class="row between"><h2>${end?(s===100?L.sp:L.ss(s)):L.soloH}</h2>${btn('home',L.home,'quiet')}</div>
-  <div class="row between"><div class="num" style="color:var(--red)">${f0(d)} <small>${O.unit}</small></div>${r.length>1?`<p class="sub">${L.leg(D(km(P[r.at(-2)],P[r.at(-1)])))}</p>`:''}</div>
-  ${end&&S.hide?`<p class="sub">${L.pin}</p>`:end?`<p class="path">${legs(r)}</p>${S.ans?`<div class="box"><p><b>${L.best} ${D(S.p.d)}</b> (${L.dash})</p><p class="path">${legs(S.p.best)}</p></div>`:s<100?`<p>${L.retry1}</p>`:''}`:cards(r,'go','var(--red)')}
+  <div class="row between"><div class="num" style="color:var(--red)">${big(d)}</div>${r.length>1?`<p class="sub">${L.leg(onS()?amt(d-dist(r.slice(0,-1))):D(km(P[r.at(-2)],P[r.at(-1)])))}</p>`:''}</div>
+  ${onS()&&!end?costRule():''}
+  ${end&&S.hide?`<p class="sub">${L.pin}</p>`:end?`<p class="path">${legs(r)}</p>${onS()?sumS(r):''}${S.ans?`<div class="box"><p><b>${L.best} ${amt(S.p.d)}</b> (${L.dash})</p><p class="path">${legs(S.p.best)}</p>${onS()?sumS(S.p.best):''}</div>`:s<100?`<p>${L.retry1}</p>`:''}`:cards(r,'go','var(--red)')}
+  ${onS()&&end&&!S.hide&&(S.ans||s===100)?factH():''}
   ${S.tries.length?`<p class="sub">${L.tries(S.tries.map(x=>L.pt(x)).join(', '))}</p>`:''}
   ${where()}
   <div class="row push">${end?`${btn('retry',L.retry,'go')}${S.ans||s===100?btn('hide',S.hide?L.names:L.hide):btn('ans',L.ans)}${btn('again',L.again)}`:btn('undo',L.undo,'',r.length<2?'disabled':'')+btn('retry',L.reset,'',r.length<2?'disabled':'')}</div>`},
@@ -1267,7 +1484,7 @@ recs(){
   const list=[...G.values()].reverse();
   return`<div class="row between"><h2>${L.recs}</h2>${btn('home',L.home,'quiet')}</div>
   <p class="sub">${L.recN}</p>
-  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG(a[0].code[0])}, ${L.pl(a[0].P.length)}</span></p>${btn('replay',L.replay,'',`data-i="${recs.indexOf(a[0])}"`)}</div>
+  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG(a[0].code[0])}, ${L.pl(a[0].code[0]==='S'?+a[0].code.slice(3,5):a[0].P.length)}</span></p>${btn('replay',L.replay,'',`data-i="${recs.indexOf(a[0])}"`)}</div>
    <ul class="rank">${[...a].sort((x,y)=>y.avg-x.avg).map((r,i)=>{const k=recs.indexOf(r);return`<li><div class="r" style="--c:${T(i)}"><span>${L.rank(i+1)}</span><b>${esc(r.cls)}<small>${esc(day(r))}, ${esc(L.top(r.top,r.max))}</small></b><em>${L.pt(r.avg.toFixed(1))}</em><span class="bar"><span style="width:${r.avg}%"></span></span><span style="grid-column:1/-1">${btn('del',armed===k?L.del2:L.del,'quiet',`data-i="${k}"`)}</span></div></li>`}).join('')}</ul></div>`).join('')
   :`<p>${L.none}</p>`}
   ${recs.length?`<div class="row push">${btn('copy',L.copy)}<span class="sub" id="cp" role="status"></span></div>`:''}`}
@@ -1280,10 +1497,10 @@ function chips(q){
 }
 function render(){
   const id=document.activeElement?.id,op=[...panel.querySelectorAll('details[open]')].map(d=>d.id),y=panel.scrollTop,ph=panel.dataset.ph;
-  panel.innerHTML=V[S.phase]();panel.dataset.ph=S.phase;
+  L=LL();panel.innerHTML=V[S.phase]();panel.dataset.ph=S.phase;panel.dataset.sm=onS()&&S.p.req>5?1:0;
   if(ph===S.phase){op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});panel.scrollTop=y;if(id)document.getElementById(id)?.focus({preventScroll:true})}
   else panel.scrollTop=0;
-  $('#title').style.display=isHome()?'':'none';
+  const sb=isHome()?isSub():onS();$('#title').style.display=isHome()?'':'none';$('#title').textContent=document.title=L.title;$('#note').hidden=sb;$('#note-s').hidden=!sb;
   paint();
 }
 
@@ -1294,12 +1511,13 @@ function begin(prob,ask=''){
   if(!prob){
     let g=O.g,v=g==='C'?0:O.v,n=O.n,s=String(1000+Math.floor(Math.random()*9000)),list;
     const fail=m=>{err=m;codeIn=ask;S={phase:'home'};render()};
-    if(ask){const c=readCode(ask);if(!c)return fail(L.eCode);({g,v,n,s}=c);O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}
+    if(ask){const c=readCode(ask);if(!c)return fail(L.eCode);({g,v,n,s}=c);if(g==='S'){if(lang!=='ko')return fail(L.eCode);O.game='sub';O.sv=v;O.sn=n}else{O.game='place';O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}tag()}
+    else if(isSub()||onS()){g='S';v=O.sv;n=O.sn}
     if(g==='C'){const l=readList(O.list);
       if(l.bad.length)return fail(L.eBad(l.bad.join(', ')));
       if(l.ok.length<4)return fail(L.eFew);
       list=l.ok;n=Math.min(n,list.length)}
-    prob=build(g,v,n,s,list);saveO();
+    prob=g==='S'?buildS(v,n,s):build(g,v,n,s,list);saveO();
   }
   codeIn='';
   const base={p:prob,hide:false,open:[]};
@@ -1309,12 +1527,12 @@ function begin(prob,ask=''){
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function play(t){
-  const my=++token,n=S.p.P.length;
-  for(let k=1;k<n;k++){anim={t,k};render();beep(440+k*40,.1,.08);await sleep(720);if(my!==token)return}
+  const my=++token,n=S.r[t].length;
+  for(let k=1;k<n;k++){anim={t,k};render();beep(440+k*40,.1,.08);await sleep(onS()?950:720);if(my!==token)return}
   anim=null;S.done=t+1;render();
 }
 function save(){
-  const P=S.p.P,sc=S.r.map(r=>score(S.p.d,len(P,r))),mx=Math.max(...sc);
+  const P=S.p.P,sc=S.r.map(r=>score(S.p.d,dist(r))),mx=Math.max(...sc);
   recs=[...recs.filter(r=>r.id!==S.id),{id:S.id,code:S.p.code,P,cls:O.cls.trim(),avg:sc.reduce((a,b)=>a+b)/sc.length,max:mx,top:tn(sc.indexOf(mx))}];
   S.saved=put('jimyeong-rec',recs)?'ok':'no';
 }
@@ -1323,15 +1541,15 @@ function openLang(o,focus){const m=$('#lang-m'),b=$('#lang-b');if(!m)return;m.hi
 const ACT={
   langs(){openLang($('#lang-m').hidden,true)},
   lang(b){const l=b.dataset.v;if(l===lang)return openLang(false,true);changeLang(l,true);$('#lang-b').focus({preventScroll:true})},
-  set(b){const k=b.dataset.k,v=b.dataset.v;O[k]=k==='v'?+v:v;if(k==='v')O.n=LV[v];err='';saveO();render()},
+  set(b){const k=b.dataset.k,v=b.dataset.v;O[k]=k==='v'||k==='sv'?+v:v;if(k==='v')O.n=LV[v];if(k==='sv')O.sn=+v+3;if(k==='game')tag();err='';saveO();render()},
   kind(b){const v=b.dataset.v,h=homeOf();O.g=v==='C'?'C':v==='W'?(CTY[h]?'W':h):CTY[h]?h:'U';err='';saveO();render()},
-  step(b){const k=b.dataset.k,[lo,hi]=k==='n'?[5,12]:[2,8];O[k]=Math.max(lo,Math.min(hi,O[k]+ +b.dataset.d));saveO();render()},
+  step(b){const k=b.dataset.k,[lo,hi]=k==='n'?[5,12]:k==='sn'?[4,7]:[2,8];O[k]=Math.max(lo,Math.min(hi,O[k]+ +b.dataset.d));saveO();render()},
   add(b){O.list=(O.list.trim()?O.list.trim().replace(/[,，、]$/,'')+', ':'')+b.dataset.v;$('#list').value=O.list;saveO()},
   start(){begin(null,codeIn.trim())},
   again(){begin()},
   home(){stop();S={phase:'home'};err='';render()},
   recs(){stop();armed=null;S={phase:'recs'};render()},
-  replay(b){const r=recs[+b.dataset.i];O.mode='team';begin(finish({code:r.code,g:r.code[0],P:r.P}))},
+  replay(b){const r=recs[+b.dataset.i],s=r.code[0]==='S';O.mode='team';if(lang==='ko')O.game=s?'sub':'place';tag();begin(s?finishS({code:r.code,req:+r.code.slice(3,5),P:r.P}):finish({code:r.code,g:r.code[0],P:r.P}))},
   del(b){const i=+b.dataset.i;if(armed!==i)armed=i;else{recs.splice(i,1);put('jimyeong-rec',recs);armed=null}render()},
   async copy(){const t=L.cols.join('\t')+'\n'+recs.map(r=>[r.code,r.cls,r.avg.toFixed(1),r.max,day(r)].join('\t')).join('\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('#cp').textContent=ok?L.cok:L.cno},
   full(){const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})}catch{}},
@@ -1343,7 +1561,7 @@ const ACT={
   put(b){S.r[S.cur].push(+b.dataset.i);beep(560,.06,.06);render()},
   undo(){const r=S.r[S.cur||0];if(r.length>1)r.pop();render()},
   clear(){S.r[S.cur]=[0];render()},
-  next(){const n=S.p.P.length,i=S.r.findIndex(r=>r.length<n);if(i>=0)S.cur=i;render()},
+  next(){const i=S.r.findIndex(r=>!full(S.p,r));if(i>=0)S.cur=i;render()},
   show(){S.phase='show';S.done=0;render()},
   play(){play(S.done)},
   skip(){const t=anim.t;token++;anim=null;S.done=t+1;render()},
@@ -1352,7 +1570,7 @@ const ACT={
   save(){if(!O.cls.trim()){$('#cls').focus();return}saveO();save();render()},
   hide(){S.hide=!S.hide;S.open=[];render()},
   peek(b){const i=+b.dataset.i;S.open=S.open.includes(i)?S.open.filter(x=>x!==i):[...S.open,i];paint()},
-  go(b){const r=S.r[0];r.push(+b.dataset.i);S.fresh=true;const e=r.length===S.p.P.length;if(e)S.tries.push(score(S.p.d,len(S.p.P,r)));beep(e?784:480+r.length*30,e?.4:.08);render()},
+  go(b){const r=S.r[0];r.push(+b.dataset.i);S.fresh=true;const e=full(S.p,r);if(e)S.tries.push(score(S.p.d,dist(r)));beep(e?784:480+r.length*30,e?.4:.08);render()},
   retry(){S.r=[[0]];S.ans=S.hide=false;render()},
   ans(){S.ans=true;render()}
 };
@@ -1368,12 +1586,12 @@ panel.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;
   else if(t.dataset.n)O.names[t.dataset.n]=t.value;
   else if(k)O[k]=t.type==='checkbox'?t.checked:k==='time'?+t.value:t.value;
   if(k||t.dataset.n)saveO()});
-addEventListener('hashchange',()=>{const l=hashL();if(l)changeLang(l)});
+addEventListener('hashchange',()=>{const l=hashL();if(l)changeLang(l);if(wantSub()&&isHome()&&!isSub()){O.game='sub';saveO();render()}});
 const ro=new ResizeObserver(()=>paint());ro.observe(svg);
 
 /* ───────── 시작 ───────── */
 const CDN='https://cdn.jsdelivr.net/npm/',wait={};
-const oops=e=>{const l=$('#load');l.hidden=false;l.textContent=L.lerr;console.error(e)};
+const subNow=()=>isHome()?isSub():onS(),oops=e=>{const l=$('#load');l.hidden=subNow();l.textContent=L.lerr;console.error(e)};
 function tint(F){ // 이웃한 지역끼리 다른 색
   const at=new Map(),nb=F.map(()=>new Set());
   F.forEach((f,i)=>{const w=c=>{if(typeof c[0]==='number'){const k=c.join();const s=at.get(k);if(!s)at.set(k,new Set([i]));else{s.forEach(j=>{if(j!==i){nb[i].add(j);nb[j].add(i)}});s.add(i)}}else c.forEach(w)};w(f.geometry.coordinates)});
@@ -1385,6 +1603,7 @@ function loadAdm(v){
   wait[v]=import(CDN+`@amcharts/amcharts5-geodata@5.1.4/${FILE[v]}.js`).then(m=>{geo.adm[v]=tint(m.default.features.filter(f=>f.properties.id!=='CN-TW'));$('#load').hidden=true;paint()}).catch(e=>{wait[v]=null;oops(e)});
 }
 async function loadMap(){
+  wait.w=1;$('#load').hidden=subNow();
   try{
     const w=(await import(CDN+'world-atlas@2.0.2/countries-50m.json/+esm')).default;
     const o=w.objects.countries,nb=topojson.neighbors(o.geometries),c=[];
@@ -1393,7 +1612,7 @@ async function loadMap(){
     $('#load').hidden=true;paint();
   }catch(e){oops(e)}
 }
-function boot(d){if(d?.S){S=d.S;S.run=false;codeIn=d.codeIn||''}render();loadMap()}
+function boot(d){if(d?.S){S=d.S;S.run=false;codeIn=d.codeIn||''}render();if(!subNow()&&!wait.w)loadMap()}
 const hot=window.claude?.hot;hot?.snapshot(()=>({S,codeIn}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 
