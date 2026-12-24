@@ -103,7 +103,7 @@ details>div{display:grid;gap:14px}
 .lns{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;font-style:normal;font-size:.86em;flex:none;max-width:3.4em}
 .sb .card{font-size:calc(var(--big)*.84);min-height:clamp(48px,6.4vh,92px);gap:8px;padding:5px 10px}.sb .card.start i{font-size:.72em}.sb.tr .card{min-height:clamp(44px,5.4vh,80px);border-style:dashed}
 .cost{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 14px;background:var(--fill);border-radius:8px}
-.hop{white-space:nowrap;color:var(--soft)}.hop .ln{margin:0 .3em 0 .15em}
+.hop{white-space:nowrap;color:var(--soft)}.chk small{display:block;font-weight:500}.f>.chk{line-height:1.35}.hop .ln{margin:0 .3em 0 .15em}
 .tiny{font-weight:500;fill:var(--ink);stroke:var(--city);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
 [data-sm="1"] #time{font-size:clamp(48px,4.4vw,96px)}[data-sm="1"] .sb .card{min-height:clamp(44px,5.2vh,76px)}[data-sm="1"]{gap:clamp(8px,.7vw,14px)}#net.dim{opacity:.3}#net.off{display:none}
 /* map */
@@ -1028,7 +1028,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const nav=(navigator.languages||[navigator.language||'en']).map(s=>s.toLowerCase()),wantSub=()=>location.hash.toLowerCase()==='#subway',hashL=()=>{const h=location.hash.slice(1).toLowerCase();return LG.includes(h)?h:wantSub()?'ko':''};
 const saved=get('jimyeong-opt',null);
-let O={game:'place',sv:1,sn:5,mode:'team',g:'',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',unit:nav[0]==='en-us'?'mi':'km',lang:'',...saved};
+let O={game:'place',sv:1,sn:5,tour:false,mode:'team',g:'',v:2,n:7,teams:4,time:90,hint:false,sound:true,cls:'',names:[],list:'',unit:nav[0]==='en-us'?'mi':'km',lang:'',...saved};
 if(saved&&!saved.lang)O.lang='ko'; // 첫 버전에서 저장한 설정
 let lang=hashL()||O.lang||nav.map(s=>s.slice(0,2)).find(s=>LG.includes(s))||'en',li,L,dn;
 const homeOf=()=>({ko:'K',ja:'J',zh:'H',es:'E',fr:'E'})[lang]||(nav[0]==='en-us'?'U':'W');
@@ -1044,7 +1044,7 @@ setLang(lang);if(!O.g)O.g=homeOf();if(wantSub())O.game='sub';
 const region=c=>{try{return dn.of(c)}catch{return c}};
 const NM=p=>src(p)?.t[li]||p.n;
 const HT=p=>{const s=src(p);if(!s)return'';return li===0?s.a:s.h?.includes('-')?adm.get(s.h)?.[li]||'':s.h?region(s.h):''};
-const REG=g=>g==='S'?'서울 지하철':CTY[g]?region(CTY[g]):g==='C'?L.custom:L[g];
+const REG=g=>g==='S'?'서울 지하철':g==='T'?'서울 지하철 관광명소':CTY[g]?region(CTY[g]):g==='C'?L.custom:L[g];
 const saveO=()=>put('jimyeong-opt',O),tag=()=>{if(lang==='ko')try{history.replaceState(null,'',O.game==='sub'?'#subway':'#ko')}catch{}};
 
 /* ───────── 계산 ───────── */
@@ -1076,7 +1076,7 @@ function pick(list,n,code,gap){
 }
 const GAP={K:20,J:50,H:150,U:200,W:600,A:300,E:250,F:300,M:300,C:0};
 const mkCode=(g,v,n,s)=>`${g}${v}-${String(n).padStart(2,'0')}-${s}`;
-const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KJHUWAEFMCS])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=(m[1]==='S'?7:12)&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
+const readCode=t=>{const m=String(t).trim().toUpperCase().match(/^([KJHUWAEFMCST])([0-3])-(\d{1,2})-(\d{4})$/);return m&&+m[3]>=4&&+m[3]<=('ST'.includes(m[1])?7:12)&&(m[1]==='C')===(m[2]==='0')?{g:m[1],v:+m[2],n:+m[3],s:m[4]}:null};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[\s.,’'-]/g,'');
 function findName(t){
   const k=norm(t),hit=i=>DB.filter(p=>norm(p.t[i])===k);let p=hit(li);
@@ -1116,7 +1116,9 @@ ST.forEach(p=>p.ln.sort());
 const PLACES='경복궁/경복궁 북촌한옥마을/안국 광화문광장/광화문 덕수궁/시청 남대문시장/회현 명동거리/명동 남산골한옥마을/충무로 종묘/종로3가 보신각/종각 광장시장/종로5가 동대문디자인플라자/동대문역사문화공원 대학로/혜화 서대문형무소/독립문 홍대거리/홍대입구 이화여대/이대 망원한강공원/망원 서울월드컵경기장/월드컵경기장 선유도공원/선유도 여의도한강공원/여의나루 국회의사당/국회의사당 고척스카이돔/구일 서울식물원/마곡나루 김포공항/김포공항 노량진수산시장/노량진 국립현충원/동작 전쟁기념관/삼각지 국립중앙박물관/이촌 이태원거리/이태원 효창공원/효창공원앞 서울숲/뚝섬 성수동카페거리/성수 어린이대공원/어린이대공원 아차산/아차산 뚝섬한강공원/자양 잠실야구장/종합운동장 롯데월드/잠실 올림픽공원/올림픽공원 코엑스/삼성 선정릉/선정릉 가로수길/신사 예술의전당/남부터미널 고속버스터미널/고속터미널 보라매공원/보라매 도봉산/도봉산 서울시립과학관/하계 경동시장/제기동 서울풍물시장/신설동 서울역/서울역 고려대학교/고려대 가락시장/가락시장 신당동떡볶이타운/신당'.split(' ').map(t=>{const [n,s]=t.split('/'),p=ST.get(s);return{n,s,la:p.la,lo:p.lo}});
 const KNOWN='강남 신촌 이대 홍대입구 혜화 명동 회현 이태원 압구정 신사 삼성 역삼 선릉 서울대입구 신림 구로디지털단지 수유 미아사거리 길음 광화문 종각 경복궁 안국 여의나루 목동 발산 마곡 가양 고려대 월드컵경기장 디지털미디어시티 망원 상수 신논현 봉은사 청담 논현 학동 수서 양재 대치 암사 몽촌토성 문정 장지 상봉 면목 용산 영등포 구로 회기 외대앞 광운대 청량리 제기동 구파발 홍제 독립문 성수 뚝섬 강변 한양대 길동 명일 고덕 방화 장한평 답십리 상도 숭실대입구 개봉 독산'.split(' ');
 const stP=n=>{const p=ST.get(n);return{n,s:n,la:p.la,lo:p.lo}};
-const poolS=v=>v===1?PLACES:[...ST.values()].filter(p=>v===3||p.ln.length>1||KNOWN.includes(p.n)).map(p=>stP(p.n));
+const EASY='서울역 시청 종각 종로3가 광화문 경복궁 안국 동대문 동대문역사문화공원 명동 혜화 충무로 이태원 용산 홍대입구 신촌 이대 합정 당산 월드컵경기장 여의도 여의나루 국회의사당 영등포 노량진 신도림 구로디지털단지 신림 서울대입구 사당 교대 강남 역삼 선릉 삼성 신사 압구정 고속터미널 양재 수서 잠실 종합운동장 올림픽공원 천호 건대입구 어린이대공원 성수 뚝섬 왕십리 청량리 고려대 수유 노원 창동 김포공항 목동'.split(' ');
+const poolS=(v,tour)=>tour?PLACES:[...ST.values()].filter(p=>v===3||(v===1?EASY.includes(p.n):p.ln.length>1||KNOWN.includes(p.n))).map(p=>stP(p.n));
+const subC=c=>c==='S'||c==='T'; // 문제 번호 첫 글자: S 역 이름, T 관광명소
 
 /* 최단 시간: 칸 = '역|호선' */
 const memF=new Map(),memA=new Map(),memR=new Map();
@@ -1170,10 +1172,10 @@ function bestS(ss){ // 모든 순서와 모든 환승을 따져 정확한 최단
 }
 const reqDone=(p,r)=>{for(let i=0;i<p.req;i++)if(!r.includes(i))return false;return true};
 function finishS(o){const b=bestS(o.P.slice(0,o.req).map(p=>p.s));o.g=o.view='S';o.best=b.nm.map(x=>o.P.findIndex(p=>p.s===x));o.d=b.t;return o}
-function buildS(v,n,s){
-  const code=mkCode('S',v,n,s);
+function buildS(v,n,s,tour){
+  const base=mkCode('S',v,n,s),code=(tour?'T':'S')+base.slice(1);
   for(let z=0;;z++){
-    const seed=code+(z?'~'+z:''),q=pick(poolS(v),n,seed,2.4),ss=q.map(p=>p.s),b=bestS(ss),X=[...new Set(b.nm.filter(x=>!ss.includes(x)))];
+    const seed=base+(z?'~'+z:''),q=pick(poolS(v,tour),n,seed,2.4),ss=q.map(p=>p.s),b=bestS(ss),X=[...new Set(b.nm.filter(x=>!ss.includes(x)))];
     if(z<150&&(!X.length||X.length>[0,2,4,5][v]||b.nm.length>n+[0,2,4,5][v]))continue; // 갈아탈 곳을 고민할 거리가 있는 문제만, 쉬움은 환승이 적은 것만
     const R=rng(seed+'x'),far=ST.size,C=[...ST.values()].filter(p=>p.ln.length>1&&!ss.includes(p.n)&&!X.includes(p.n)).map(p=>{let w=far;for(const a of ss)for(const e of ss)if(a!==e)w=Math.min(w,spS(a,p.n)+spS(p.n,e)-spS(a,e));return[w+R()*6,p.n]}).sort((a,e)=>a[0]-e[0]);
     const T=[...X,...C.slice(0,Math.max(0,(n<6?4:5)-X.length)).map(c=>c[1])].sort();
@@ -1189,7 +1191,7 @@ function factS(p){ // 직선거리와 지하철 시간이 어긋나는 두 쌍
 
 /* 문구 */
 const SL=Object.assign(Object.create(STR.ko),{title:'서울 지하철 최단시간',intro:'여러 곳을 지하철로 모두 들러야 합니다. 어떤 순서로 돌고 어디에서 갈아타야 가장 빠를까요?',
-  lvs:['유명한 장소. 들를 곳이 노선도에 표시됩니다.','환승역과 이름난 역. 들를 곳이 노선도에 표시됩니다.','모든 역. 노선도와 호선 번호를 가립니다.'],nPl:'들를 곳 수 (출발지 포함)',
+  lvs:['누구나 아는 유명한 역. 들를 역이 노선도에 표시됩니다.','환승역과 이름난 역까지. 들를 역이 노선도에 표시됩니다.','모든 역. 노선도와 호선 번호를 가립니다.'],lvt:['환승이 적은 문제. 들를 곳이 노선도에 표시됩니다.','환승이 더 많은 문제. 들를 곳이 노선도에 표시됩니다.','환승이 많은 문제. 노선도와 호선 번호를 가립니다.'],nPl:'들를 곳 수 (출발지 포함)',more:'문제 번호, 소리, 모둠 이름',
   rule:s=>`${s}에서 출발해 모든 곳을 들르고, 마지막 장소에서 끝냅니다. 갈아탈 역도 순서에 넣으세요. 예: 나-바-가-다`,tap:s=>`${s} 차례입니다. 적은 순서대로 누르세요. 환승역도 함께 누릅니다.`,rest:'들를 곳을 모두 눌러 주세요',
   showN:'모둠마다 한 구간씩 노선을 따라 이어집니다. 어느 모둠이 가장 빨리 돌았을까요?',fin:'가장 빠른 경로와 순위 공개',best:'가장 빠른 경로',perf:'완벽한 경로',extra:d=>`${d} 더 걸림`,
   cmp:'모둠을 누르면 노선도에서 가장 빠른 경로(점선)와 비교합니다.',pin:'노선도에서 핀을 누르면 이름이 나타납니다.',soloH:'다음에 갈 곳이나 환승역을 누르세요',sp:'가장 빠른 경로예요',dash:'노선도의 점선',retry1:'더 빠른 경로가 있어요. 정답을 보기 전에 한 번 더 도전해 보세요.',
@@ -1278,6 +1280,7 @@ function factH(){const f=factS(S.p);return f?`<div class="box"><p><b>가까운 �
 
 /* ───────── 상태 ───────── */
 let recs=get('jimyeong-rec',[]);
+for(const r of recs)if(r.code.startsWith('S1')&&r.P.some(p=>p.n!==p.s))r.code='T'+r.code.slice(1); // 처음 올린 지하철 버전의 쉬움은 관광명소 문제였다
 let S={phase:'home'}; // 진행 상태 (모두 JSON)
 let codeIn='',err='',anim=null,tick=0,token=0,armed=null;
 
@@ -1406,7 +1409,7 @@ function cards(r,act,color){
 }
 const legs=r=>onS()?legsS(r):r.map((k,i)=>i?` → ${esc(NM(S.p.P[k]))}`:`<b>${esc(NM(S.p.P[k]))}</b>`).join('');
 const dist=r=>cost(S.p,r);
-const where=()=>`<p class="sub">${REG(S.p.g)}${S.p.code[1]!=='0'?', '+L.lv[S.p.code[1]-1]:''}, ${L.pl(S.p.req||S.p.P.length)} · ${L.code} <b>${S.p.code}</b></p>`;
+const where=()=>`<p class="sub">${REG(S.p.code[0])}${S.p.code[1]!=='0'?', '+L.lv[S.p.code[1]-1]:''}, ${L.pl(S.p.req||S.p.P.length)} · ${L.code} <b>${S.p.code}</b></p>`;
 const clsIn=x=>`<input id="cls" data-k="cls" maxlength="20" placeholder="${L.clsP}" aria-label="${L.cls}" value="${esc(O.cls)}" ${x||''}>`;
 const V={
 home(){
@@ -1414,7 +1417,8 @@ home(){
   return`<div class="row between top"><p class="sub">${L.intro}</p><div class="lang"><button id="lang-b" data-act="langs" aria-expanded="false" aria-controls="lang-m" aria-label="${L.lang}: ${LGN[lang]}">${flag(lang)}<span>${LGN[lang]}</span></button><div id="lang-m" role="group" aria-label="${L.lang}" hidden>${LG.map(l=>`<button data-act="lang" data-v="${l}" lang="${l}" aria-pressed="${l===lang}">${flag(l)}<span>${LGN[l]}</span></button>`).join('')}</div></div></div>
   ${lang==='ko'?`<div class="f"><b>게임</b>${seg('game',[['place','지명'],['sub','지하철']])}</div>`:''}
   <div class="f"><b>${L.mode}</b>${seg('mode',[['team',L.team],['solo',L.solo]])}</div>
-  ${sb?`${costRule()}<div class="f"><b>${L.level}</b>${seg('sv',[1,2,3].map(k=>[k,L.lv[k-1]]))}<p class="sub">${L.lvs[O.sv-1]}</p></div>`:`<div class="f"><b>${L.region}</b><div class="seg">${[['N',L.country],['W',L.world],['C',L.custom]].map(([v,x])=>`<button id="g-${v}" data-act="kind" data-v="${v}" aria-pressed="${kind===v}">${x}</button>`).join('')}</div>
+  ${sb?`${costRule()}<div class="f"><b>${L.level}</b>${seg('sv',[1,2,3].map(k=>[k,L.lv[k-1]]))}<p class="sub">${(O.tour?L.lvt:L.lvs)[O.sv-1]}</p>
+  <label class="chk"><input type="checkbox" id="tour" data-k="tour" ${O.tour?'checked':''}><span>관광명소로 문제 내기 <small class="sub">역 이름 대신 경복궁, 롯데월드 같은 장소가 나옵니다.</small></span></label></div>`:`<div class="f"><b>${L.region}</b><div class="seg">${[['N',L.country],['W',L.world],['C',L.custom]].map(([v,x])=>`<button id="g-${v}" data-act="kind" data-v="${v}" aria-pressed="${kind===v}">${x}</button>`).join('')}</div>
   ${kind==='N'?seg('g',Object.keys(CTY).sort((a,b)=>(b===homeOf())-(a===homeOf())).map(k=>[k,REG(k)])):kind==='W'?seg('g',['W','A','E','F','M'].map(k=>[k,REG(k)])):''}</div>
   ${kind==='C'?`<div class="f"><label for="list">${L.list}</label><textarea id="list" data-k="list" placeholder="${L.listP}">${esc(O.list)}</textarea>
     <p class="sub">${L.listN}</p>
@@ -1484,7 +1488,7 @@ recs(){
   const list=[...G.values()].reverse();
   return`<div class="row between"><h2>${L.recs}</h2>${btn('home',L.home,'quiet')}</div>
   <p class="sub">${L.recN}</p>
-  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG(a[0].code[0])}, ${L.pl(a[0].code[0]==='S'?+a[0].code.slice(3,5):a[0].P.length)}</span></p>${btn('replay',L.replay,'',`data-i="${recs.indexOf(a[0])}"`)}</div>
+  ${list.length?list.map(a=>`<div class="box"><div class="row between"><p><b>${a[0].code}</b> <span class="sub">${REG(a[0].code[0])}, ${L.pl(subC(a[0].code[0])?+a[0].code.slice(3,5):a[0].P.length)}</span></p>${btn('replay',L.replay,'',`data-i="${recs.indexOf(a[0])}"`)}</div>
    <ul class="rank">${[...a].sort((x,y)=>y.avg-x.avg).map((r,i)=>{const k=recs.indexOf(r);return`<li><div class="r" style="--c:${T(i)}"><span>${L.rank(i+1)}</span><b>${esc(r.cls)}<small>${esc(day(r))}, ${esc(L.top(r.top,r.max))}</small></b><em>${L.pt(r.avg.toFixed(1))}</em><span class="bar"><span style="width:${r.avg}%"></span></span><span style="grid-column:1/-1">${btn('del',armed===k?L.del2:L.del,'quiet',`data-i="${k}"`)}</span></div></li>`}).join('')}</ul></div>`).join('')
   :`<p>${L.none}</p>`}
   ${recs.length?`<div class="row push">${btn('copy',L.copy)}<span class="sub" id="cp" role="status"></span></div>`:''}`}
@@ -1511,13 +1515,13 @@ function begin(prob,ask=''){
   if(!prob){
     let g=O.g,v=g==='C'?0:O.v,n=O.n,s=String(1000+Math.floor(Math.random()*9000)),list;
     const fail=m=>{err=m;codeIn=ask;S={phase:'home'};render()};
-    if(ask){const c=readCode(ask);if(!c)return fail(L.eCode);({g,v,n,s}=c);if(g==='S'){if(lang!=='ko')return fail(L.eCode);O.game='sub';O.sv=v;O.sn=n}else{O.game='place';O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}tag()}
-    else if(isSub()||onS()){g='S';v=O.sv;n=O.sn}
+    if(ask){const c=readCode(ask);if(!c)return fail(L.eCode);({g,v,n,s}=c);if(subC(g)){if(lang!=='ko')return fail(L.eCode);O.game='sub';O.tour=g==='T';O.sv=v;O.sn=n}else{O.game='place';O.g=g;if(v)O.v=v;O.n=Math.max(5,n)}tag()}
+    else if(isSub()||onS()){g=O.tour?'T':'S';v=O.sv;n=O.sn}
     if(g==='C'){const l=readList(O.list);
       if(l.bad.length)return fail(L.eBad(l.bad.join(', ')));
       if(l.ok.length<4)return fail(L.eFew);
       list=l.ok;n=Math.min(n,list.length)}
-    prob=g==='S'?buildS(v,n,s):build(g,v,n,s,list);saveO();
+    prob=subC(g)?buildS(v,n,s,g==='T'):build(g,v,n,s,list);saveO();
   }
   codeIn='';
   const base={p:prob,hide:false,open:[]};
@@ -1549,7 +1553,7 @@ const ACT={
   again(){begin()},
   home(){stop();S={phase:'home'};err='';render()},
   recs(){stop();armed=null;S={phase:'recs'};render()},
-  replay(b){const r=recs[+b.dataset.i],s=r.code[0]==='S';O.mode='team';if(lang==='ko')O.game=s?'sub':'place';tag();begin(s?finishS({code:r.code,req:+r.code.slice(3,5),P:r.P}):finish({code:r.code,g:r.code[0],P:r.P}))},
+  replay(b){const r=recs[+b.dataset.i],s=subC(r.code[0]);O.mode='team';if(lang==='ko')O.game=s?'sub':'place';tag();begin(s?finishS({code:r.code,req:+r.code.slice(3,5),P:r.P}):finish({code:r.code,g:r.code[0],P:r.P}))},
   del(b){const i=+b.dataset.i;if(armed!==i)armed=i;else{recs.splice(i,1);put('jimyeong-rec',recs);armed=null}render()},
   async copy(){const t=L.cols.join('\t')+'\n'+recs.map(r=>[r.code,r.cls,r.avg.toFixed(1),r.max,day(r)].join('\t')).join('\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('#cp').textContent=ok?L.cok:L.cno},
   full(){const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})}catch{}},
@@ -1585,7 +1589,8 @@ panel.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;
   else if(t.id==='code')codeIn=t.value;
   else if(t.dataset.n)O.names[t.dataset.n]=t.value;
   else if(k)O[k]=t.type==='checkbox'?t.checked:k==='time'?+t.value:t.value;
-  if(k||t.dataset.n)saveO()});
+  if(k||t.dataset.n)saveO();
+  if(k==='tour')render()});
 addEventListener('hashchange',()=>{const l=hashL();if(l)changeLang(l);if(wantSub()&&isHome()&&!isSub()){O.game='sub';saveO();render()}});
 const ro=new ResizeObserver(()=>paint());ro.observe(svg);
 
